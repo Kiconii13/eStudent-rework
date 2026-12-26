@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eStudent — QA pregled (funkcionalnost, dizajn, responzivnost, pristupačnost)</title>
+<style>
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --text: #1f2933; --muted: #52606d;
+  --accent: #1f5fbf; --accent-2: #0b4a9c; --border: #d9e1ec; --code-bg: #eef2f7;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.6; }
+.page { max-width: 1240px; margin: 0 auto; padding: 28px 22px 64px; }
+header.hero { background: linear-gradient(135deg, #0b2f5b 0%, #1f5fbf 100%); color: #fff; border-radius: 14px; padding: 30px 32px; margin-bottom: 24px; box-shadow: 0 6px 24px rgba(11,47,91,.18); }
+header.hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.25; }
+header.hero p { margin: 0; color: #dbe8fb; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+nav.toc { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; max-height: calc(100vh - 32px); overflow: auto; font-size: 13.5px; }
+nav.toc strong { display: block; margin-bottom: 8px; color: var(--accent-2); text-transform: uppercase; font-size: 11.5px; letter-spacing: .06em; }
+nav.toc ul { list-style: none; padding-left: 0; margin: 0; }
+nav.toc ul ul { padding-left: 14px; margin: 3px 0 6px; }
+nav.toc li { margin: 4px 0; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+main.content { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 34px 40px; min-width: 0; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
+main.content > h1:first-child { display: none; }
+h1, h2, h3 { line-height: 1.3; color: #102a43; }
+h2 { margin-top: 34px; padding-bottom: 8px; border-bottom: 2px solid var(--border); font-size: 22px; }
+h3 { margin-top: 24px; font-size: 17.5px; }
+p { margin: 10px 0; }
+a { color: var(--accent); }
+blockquote { margin: 16px 0; padding: 12px 16px; border-left: 4px solid var(--accent); background: #eef5ff; border-radius: 6px; color: #274060; }
+code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; font-size: 0.92em; font-family: Consolas, "Cascadia Mono", monospace; word-break: break-word; }
+pre { background: #0e1a2b; color: #e6edf7; padding: 14px; border-radius: 8px; overflow: auto; }
+pre code { background: transparent; padding: 0; color: inherit; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 13.5px; display: block; overflow-x: auto; }
+table thead, table tbody { width: 100%; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f0f5fc; color: #12355b; font-weight: 650; white-space: nowrap; }
+tr:nth-child(even) td { background: #fbfcfe; }
+ol, ul { padding-left: 22px; }
+li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+.prio { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: .02em; white-space: nowrap; }
+.prio.p1 { background: #b42318; }
+.prio.p2 { background: #b54708; }
+.prio.p3 { background: #475467; }
+.top-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.footer-note { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc { position: static; max-height: none; }
+  main.content { padding: 20px 18px 28px; }
+}
+@media print {
+  body { background: #fff; font-size: 11px; }
+  .page { max-width: none; padding: 0; }
+  header.hero { color: #000; background: #fff; border: 1px solid #bbb; box-shadow: none; padding: 10px 14px; }
+  header.hero p { color: #333; }
+  nav.toc { display: none; }
+  .layout { display: block; }
+  main.content { border: 0; box-shadow: none; padding: 0; }
+  table { display: table; font-size: 10px; }
+  th, td { padding: 4px 5px; }
+  h2 { break-after: avoid; }
+  tr, img { break-inside: avoid; }
+  a { color: #000; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <h1>eStudent — QA pregled platforme</h1>
+    <p>Funkcionalnost · dizajn · responzivnost · pristupačnost · performanse · predlog izmena za sastanak sa developerima</p>
+    <p class="top-note" style="color:#dbe8fb">Datum: 20. 12. 2026. · Izvor: student.etf.bg.ac.rs · 39 ruta + login · alat: Playwright + axe-core 4.14.1 + Chrome Performance API</p>
+  </header>
+  <div class="layout">
+    <nav class="toc" aria-label="Sadržaj izveštaja">
+      <strong>Sadržaj</strong>
+      <div class="toc">
+<ul>
+<li><a href="#1-sazetak-i-najvaznije-preporuke">1. Sažetak i najvažnije preporuke</a><ul>
+<li><a href="#top-5-preporuceno-za-prvi-krug">TOP 5 — preporučeno za prvi krug</a></li>
+<li><a href="#sta-radi-dobro-zadrzati-i-istaci">Šta radi dobro (zadržati i istaći)</a></li>
+</ul>
+</li>
+<li><a href="#2-metodologija-i-obuhvat">2. Metodologija i obuhvat</a></li>
+<li><a href="#3-funkcionalni-bugovi">3. Funkcionalni bugovi</a><ul>
+<li><a href="#detalji-kljucnih-funkcionalnih-nalaza">Detalji ključnih funkcionalnih nalaza</a></li>
+</ul>
+</li>
+<li><a href="#4-dizajn-i-ux">4. Dizajn i UX</a><ul>
+<li><a href="#4-1-sta-je-dobro">4.1. Šta je dobro</a></li>
+<li><a href="#4-2-nalazi">4.2. Nalazi</a></li>
+</ul>
+</li>
+<li><a href="#5-responzivnost">5. Responzivnost</a><ul>
+<li><a href="#5-1-rezultati-po-sirinama">5.1. Rezultati po širinama</a></li>
+</ul>
+</li>
+<li><a href="#6-pristupacnost">6. Pristupačnost</a><ul>
+<li><a href="#6-1-rezultati-axe-core-audita-wcag-2-0-2-1-a-aa-best-practice">6.1. Rezultati axe-core audita (WCAG 2.0/2.1 A + AA + best-practice)</a></li>
+<li><a href="#6-2-nalazi">6.2. Nalazi</a></li>
+</ul>
+</li>
+<li><a href="#7-performanse">7. Performanse</a></li>
+<li><a href="#8-bezbednost-i-privatnost-preporuke-bez-eksploatacije">8. Bezbednost i privatnost — preporuke (bez eksploatacije)</a></li>
+<li><a href="#9-inventar-rut-i-status">9. Inventar rutа i status</a></li>
+<li><a href="#10-predlog-plana-za-sastanak">10. Predlog plana za sastanak</a><ul>
+<li><a href="#faza-1-brzi-dobici-1-2-sprinta">Faza 1 — brzi dobici (1–2 sprinta)</a></li>
+<li><a href="#faza-2-srednji-rok-1-2-meseca">Faza 2 — srednji rok (1–2 meseca)</a></li>
+<li><a href="#faza-3-kontinuirano-kvalitet">Faza 3 — kontinuirano (kvalitet)</a></li>
+<li><a href="#pitanja-za-developere-odluke-koje-treba-potvrditi">Pitanja za developere / odluke koje treba potvrditi</a></li>
+</ul>
+</li>
+<li><a href="#11-prilog-detalji-tehnickih-provera">11. Prilog — detalji tehničkih provera</a><ul>
+<li><a href="#11-1-pregledi-interakcija">11.1. Pregledi interakcija</a></li>
+<li><a href="#11-2-ogranicenja-i-napomene-o-merenjima">11.2. Ograničenja i napomene o merenjima</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </nav>
+    <main class="content">
+      <h1 id="estudent-student-etf-bg-ac-rs-qa-pregled-funkcionalnosti-dizajna-responzivnosti-i-pristupacnosti">eStudent (student.etf.bg.ac.rs) — QA pregled funkcionalnosti, dizajna, responzivnosti i pristupačnosti</h1>
+<p><strong>Datum pregleda:</strong> 20. 12. 2026.<br />
+<strong>Platforma:</strong> studentski portal Elektrotehničkog fakulteta u Beogradu — <code>https://student.etf.bg.ac.rs</code><br />
+<strong>Obim:</strong> 39 ruta aplikacije + login stranica; desktop, tablet i mobilni prikazi; svetla i tamna tema; srpski (ćirilica) i engleski jezik.<br />
+<strong>Alati:</strong> Playwright (Chromium), axe-core 4.14.1 (WCAG 2.0/2.1 A + AA + best-practice), Chrome Performance API / PerformanceObserver, ručne provere tastature i ARIA atributa.<br />
+<strong>Poverljivost:</strong> u izveštaju nisu navedeni lični podaci, kredencijali, ocene, finansijski podaci ni druge informacije vezane za studentski nalog. Svi primeri su anonimizovani.</p>
+<blockquote>
+<p>Pregled je rađen neinvazivno, sa studentskim nalogom i isključivo normalnom navigacijom. Nisu pokretane izmene podataka, nisu podnošene prijave ispita, molbe, ankete, izbori predmeta/grupa ni glasanje, i nije rađeno iskorišćavanje bezbednosnih propusta. Nalazi se zasnivaju na DOM/CSS merenjima, mrežnim zapisima i automatizovanim auditima; screenshot-ovi nisu priloženi jer u okruženju za testiranje snimanje ekrana nije verno odražavalo emuliranu širinu viewporta.</p>
+</blockquote>
+<hr />
+<h2 id="1-sazetak-i-najvaznije-preporuke">1. Sažetak i najvažnije preporuke</h2>
+<p>Aplikacija je u dobroj osnovi: vizuelno konzistentna, sa podrškom za svetlu/tamnu temu, korektnim prevodom najvećeg dela interfejsa, jasnom hijerarhijom kartica i vrlo dobrom responzivnom adaptacijom tabela u kartice. Najveći broj problema je „poslednji sloj“: pristupačnost (landmarkovi, H1, kontrast, ARIA stanja), nekoliko rubnih slučajeva na malim ekranima i par konkretnih funkcionalnih bagova.</p>
+<h3 id="top-5-preporuceno-za-prvi-krug">TOP 5 — preporučeno za prvi krug</h3>
+<ol>
+<li><strong>Pretraga na početnoj radi samo na ćirilici.</strong> Unos <code>ispit</code> ili <code>ISPIT</code> vraća 0 rezultata, dok <code>испит</code> vraća 3. (F-01)</li>
+<li><strong>Školarine prikazuju serversku grešku na svakom učitavanju:</strong> API vraća <code>warnings: ["Грешка при учитавању опција странице"]</code>, a frontend je prikazuje kao baner. (F-02)</li>
+<li><strong>Router ne ume da prikaže zabranu pristupa:</strong> za zaštićene/nepostojeće rute u konzoli se loguje <code>Route /access-denied is not registered</code>, a nepostojeća ruta prikazuje „Приступ одбијен“ umesto 404. (F-03)</li>
+<li><strong>Escape ne zatvara overlaje:</strong> mobilni meni, „Више“ bottom sheet i modal „Нова молба“ ostaju otvoreni na Escape. Uz to, fokus ne prelazi u bottom sheet/meni. (A-01)</li>
+<li><strong>Kontrast teksta ne zadovoljava WCAG AA u obe teme:</strong> u tamnoj temi muted tekst <code>#565f89</code> na <code>#24283b</code> ima 2,35:1; u svetloj temi bela slova na zelenim akcionim dugmadima (<code>#28a745</code>) imaju 3,13:1. (A-02)</li>
+</ol>
+<h3 id="sta-radi-dobro-zadrzati-i-istaci">Šta radi dobro (zadržati i istaći)</h3>
+<ul>
+<li>Responzivna transformacija tabela u kartice radi na svim tabelarnim stranicama; na 375 px nema horizontalnog prelivanja ni na jednoj od 39 proverenih ruta.</li>
+<li>Tema (Auto → Light → Dark) i jezik (SR → EN) rade; <code>html lang</code> se menja u <code>en</code>, a najveći deo UI prevoda je kvalitetan.</li>
+<li>Donja navigacija na mobilnom ima <code>nav</code> landmark sa imenom „Брза навигација“, <code>aria-current="page"</code> i spacer koji sprečava preklapanje sadržaja.</li>
+<li>Performanse su uglavnom dobre: sa isključenim kešom medijana FCP ≈ 560 ms, medijana LCP ≈ 888 ms (prosek ≈ 1.012 ms), u proseku ≈ 153 KB po stranici, bez long task-ova &gt; 50 ms u uzorku.</li>
+<li>Modal „Нова молба“ ima <code>role="dialog"</code>, <code>aria-modal="true"</code>, <code>aria-labelledby</code>, Focus trap (Tab ostaje unutar modala) i ispravne labele polja.</li>
+<li>Sesija nakon isteka vraća korisnika na traženu stranicu preko <code>returnTo</code> parametra.</li>
+<li>Login forma ima labele, <code>autocomplete</code> atribute (<code>username</code>, <code>current-password</code>) i pristupačno dugme za prikaz lozinke.</li>
+<li>Striktan CSP (<code>script-src 'self'</code>) je pozitivan bezbednosni signal; spoljni linkovi ka WebMail-u, MSDNAA i login-u koriste <code>target="_blank"</code> + <code>rel="noopener noreferrer"</code>.</li>
+</ul>
+<hr />
+<h2 id="2-metodologija-i-obuhvat">2. Metodologija i obuhvat</h2>
+<table>
+<thead>
+<tr>
+<th>Oblast</th>
+<th>Šta je proveravano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funkcionalnost</td>
+<td>Navigacija kroz 39 ruta, duboki linkovi i reload, dashboard sortiranje i pretraga, obaveštenja (accordion), korisnički meni, filteri ispitnih rokova, raspored časova, modal za novu molbu, bottom navigation i „Више“ sheet na mobilnom, jezik i tema.</td>
+</tr>
+<tr>
+<td>Dizajn / UX</td>
+<td>Hijerarhija naslova i sadržaja, konzistentnost komponenti, gustina tabele/kartica, prazna stanja, poruke o greškama, brojevi/datumi, desktop i mobilni layout.</td>
+</tr>
+<tr>
+<td>Responzivnost</td>
+<td>Širine: 1440, 1024, 768, 414, 390, 375, 360 i 320 px; provera horizontalnog prelivanja, internih scroll kontejnera, prelamanja toolbar-a, ponašanja tabela i modala. Za 320 px je dodatno simuliran mobilni overlay scrollbar (CDP) da bi se razlikovao stvarni mobilni overflow od posledice klasičnog skrolbara.</td>
+</tr>
+<tr>
+<td>Pristupačnost</td>
+<td>axe-core 4.14.1 na 39 stranica aplikacije + login stranici (WCAG 2.0/2.1 A/AA + best-practice), ručna provera fokusa tastature, ARIA stanja (accordion, filter dugmad, tabovi, menu/sheet/modal), touch target dimenzija, kontrast u svetloj i tamnoj temi.</td>
+</tr>
+<tr>
+<td>Performanse</td>
+<td>13 ključnih stranica na 1440×900, keš isključen preko CDP-a; TTFB, FCP, LCP, CLS, long tasks, broj zahteva i transfer po tipu sadržaja, spori API pozivi, duplirani pozivi.</td>
+</tr>
+<tr>
+<td>Bezbednost (pasivno)</td>
+<td>Posmatrani su bezbednosni higijenski detalji bez eksploatacije: spoljni linkovi, HTTP linkovi, CSP, pravila sesije, prikaz internih grešaka, uputstva za lozinku. Penetration test, fuzzing i load test nisu rađeni.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ograničenja pregleda:</strong> jedan studentski nalog (jedna uloga); nisu podnošene transakcije koje menjaju podatke; nisu testirani WebMail eksterni tok, AMRES aktivacija, registracija/uklanjanje passkey-eva, preuzimanje PDF-ova, glasanje, podnošenje molbe/prijave teme; nisu korišćeni realni mobilni uređaji niti Firefox/Safari; prevod na engleski je proveren na nekoliko ključnih stranica, ne na svim. Rezultati performansi su iz jednog merenja i zavise od mreže.</p>
+<hr />
+<h2 id="3-funkcionalni-bugovi">3. Funkcionalni bugovi</h2>
+<p>Prioriteti: <span class="prio p1">P1</span> = visok (funkcionalni bug / blokada), <span class="prio p2">P2</span> = srednji (UX / stabilnost / pristupačnost), <span class="prio p3">P3</span> = nizak / polish / pitanje za developere.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Nalaz</th>
+<th>Dokaz / reprodukcija</th>
+<th>Preporuka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F-01</strong></td>
+<td><span class="prio p1">P1</span></td>
+<td>Pretraga servisa na početnoj je osetljiva na pismo i velika/mala slova.</td>
+<td>Dashboard, pretraga: <code>испит</code> → 3 kartice; <code>ispit</code> → 0; <code>ISPIT</code> → 0; <code>резултати</code> → 1.</td>
+<td>Normalizovati upit: lowercase + transliteracija latinica→ćirilica (ili pretraga obe varijante) i ignorisanje dijakritike. Dodati testove za oba pisma i mešovit unos.</td>
+</tr>
+<tr>
+<td><strong>F-02</strong></td>
+<td><span class="prio p1">P1</span></td>
+<td>Na stranici Školarine i uplate uvek se prikazuje „Грешка при учитавању опција странице“.</td>
+<td>Odgovor <code>POST /api/estudent/skolarine/read</code> ima <code>status: "ok"</code>, ali <code>data.warnings: ["Грешка при учитавању опција странице"]</code>; <code>data.flags</code> je <code>{}</code>. Baner je moguće zatvoriti, ali se vraća na svako učitavanje.</td>
+<td>Istražiti backend za page options / <code>flags</code> za ETF; ispraviti uzrok ili ukloniti warning iz odgovora kada nije akciona greška za korisnika. Logovati detalje na serveru, ne prikazivati generičku grešku studentu.</td>
+</tr>
+<tr>
+<td><strong>F-03</strong></td>
+<td><span class="prio p1">P1</span></td>
+<td>Router ne prikazuje ispravnu stranicu za zabranjen pristup niti 404.</td>
+<td>Rute <code>/ui/student/biografija</code> i <code>/ui/student/datoteke</code>: prikazuje se „Приступ одбијен“ + konzola: <code>[ERROR] [Router] Route /access-denied is not registered — cannot render denial page for /biografija</code>. Nepostojeća ruta <code>/ui/student/nepostojeca-qa-ruta</code>: isti tekst „Приступ одбијен“ umesto 404. Greška se beleži i u „Историја рада“ sa sirovim JSON-om.</td>
+<td>Registrovati <code>/access-denied</code> rutu ili je ukloniti iz fallback logike; za nepoznate rute uvesti zasebnu 404 stranicu („Stranica nije pronađena“) sa linkom na početnu; ne prikazivati interne router greške studentima.</td>
+</tr>
+<tr>
+<td><strong>F-04</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Kratak timeout sesije bez prethodnog upozorenja.</td>
+<td><code>/openapi/auth/features</code>: <code>session_timeout_seconds: 420</code> (7 min). Nakon perioda neaktivnosti aplikacija preusmeri na <code>/ui/auth/?returnTo=...</code>; nema pre-upozorenja i nema očuvanja nezavršenih formi. <code>returnTo</code> nakon prijave radi.</td>
+<td>Produžiti timeout za aktivne sesije ili uvesti upozorenje 60 s pre isteka („Ostajete prijavljeni?“) + čuvanje drafta forma (npr. molba) u localStorage/sessionStorage.</td>
+</tr>
+<tr>
+<td><strong>F-05</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Duplirani API pozivi pri učitavanju.</td>
+<td><code>fetch</code> log: <code>/api/estudent/rezultati/read</code> pozvan 2× na Rezultatima ispita; <code>/api/estudent/obavestenja/read</code> pozvan 2× na Obaveštenjima.</td>
+<td>Ukloniti dvostruko pokretanje (npr. dupli <code>onMount</code>/effect, parent + child fetch); dodati test koji broji pozive po ruti.</td>
+</tr>
+<tr>
+<td><strong>F-06</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Polje „Прилог“ u formi molbe je običan <code>textarea</code>, nema upload fajla.</td>
+<td>Modal „Нова молба“: polja <code>Тип молбе *</code> (custom combobox), <code>Предмет молбе</code>, <code>Образложење</code>, <code>Прилог</code> (textarea); dugmad <code>Сачувај</code> i <code>Одустани</code>.</td>
+<td>Potvrditi da li je prilog trebalo da bude upload; ako nije, preimenovati u „Napomena / opis priloga“ ili dodati file upload sa jasnim ograničenjima. Dugme „Сачувај“ preimenovati u „Пошаљи молбу“ ako se odmah podnosi.</td>
+</tr>
+<tr>
+<td><strong>F-07</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>MSDNAA link vodi na <code>http://</code> (nešifrovano).</td>
+<td>Na stranici MSDNAA link <code>http://msdnaa.etf.rs</code> (<code>target="_blank"</code>, <code>rel="noopener noreferrer"</code>).</td>
+<td>Prebaciti na HTTPS ako servis podržava; ako ne, dodati upozorenje ili tražiti održavanje HTTPS-a.</td>
+</tr>
+<tr>
+<td><strong>F-08</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>WebMail link vodi na opšti Outlook link.</td>
+<td>„Отвори WebMail“ → <code>https://outlook.cloud.microsoft/mail/</code> u novom tabu.</td>
+<td>Proveriti da li je to namenjen URL za studentske naloge; dodati kratko uputstvo (koji nalog/email koristiti).</td>
+</tr>
+<tr>
+<td><strong>F-09</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Nekoliko ruta postoji u klijentskom kodu, ali prikazuje „Није доступно“ / „Приступ одбијен“.</td>
+<td>„Није доступно“: <code>raspored-vezbi</code>, <code>raspored-grupa</code>, <code>raspored-istorija</code>, <code>prisustvo-nastavi</code>, <code>razmena-studenata</code>, <code>stipendije</code>, <code>biblioteka</code>, <code>/ui/user/mfa</code>. „Приступ одбијен“: <code>biografija</code>, <code>datoteke</code>. Nisu u glavnom meniju.</td>
+<td>Potvrditi da li su namerno role/feature-gated. Ako rute ostaju dostupne iz starih bookmark-a, prikazati jasno objašnjenje i put nazad; ukloniti mrtve rute iz klijentskog bundle-a ako se ne koriste.</td>
+</tr>
+<tr>
+<td><strong>F-10</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Prikaz tehničkih podataka u „Историја рада“.</td>
+<td>Tabela prikazuje akcije <code>pregled</code>, <code>error</code>, ciljeve <code>router</code>, <code>ispitni rokovi</code>, <code>skolarine/uplate</code> i sirove JSON detalje (npr. <code>{"to":"/obavestenja"}</code> i cele router poruke grešaka).</td>
+<td>Lokalizovati i humanizovati prikaz („Pregledao stranicu: Ispitni rokovi“), sakriti interne error stack/JSON od studenata ili ga prikazati samo u debug režimu; zadržati detalje u server logovima.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="detalji-kljucnih-funkcionalnih-nalaza">Detalji ključnih funkcionalnih nalaza</h3>
+<p><strong>F-01 — pretraga (dokaz):</strong> sa 24 kartice servisa na dashboardu, unos <code>испит</code> filtrira na „Резултати испита“, „Испитни рокови“, „Испити“; unos <code>ispit</code> i <code>ISPIT</code> daje prazan spisak. Ovo je realan problem jer veliki deo studenata koristi latinicu pri kucanju. Isti problem se može javiti i za nazive sa dijakriticima (npr. <code>predmeti</code>/<code>предмети</code>).</p>
+<p><strong>F-02 — Školarine (dokaz):</strong> serverski odgovor je <code>200 OK</code> i sadrži ceo objekt računa, ali polje <code>warnings</code> sadrži tačno „Грешка при учитавању опција странице“. Uzrok je gotovo sigurno na backend-u (učitavanje page options za instancu ETF), a ne u mreži, jer nema 4xx/5xx odgovora niti <code>fetch</code> grešaka.</p>
+<p><strong>F-03 — router (dokaz):</strong> konzola beleži dve poruke za svaki slučaj: <code>[WARN] [Router] Access denied to route: /datoteke</code> i <code>[ERROR] [Router] Route /access-denied is not registered — cannot render denial page for /datoteke</code>. Kod nepostojeće rute poruka je „Access denied“ umesto „Not found“, što je zbunjujuće i za studenta i za podršku.</p>
+<p><strong>F-04 — sesija:</strong> timeout je konfigurisan na 420 s. Nakon isteka, URL postaje <code>/ui/auth/?returnTo=%2Fui%2Fstudent%2Fskolarine</code>; nakon ponovne prijave korisnik se vraća na Školarine. Preporuka je da se pre isteka prikaže dijalog sa odbrojavanjem i produži sesija aktivnošću, jer forma molbe može lako da traje duže od 7 minuta.</p>
+<hr />
+<h2 id="4-dizajn-i-ux">4. Dizajn i UX</h2>
+<h3 id="4-1-sta-je-dobro">4.1. Šta je dobro</h3>
+<ul>
+<li><strong>Vizuelni sistem</strong> je uredan i konzistentan: tamna i svetla tema koriste iste tokene, zaobljene ivice, jasnu tipografsku skalu i dosledne ikone.</li>
+<li><strong>Desktop layout</strong> koristi centriran kontejner do 1296 px sa 4-kolonskom mrežom kartica na dashboardu (kartice ≈ 287 px), što je udobno za pregled na širokim ekranima.</li>
+<li><strong>Mobilni dashboard</strong> uredno slaže toolbar (sort dugmad iznad pretrage), a servisi su velike kartice sa jasnim naslovom i opisom.</li>
+<li><strong>Tabele na mobilnom</strong> se transformišu u kartice (<code>.card-list</code>) umesto horizontalnog skrolovanja — ovo je najjača responzivna odluka u aplikaciji.</li>
+<li><strong>Prazna stanja</strong> („Нема обавештења“, „Нема молби“, „Нема дисциплинских мера“) su jasna i konzistentna.</li>
+<li><strong>Bottom navigation</strong> na mobilnom je korisna prečica i ima dobru semantiku (<code>nav</code>, <code>aria-label</code>, <code>aria-current</code>).</li>
+</ul>
+<h3 id="4-2-nalazi">4.2. Nalazi</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Nalaz</th>
+<th>Šta je uočeno / preporuka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D-01</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Mobilne liste kartica su ekstremno dugačke.</td>
+<td><code>Rezultati ispita</code>: 74 kartice (29 pregledanih + 45 nepoloženih) → visina stranice <strong>29.070 px</strong> na 375 px. <code>Ispiti</code>: 17 kartica × ≈330 px → <strong>6.948 px</strong>. <code>Biranje predmeta</code>: 11 kartica → 3.462 px; <code>Aktivnosti</code>: 11 kartica → 2.008 px; <code>ŠV 20</code>: 3.283 px. <strong>Preporuka:</strong> paginacija ili „Prikaži još“, filteri (položeni/nepoloženi, ispitni rok), kompaktnije kartice sa sažetkom i sekcijama koje se otvaraju (npr. „Prikaži detalje“).</td>
+</tr>
+<tr>
+<td><strong>D-02</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Nedosledan format decimalnog broja.</td>
+<td><code>Ispiti</code>: „Стање на рачуну: <strong>0.00</strong>“ (tačka); <code>Školarine</code>: „0,00“ (zarez). <strong>Preporuka:</strong> centralizovati locale formatiranje (sr: zarez, EN: tačka) kroz helper/util.</td>
+</tr>
+<tr>
+<td><strong>D-03</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Tehnički detalji u korisničkom interfejsu.</td>
+<td>Vidi F-10 (istorija rada) i prikaz grešaka. Korisniku treba prikazati razumljiv opis, a ne <code>error.Router</code> JSON.</td>
+</tr>
+<tr>
+<td><strong>D-04</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Naziv „Скривени банери (1)“ nije intuitivan.</td>
+<td>Na dashboardu dugme otvara „Питања и одговори (Q&amp;A)“ sa dugmetom „Врати“; nije jasno da su to prethodno sakrivena obaveštenja koja mogu da se vrate. <strong>Preporuka:</strong> preimenovati u „Sakrivena obaveštenja (1)“ ili prikazati preview/opis.</td>
+</tr>
+<tr>
+<td><strong>D-05</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Verzija aplikacije je stavka menija.</td>
+<td>U korisničkom meniju nalazi se <code>Верзија 5cc2157f</code> kao <code>menuitem</code> dugme. <strong>Preporuka:</strong> prikazati je kao običan tekst na dnu menija/about dijaloga, bez <code>menuitem</code> role; proslediti hash za support.</td>
+</tr>
+<tr>
+<td><strong>D-06</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Jezička konzistentnost u EN režimu.</td>
+<td>UI je preveden, ali <code>document.title</code> ostaje „Студентски сервис - Електротехнички факултет“; serverske poruke (npr. warning na Školarinama) ostaju na srpskom; nazivi predmeta i nastavnika ostaju u originalu. <strong>Preporuka:</strong> odlučiti šta se prevodi (UI vs podaci) i prevesti bar naslov taba i serverske poruke.</td>
+</tr>
+<tr>
+<td><strong>D-07</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Nemogućnost samostalne promene zaboravljene lozinke.</td>
+<td><code>/openapi/auth/features</code>: <code>forgot_password: false</code>, <code>change_password: false</code>; stranica „Промена лозинке“ upućuje na <code>login.etf.bg.ac.rs</code>, a pomoć kaže da se nalog/lozinka izdaju Lično u Računskom centru. <strong>Preporuka:</strong> ako institucija dozvoli, omogućiti self-service reset; u suprotnom jasno istaći radno vreme i kontakt pre prijave.</td>
+</tr>
+<tr>
+<td><strong>D-08</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Trenutna stranica nije uvek jasno naznačena.</td>
+<td><code>aria-current="page"</code> postoji u bottom nav; potrebno je proveriti da je aktivan link i u drugim navigacijama/breadcrumb-u kroz sve stranice.</td>
+</tr>
+<tr>
+<td><strong>D-09</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Nizak kontrast u svetloj temi na tabelama.</td>
+<td>Videti A-02: akciona dugmad „Пријави“/„Потврди излазак“ na Ispitima (18 čvorova) ne prolaze AA u svetloj temi.</td>
+</tr>
+<tr>
+<td><strong>D-10</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Mali touch target-i na mobilnom.</td>
+<td>Videti A-06: akciona dugmad u karticama su visoka 26 px, theme toggle 36×36, hamburger 44×30, dugme za zatvaranje warning-a na Školarinama je 13×16 px.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-responzivnost">5. Responzivnost</h2>
+<h3 id="5-1-rezultati-po-sirinama">5.1. Rezultati po širinama</h3>
+<ul>
+<li><strong>1440 / 1024 / 768 px:</strong> nema horizontalnog prelivanja; sadržaj se prilagođava. Na 1440 px kontejner je centriran (max 1296 px, margine ≈64 px), dashboard je 4 kolone.</li>
+<li><strong>375 px:</strong> nema horizontalnog prelivanja ni na jednoj od 39 proverenih ruta. Tabele se prikazuju kao kartice, toolbar se prelamа, a bottom nav je vidljiv i ne prekriva sadržaj zahvaljujući spaceru (≈56 px). <strong>390 / 414 / 360 px</strong> (spot-provere ključnih stranica): bez prelivanja.</li>
+<li><strong>320 px:</strong> two edge-case-a (dole). Sa klasičnim skrolbarom (desktop Chrome sužen na 320 px) razlike su veće; sa mobilnim overlay skrolbarom (simulirano CDP-om) ostaju manji, ali realni problemi.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Stranica / element</th>
+<th>Nalaz</th>
+<th>Preporuka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R-01</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td><code>istorija-rada</code> — <code>.cache-note</code> („Ажурира се на 1 сат“)</td>
+<td>Na 320 px stranica ima <code>scrollWidth</code> 331 px vs <code>clientWidth</code> 320 px → <strong>11 px horizontalnog prelivanja</strong> (i sa overlay skrolbarom). Element ne može da se skupi/prelomi u redu filtera.</td>
+<td>Dozvoliti wrap u headeru filtera (<code>flex-wrap: wrap</code>), smanjiti gap ili prebaciti napomenu u novi red; proveriti i 320 px screenshot testom.</td>
+</tr>
+<tr>
+<td><strong>R-02</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td><code>uverenja</code> — <code>.cards</code></td>
+<td>Grid ima fiksnu kolonu <code>grid-template-columns: 288px</code> u kontejneru širine 239 px (na 320 px sa klasičnim skrolbarom): prelivanje <strong>16 px</strong>; na 320 px sa overlay skrolbarom prelivanje <strong>1 px</strong>. Element je na samoj ivici i lako se klipuje pri zaokruživanju.</td>
+<td>Koristiti <code>grid-template-columns: minmax(0, 1fr)</code> na mobilnom (ili <code>repeat(auto-fit, minmax(min(288px, 100%), 1fr))</code>), i <code>width: 100%</code> na <code>.card</code>.</td>
+</tr>
+<tr>
+<td><strong>R-03</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td><code>skolarine</code> — uplatnica</td>
+<td><code>.uplatnica-wrapper</code> ima sadržaj širine <strong>652 px</strong> u vidljivom kontejneru <strong>294 px</strong> na 375 px; horizontalni skrol postoji (<code>overflow-x: auto</code>), ali nema vizuelne najave da ima još sadržaja. Deo forme je odsečen na prvi pogled.</td>
+<td>Dodati vidljivi scroll hint/fade na ivici, omogućiti zoom-to-fit ili napraviti pojednostavljenu mobilnu verziju uplatnice (npr. kolone u 2 reda).</td>
+</tr>
+<tr>
+<td><strong>R-04</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td><code>raspored-casova</code> — tab traka</td>
+<td>Na 320 px <code>.tabs</code> ima <code>scrollWidth</code> 284 px vs <code>clientWidth</code> 239 px; tab „Слободна сала“ je odsečen desno, ali traka je horizontalno skrolabilna. Na 375+ se uklapa.</td>
+<td>Na najmanjim ekranima omogućiti prelamanje tabova u 2 reda ili dodati jasnu strelicu/indikator skrolovanja.</td>
+</tr>
+<tr>
+<td><strong>R-05</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Dashboard na mobilnom</td>
+<td>24 servisa u jednoj koloni → visina ≈3.250 px na 390 px. Pretraga i „Najčešće“ pomažu, ali lista je dugačka.</td>
+<td>Razmotriti 2-kolonsku mrežu na ≥360 px sa manjim karticama ili grupisanje po kategorijama (Ispiti, Finansije, Podaci, Ostalo).</td>
+</tr>
+<tr>
+<td><strong>R-06</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td><code>ispiti</code>, <code>rezultati-ispita</code></td>
+<td>Kartice su previsoke (prva kartica Ispita ≈330 px; 17 kartica = 6.948 px; Rezultati 29.070 px).</td>
+<td>Vidi D-01. Predlog: kompaktniji red u kartici, sažetak + proširivanje.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pozitivno:</strong> na 375 px čak i najkompleksnije stranice (Rezultati, Ispiti, Upisi, Aktivnosti, Školarine, Raspored) nemaju horizontalni page-level overflow. Na 320 px prelivanje je ograničeno na gore navedene dve stranice.</p>
+<hr />
+<h2 id="6-pristupacnost">6. Pristupačnost</h2>
+<h3 id="6-1-rezultati-axe-core-audita-wcag-2-0-2-1-a-aa-best-practice">6.1. Rezultati axe-core audita (WCAG 2.0/2.1 A + AA + best-practice)</h3>
+<p>Testirano: <strong>39 ruta aplikacije</strong> (student + user) i <strong>login stranica</strong> u odvojenoj sesiji. Prikazani su zbirni rezultati; broj čvorova za <code>region</code> je uzet iz 29 stranica gde je agregiran (indikativno).</p>
+<table>
+<thead>
+<tr>
+<th>Pravilo (axe rule)</th>
+<th>Nivo</th>
+<th>Pogođene stranice</th>
+<th>Čvorovi</th>
+<th>Opis problema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>landmark-one-main</code></td>
+<td>moderate</td>
+<td><strong>39 / 39</strong> (+ login)</td>
+<td>39 (+1)</td>
+<td>Nijedna stranica nema <code>&lt;main&gt;</code> landmark.</td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td>moderate</td>
+<td><strong>39 / 39</strong> (+ login)</td>
+<td>1.095 (na 29 stranica)</td>
+<td>Sadržaj nije unutar landmark regiona (header/nav/main/footer).</td>
+</tr>
+<tr>
+<td><code>page-has-heading-one</code></td>
+<td>moderate</td>
+<td><strong>34 / 39</strong></td>
+<td>34</td>
+<td>H1 postoji samo na: <code>promena-grupe</code>, <code>aktivnosti</code>, <code>izbor-profila</code>, <code>molba</code>, <code>izbor-delegata</code>. Ostale stranice počinju sa H3 ili H2.</td>
+</tr>
+<tr>
+<td><code>color-contrast</code></td>
+<td>serious</td>
+<td>4 stranice (tamna) + 4 testirane u svetloj temi</td>
+<td>8 (tamna) / 27 (svetla, 4 stranice)</td>
+<td>Detalji u A-02.</td>
+</tr>
+<tr>
+<td><code>empty-table-header</code></td>
+<td>minor</td>
+<td><strong>7</strong> (ispiti, rezultati-ispita, ispitni-rokovi, spiskovi, aktivnosti, obaveze, credentials)</td>
+<td>9</td>
+<td>Prazna <code>th</code> ćelija u akcionoj koloni (<code>.actions-col</code>, <code>.actions-header</code>).</td>
+</tr>
+<tr>
+<td><code>label-content-name-mismatch</code></td>
+<td>serious</td>
+<td><strong>1</strong> (<code>ispitni-rokovi</code>)</td>
+<td>8</td>
+<td>Vidljiv tekst „моји“/„сви“ nije deo pristupačnog imena „Прикажи моје испите“ / „Прикажи све испите“.</td>
+</tr>
+<tr>
+<td><code>presentation-role-conflict</code></td>
+<td>minor</td>
+<td><strong>1</strong> (dashboard)</td>
+<td>24</td>
+<td>Elementi sa <code>role="presentation"</code> i ARIA atributima na karticama/ikonama.</td>
+</tr>
+<tr>
+<td>Login stranica</td>
+<td>serious/moderate</td>
+<td>1</td>
+<td>3 + 1 + 10</td>
+<td><code>color-contrast</code> (3 čvora, npr. 4,44:1 za dugme u zaglavlju), <code>landmark-one-main</code>, <code>region</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-2-nalazi">6.2. Nalazi</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Nalaz</th>
+<th>Dokaz</th>
+<th>Preporuka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A-01</strong></td>
+<td><span class="prio p1">P1</span></td>
+<td>Escape ne zatvara preklope i fokus nije uvek ispravan.</td>
+<td>Mobilni meni (<code>menu-mobile.open</code>) ostaje otvoren posle Escape; bottom sheet „Више“ (<code>role=dialog</code>, <code>aria-modal=true</code>) ostaje otvoren; modal „Нова молба“ takođe ostaje otvoren (provereno: <code>stillOpen: true</code>). Kod bottom sheet-a fokus ostaje na <code>BODY</code>; kod menija takođe. Modal „Нова молба“ ima ispravan focus trap (Tab ciklus ostaje unutar dijaloga) i <code>aria-labelledby</code>.</td>
+<td>Uvesti globalni Escape handler koji zatvara aktivni overlay i vraća fokus na trigger dugme. Za meni i sheet koristiti focus trap + <code>inert</code>/<code>aria-hidden</code> na pozadini + zaključavanje scroll-a.</td>
+</tr>
+<tr>
+<td><strong>A-02</strong></td>
+<td><span class="prio p1">P1</span></td>
+<td>Kontrast teksta ispod WCAG AA (4,5:1 za normalan tekst).</td>
+<td><strong>Tamna tema:</strong> muted tekst <code>#565f89</code> na <code>#24283b</code> = <strong>2,35:1</strong> („Нема обавештења.“, datumi obaveštenja, „Учитавање...“); aktivni chip „Компактно“ beli tekst na <code>#7aa2f7</code> = <strong>2,51:1</strong>; <code>.label</code> na Završnom radu = 2,51:1. <strong>Svetla tema:</strong> datum obaveštenja <code>#9ca3af</code> na <code>#fff</code> = <strong>2,53:1</strong>; footer <code>#6c757d</code> na <code>#f1f3f5</code> = <strong>4,21:1</strong>; zelena akciona dugmad „Пријави“ / „Потврди излазак“ (bela na <code>#28a745</code>) = <strong>3,13:1</strong> (18 čvorova na <code>ispiti</code>).</td>
+<td>Podići kontrast tokena: muted tekst na ≥4,5:1 u obe teme; tamnija zelena pozadina za success dugmad ili tamni tekst; tamnija pozadina aktivnog chip-a; footer na ≥4,5:1. Proveriti sve parove kroz automated axe/contrast test u CI-ju.</td>
+</tr>
+<tr>
+<td><strong>A-03</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Dokument nema <code>&lt;main&gt;</code> ni H1 na većini stranica; naslov taba se ne menja pri SPA navigaciji.</td>
+<td>39/39 bez <code>&lt;main&gt;</code>; 34/39 bez H1; naslov taba je uvek „Студентски сервис - Електротехнички факултет“ i nakon prelaska Dashboard → Obaveštenja (SPA); u EN režimu naslov ostaje na srpskom.</td>
+<td>Dodati <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main id="main"&gt;</code>, <code>&lt;footer&gt;</code> oko odgovarajućih delova; jedan H1 po stranici (npr. naslov stranice); postavljati <code>document.title</code> po ruti i jeziku (npr. <code>Obaveštenja — eStudent</code>).</td>
+</tr>
+<tr>
+<td><strong>A-04</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Mobilni meni nema ARIA atribucije i nije lokalizovan.</td>
+<td>Hamburger ima <code>aria-label="Menu"</code> na srpskom interfejsu i nema <code>aria-expanded</code>; panel <code>.menu-mobile</code> nema <code>role</code>, <code>aria-modal</code>; pozadina nije zaključana (<code>body overflow: auto scroll</code>); postoji i „Close menu“ dugme na engleskom.</td>
+<td><code>aria-label="Meni"</code> / „Zatvori meni“, <code>aria-expanded</code>, <code>aria-controls</code>; panel kao <code>role="dialog" aria-modal="true"</code> ili nav drawer sa focus trap-om; blokirati skrol pozadine; prevesti sve labele.</td>
+</tr>
+<tr>
+<td><strong>A-05</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Filter dugmad „моји/сви“ na Ispitnim rokovima imaju neusklađena pristupačna imena i nemaju stanje selekcije.</td>
+<td>8 dugmadi: vidljivi tekst <code>моји</code>/<code>сви</code>, <code>aria-label="Прикажи моје испите"</code>/„Прикажи све испите“, bez <code>aria-pressed</code>. Sva dugmad za isti tip imaju identičan aria-label bez konteksta roka.</td>
+<td>Uskladiti vidljivi tekst i pristupačno ime (npr. „Moji ispiti — [naziv roka]“), dodati <code>aria-pressed</code> ili radio-group semantiku; grupisati kontrole po roku.</td>
+</tr>
+<tr>
+<td><strong>A-06</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Mali touch target-i (isпод preporučenih 44×44 px).</td>
+<td>„Пријави“ 64×26, „Детаљи“ 61×26, „Преузми PDF“ 93×26, „Бирај предмете“ 106×26, breadcrumb 71×27, theme toggle 36×36, hamburger 44×30, close „✕“ na Školarinama 13×16, select filteri 70×19.</td>
+<td>Na mobilnom povećati minimalnu visinu akcionih dugmadi na 40–44 px i proširiti hit area ikonica (naročito „✕“); poštovati WCAG 2.2 SC 2.5.8 (min 24×24) i ciljati 44 px za primarne akcije.</td>
+</tr>
+<tr>
+<td><strong>A-07</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Prazne <code>th</code> u akcionim kolonama.</td>
+<td><code>empty-table-header</code> na 7 stranica (Ispiti, Rezultati, Ispitni rokovi, Spiskovi, Aktivnosti, Obaveze, Ključevi).</td>
+<td>Dodati <code>&lt;th class="sr-only"&gt;Akcije&lt;/th&gt;</code> (ili <code>aria-label="Akcije"</code> na <code>th</code>/tabelu) i <code>scope="col"</code>.</td>
+</tr>
+<tr>
+<td><strong>A-08</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Accordion obaveštenja ne prenosi otvoreno/zatvoreno stanje.</td>
+<td>Dugmad <code>.notice-header</code> nemaju <code>aria-expanded</code> ni <code>aria-controls</code> (provereno pre i posle klika: <code>null</code>). Sadržaj se vizuelno otvara.</td>
+<td>Dodati <code>aria-expanded</code> (true/false) i <code>aria-controls</code> sa <code>id</code> sadržaja; po potrebi <code>region</code>/<code>aria-labelledby</code>.</td>
+</tr>
+<tr>
+<td><strong>A-09</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Pretraga na dashboardu nema pristupačno ime.</td>
+<td><code>input.search-input</code> ima samo <code>placeholder="Претрага..."</code>, bez <code>&lt;label&gt;</code>, <code>aria-label</code> ili <code>aria-labelledby</code>.</td>
+<td>Dodati <code>&lt;label class="sr-only" for="..."&gt;Pretraga servisa&lt;/label&gt;</code> ili <code>aria-label</code>.</td>
+</tr>
+<tr>
+<td><strong>A-10</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Tabovi i chip-ovi nisu konzistentni.</td>
+<td>Na <code>raspored-casova</code> dva taba su obična <code>&lt;button&gt;</code> bez <code>role="tab"</code>/<code>aria-selected</code> (dok npr. Molba ima <code>role="tablist"</code>/<code>role="tab"</code>). Aktivni chip „Компактно“ nema <code>aria-pressed</code>.</td>
+<td>Ujednačiti komponentu tabova (ARIA tab pattern + strelice tastature) i chip filtere (<code>aria-pressed</code>), ili koristiti native radio/segmented control.</td>
+</tr>
+<tr>
+<td><strong>A-11</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td><code>presentation-role-conflict</code> na dashboardu.</td>
+<td>24 čvora sa <code>role="presentation"</code> i ARIA atributima.</td>
+<td>Ukloniti konfliktne role ili ARIA atribute sa dekorativnih elemenata; ikone označiti <code>aria-hidden="true"</code>.</td>
+</tr>
+<tr>
+<td><strong>A-12</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Nema skip-to-content linka; prvi Tab fokus ide na logo link.</td>
+<td>Na dashboardu nema linka „Preskoči na sadržaj“; fokus prati DOM red (logo → tema → korisnički meni → sadržaj).</td>
+<td>Dodati skip link kao prvi fokusabilni element, usmeren na <code>#main</code>.</td>
+</tr>
+<tr>
+<td><strong>A-13</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Poruke o greškama/statusu nisu <code>role="status"</code>/<code>alert</code>.</td>
+<td>Warning na Školarinama je običan <code>&lt;p&gt;</code>/div; poruka „Учитавање...“ nema <code>aria-live</code>.</td>
+<td>Dinamičke poruke obavestiti kroz <code>role="status"</code> (blage) ili <code>role="alert"</code> (greške), uz <code>aria-live="polite"</code>.</td>
+</tr>
+<tr>
+<td><strong>A-14</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Dva „Преузми PDF“ dugmeta imaju identično pristupačno ime.</td>
+<td>Na Uverenjima dva dugmeta imaju isti accessible name.</td>
+<td>Dodati kontekst u <code>aria-label</code> („Preuzmi uverenje o studiranju (PDF)“ / „Preuzmi potvrdu za dom (PDF)“).</td>
+</tr>
+<tr>
+<td><strong>A-15</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Login stranica: blagi kontrast i landmark problemi.</td>
+<td>axe: 3 čvora <code>color-contrast</code> (npr. 4,44:1 na dugmetu u zaglavlju), <code>landmark-one-main</code>, <code>region</code>. Inputi imaju labele i <code>autocomplete</code> (dobar deo).</td>
+<td>Popraviti kontrast, dodati <code>&lt;main&gt;</code> oko forme; proveriti poruke o grešci pri neuspešnoj prijavi (nisu testirane).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-performanse">7. Performanse</h2>
+<p>Mereno na 1440×900, keš isključen (CDP), jedan prolaz; vrednosti su u ms, transfer u KB (sa kompresijom).</p>
+<table>
+<thead>
+<tr>
+<th>Stranica</th>
+<th style="text-align: right;">TTFB</th>
+<th style="text-align: right;">FCP</th>
+<th style="text-align: right;">LCP</th>
+<th style="text-align: right;">CLS</th>
+<th style="text-align: right;">Zahtevi</th>
+<th style="text-align: right;">Ukupno KB</th>
+<th style="text-align: right;">JS KB</th>
+<th style="text-align: right;">API pozivi</th>
+<th>Napomena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/ui/student/</code></td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">888</td>
+<td style="text-align: right;">0,000</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">8</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/ui/student/ispiti</code></td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">564</td>
+<td style="text-align: right;">1.244</td>
+<td style="text-align: right;">0,030</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">7</td>
+<td>LCP &gt; 1 s</td>
+</tr>
+<tr>
+<td><code>/ui/student/rezultati-ispita</code></td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">1.120</td>
+<td style="text-align: right;">1.664</td>
+<td style="text-align: right;"><strong>0,277</strong></td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">8</td>
+<td>dupli <code>rezultati/read</code>; najveći CLS</td>
+</tr>
+<tr>
+<td><code>/ui/student/ispitni-rokovi</code></td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">1.048</td>
+<td style="text-align: right;">1.324</td>
+<td style="text-align: right;">0,010</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">7</td>
+<td><code>client_activity</code> pending &gt; 8 s</td>
+</tr>
+<tr>
+<td><code>/ui/student/biranje-predmeta</code></td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">752</td>
+<td style="text-align: right;">0,000</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">7</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/ui/student/skolarine</code></td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">792</td>
+<td style="text-align: right;">0,014</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">8</td>
+<td>warning u odgovoru</td>
+</tr>
+<tr>
+<td><code>/ui/student/raspored-casova</code></td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">1.028</td>
+<td style="text-align: right;">1.468</td>
+<td style="text-align: right;">0,022</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">7</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/ui/student/upisi</code></td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;"><strong>1.436</strong></td>
+<td style="text-align: right;"><strong>1.892</strong></td>
+<td style="text-align: right;">0,044</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">8</td>
+<td>najsporiji FCP/LCP</td>
+</tr>
+<tr>
+<td><code>/ui/student/istorija-rada</code></td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">1.060</td>
+<td style="text-align: right;">0,033</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">7</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/ui/student/molba</code></td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">536</td>
+<td style="text-align: right;">0,000</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">10</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/ui/student/uverenja</code></td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">444</td>
+<td style="text-align: right;">0,000</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">7</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/ui/user/credentials</code></td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">552</td>
+<td style="text-align: right;">0,018</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">6</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/ui/student/obavestenja</code></td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">364</td>
+<td style="text-align: right;">536</td>
+<td style="text-align: right;">0,000</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">8</td>
+<td>dupli <code>obavestenja/read</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zbirno:</strong> medijana FCP ≈ 560 ms; medijana LCP ≈ 1.060 ms; prosečan transfer ≈ 153 KB po stranici; 0 long task-ova &gt; 50 ms u uzorku; najveći pojedinačni resurs je <code>global-*.js</code> (≈44 KB), zatim logo PNG (≈23 KB).</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Nalaz</th>
+<th>Preporuka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P-01</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Visok CLS na Rezultatima ispita (0,277) i sporiji LCP na Upisima (1.892 ms) i Rezultatima (1.664 ms).</td>
+<td>Rezervisati visinu za sadržaj koji se učitava (skeleton sa istom visinom), ne renderovati celu tabelu/kartice odjednom (pagination/virtualizacija), prioritizovati API poziv i smanjiti početni payload (33 KB na Rezultatima).</td>
+</tr>
+<tr>
+<td><strong>P-02</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Dupli API pozivi (F-05).</td>
+<td>Ukloniti duple pozive; smanjuje vreme do sadržaja i opterećenje servera.</td>
+</tr>
+<tr>
+<td><strong>P-03</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Dugoživeći zahtev <code>/api/sys/client_activity</code> stoji otvoren &gt; 8,6 s na Ispitnim rokovima (sprečava <code>networkidle</code>).</td>
+<td>Proveriti da li je u pitanju namerni heartbeat/long-poll; ako jeste, dokumentovati i ograničiti; ako nije, ispraviti ili preći na <code>sendBeacon</code>/kratke intervale.</td>
+</tr>
+<tr>
+<td><strong>P-04</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Logo PNG je 23 KB; može biti SVG/WebP.</td>
+<td>Zameniti logo vektorskim SVG-om (već postoji favicon SVG) ili optimizovanim WebP/PNG-om sa <code>srcset</code>; smanjiti početni transfer.</td>
+</tr>
+<tr>
+<td><strong>P-05</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>FCP/LCP variraju između ruta (300 ms–1.892 ms).</td>
+<td>Uvesti budžet (npr. LCP &lt; 1,5 s na 4G, CLS &lt; 0,1) i Lighthouse CI/Lab merenje u pipeline-u.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-bezbednost-i-privatnost-preporuke-bez-eksploatacije">8. Bezbednost i privatnost — preporuke (bez eksploatacije)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>P</th>
+<th>Nalaz</th>
+<th>Preporuka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S-01</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Login stranica prikazuje tačan obrazac inicijalne lozinke („ETF.матични број“) i korisničko ime. <code>forgot_password</code> i <code>change_password</code> su onemogućeni, <code>mfa_enabled</code> je false.</td>
+<td>Uputstvo o inicijalnoj lozinci premestiti u sklopivi help (već postoji „Помоћ при пријави“) ili skratiti; uvesti obaveznu promenu lozinke pri prvoj prijavi; razmotriti MFA i bolji UX za passkey-eve („Кључеви“).</td>
+</tr>
+<tr>
+<td><strong>S-02</strong></td>
+<td><span class="prio p2">P2</span></td>
+<td>Osetljivi lični podaci (npr. JMBG, adresa, finansije) prikazuju se u celosti bez maskiranja.</td>
+<td>Maskirati JMBG/broj računa po defaultu (npr. <code>2410***015</code>) uz dugme „Prikaži“; korisno za rad na deljenom ekranu.</td>
+</tr>
+<tr>
+<td><strong>S-03</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Verzija aplikacije je vidljiva studentima u meniju.</td>
+<td>Premestiti u „O aplikaciji“/support sekciju; zadržati hash za dijagnostiku.</td>
+</tr>
+<tr>
+<td><strong>S-04</strong></td>
+<td><span class="prio p3">P3</span></td>
+<td>Interni error detalji (router greške, JSON rute) prikazuju se u „Историја рада“.</td>
+<td>Sakriti tehničke detalje od krajnjih korisnika; zadržati ih u server logovima (vidi F-10).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pozitivno:</strong> prisutan je striktan CSP (<code>script-src 'self'</code>), spoljni linkovi koriste <code>noopener noreferrer</code>, a aplikacija ne izlaže stack trace na stranicama grešaka (osim pomenutog JSON-a u istoriji rada).</p>
+<hr />
+<h2 id="9-inventar-rut-i-status">9. Inventar rutа i status</h2>
+<table>
+<thead>
+<tr>
+<th>Ruta</th>
+<th>Sekcija</th>
+<th>Status</th>
+<th>Napomena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/ui/auth/</code></td>
+<td>Prijava</td>
+<td>OK</td>
+<td>axe 3 kontrastna čvora; 320 px bez overflow-a; autocomplete OK.</td>
+</tr>
+<tr>
+<td><code>/ui/student/</code></td>
+<td>Početna</td>
+<td>OK</td>
+<td>24 servisa; 4 kolone (1440) / 1 kolona (375); pretraga F-01; hidden banner D-04.</td>
+</tr>
+<tr>
+<td><code>/ui/student/obavestenja</code></td>
+<td>Obaveštenja</td>
+<td>OK</td>
+<td>5 starih obaveštenja; accordion A-08; dupli API F-05.</td>
+</tr>
+<tr>
+<td><code>/ui/student/ispiti</code></td>
+<td>Ispiti</td>
+<td>OK</td>
+<td>Tabela→kartice (17); 6.948 px na 375; mali targeti A-06; light contrast A-02.</td>
+</tr>
+<tr>
+<td><code>/ui/student/rezultati-ispita</code></td>
+<td>Rezultati ispita</td>
+<td>OK</td>
+<td>74 kartice → 29.070 px na 375; CLS 0,277; dupli API.</td>
+</tr>
+<tr>
+<td><code>/ui/student/ispitni-rokovi</code></td>
+<td>Ispitni rokovi</td>
+<td>OK</td>
+<td>4 roka; label mismatch A-05; empty th A-07; pending <code>client_activity</code>.</td>
+</tr>
+<tr>
+<td><code>/ui/student/biranje-predmeta</code></td>
+<td>Predmeti</td>
+<td>OK</td>
+<td>11 predmeta; 3.462 px na 375.</td>
+</tr>
+<tr>
+<td><code>/ui/student/raspored-casova</code></td>
+<td>Raspored časova</td>
+<td>OK</td>
+<td>Tabovi bez ARIA tab semantike A-10; 320 px horizontalni scroll tab trake; dobra dnevna kartica na mobilnom.</td>
+</tr>
+<tr>
+<td><code>/ui/student/promena-grupe</code></td>
+<td>Promena grupe</td>
+<td>OK</td>
+<td>„Promena grupe nije u toku“; H1 prisutan.</td>
+</tr>
+<tr>
+<td><code>/ui/student/spiskovi</code></td>
+<td>Spiskovi</td>
+<td>OK</td>
+<td>1 stavka; empty th.</td>
+</tr>
+<tr>
+<td><code>/ui/student/aktivnosti</code></td>
+<td>Aktivnosti</td>
+<td>OK</td>
+<td>11 stavki; 2.008 px na 375; H1.</td>
+</tr>
+<tr>
+<td><code>/ui/student/upisi</code></td>
+<td>Upisi</td>
+<td>OK</td>
+<td>NAJSPORIJI FCP/LCP (1.436/1.892 ms); „Атрибути“ prazan.</td>
+</tr>
+<tr>
+<td><code>/ui/student/skolarine</code></td>
+<td>Školarine i uplate</td>
+<td>OK (uz warning)</td>
+<td>F-02; uplatnica R-03; ✕ 13×16; „0,00“ format.</td>
+</tr>
+<tr>
+<td><code>/ui/student/obaveze</code></td>
+<td>Obaveze</td>
+<td>OK</td>
+<td>empty th; „Пријави“ 64×26.</td>
+</tr>
+<tr>
+<td><code>/ui/student/uverenja</code></td>
+<td>Uverenja</td>
+<td>OK</td>
+<td>R-02 overflow na 320; dupli „Преузми PDF“ A-14.</td>
+</tr>
+<tr>
+<td><code>/ui/student/maticni</code></td>
+<td>Podaci o studentu</td>
+<td>OK</td>
+<td>Lični podaci (nije prikazano); bez H1; S-02.</td>
+</tr>
+<tr>
+<td><code>/ui/student/sv20</code></td>
+<td>ŠV 20</td>
+<td>OK</td>
+<td>Zaključano; 3.283 px na 375.</td>
+</tr>
+<tr>
+<td><code>/ui/student/zavrsni-rad</code></td>
+<td>Završni rad</td>
+<td>OK</td>
+<td>Forma; H3; kontrast <code>.label</code> 2,51:1.</td>
+</tr>
+<tr>
+<td><code>/ui/student/izbor-profila</code></td>
+<td>Izbor profila</td>
+<td>OK</td>
+<td>Nije u toku; H1.</td>
+</tr>
+<tr>
+<td><code>/ui/student/anketa</code></td>
+<td>Anketa</td>
+<td>OK</td>
+<td>Nije u toku; bez H1.</td>
+</tr>
+<tr>
+<td><code>/ui/student/molba</code></td>
+<td>Molba</td>
+<td>OK</td>
+<td>Modal: aria OK, focus trap OK, Escape ne zatvara A-01; „Прилог“ textarea F-06; nije poslato.</td>
+</tr>
+<tr>
+<td><code>/ui/student/istorija-rada</code></td>
+<td>Istorija rada</td>
+<td>OK</td>
+<td>R-01 overflow na 320 (11 px); sirovi JSON/error logovi F-10.</td>
+</tr>
+<tr>
+<td><code>/ui/student/disciplinske-mere</code></td>
+<td>Disciplinske mere</td>
+<td>OK</td>
+<td>Nema mera.</td>
+</tr>
+<tr>
+<td><code>/ui/student/izbor-delegata</code></td>
+<td>Izbor delegata</td>
+<td>OK</td>
+<td>Već glasao; H1.</td>
+</tr>
+<tr>
+<td><code>/ui/student/msdnaa</code></td>
+<td>MSDNAA</td>
+<td>OK</td>
+<td>HTTP link F-07.</td>
+</tr>
+<tr>
+<td><code>/ui/student/webmail</code></td>
+<td>WebMail</td>
+<td>OK</td>
+<td>Link ka <code>outlook.cloud.microsoft/mail/</code> F-08.</td>
+</tr>
+<tr>
+<td><code>/ui/student/raspored-vezbi</code>, <code>raspored-grupa</code>, <code>raspored-istorija</code>, <code>prisustvo-nastavi</code>, <code>razmena-studenata</code>, <code>stipendije</code>, <code>biblioteka</code></td>
+<td>—</td>
+<td>„Није доступно“</td>
+<td>Rute u bundle-u, nisu u glavnom meniju; verovatno role/feature gate.</td>
+</tr>
+<tr>
+<td><code>/ui/student/biografija</code>, <code>/ui/student/datoteke</code></td>
+<td>—</td>
+<td>„Приступ одбијен“ + router error</td>
+<td>F-03.</td>
+</tr>
+<tr>
+<td><code>/ui/student/nepostojeca-qa-ruta</code></td>
+<td>—</td>
+<td>„Приступ одбијен“ + router error</td>
+<td>Treba 404 (F-03).</td>
+</tr>
+<tr>
+<td><code>/ui/student/aktiviraj-amres</code></td>
+<td>—</td>
+<td>Nije testirano</td>
+<td>Izbegnuto zbog aktivacione akcije.</td>
+</tr>
+<tr>
+<td><code>/ui/user/credentials</code></td>
+<td>Ključevi</td>
+<td>OK</td>
+<td>Tabela uređaja; „Додај кључ“; empty th.</td>
+</tr>
+<tr>
+<td><code>/ui/user/mfa</code></td>
+<td>MFA</td>
+<td>„Није доступна“</td>
+<td><code>mfa_enabled: false</code>.</td>
+</tr>
+<tr>
+<td><code>/ui/user/change-password</code></td>
+<td>Promena lozinke</td>
+<td>OK (info)</td>
+<td>Upućuje na <code>login.etf.bg.ac.rs</code>.</td>
+</tr>
+<tr>
+<td><code>/ui/user/</code></td>
+<td>—</td>
+<td>Prikazuje change-password</td>
+<td>Default user ruta.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-predlog-plana-za-sastanak">10. Predlog plana za sastanak</h2>
+<h3 id="faza-1-brzi-dobici-1-2-sprinta">Faza 1 — brzi dobici (1–2 sprinta)</h3>
+<ol>
+<li>F-01 pretraga: transliteracija latinica↔ćirilica + lowercase + testovi.</li>
+<li>F-02 Školarine: ispraviti page options/warning na backend-u.</li>
+<li>F-03 router: registrovati <code>/access-denied</code>, napraviti 404 view za nepoznate rute, ukloniti console error.</li>
+<li>A-01 Escape + fokus/skroll lock za menu, sheet i modal.</li>
+<li>A-02 kontrast tokeni (dark i light), posebno success dugmad i muted tekst.</li>
+<li>F-05 dupli API pozivi i P-01 CLS skeleton za Rezultate.</li>
+</ol>
+<h3 id="faza-2-srednji-rok-1-2-meseca">Faza 2 — srednji rok (1–2 meseca)</h3>
+<ul>
+<li>A-03 <code>&lt;main&gt;</code>, H1 po stranici, <code>document.title</code> po ruti/jeziku.</li>
+<li>A-05/A-06/A-07/A-08/A-09: ARIA stanja, veći touch target-i, <code>th</code> za akcije, accordion <code>aria-expanded</code>, label za pretragu.</li>
+<li>R-01/R-02/R-03: 320 px overflow, uplatnica na mobilnom, tabovi na malim ekranima.</li>
+<li>D-01/R-06: paginacija/kompaktnije kartice za Rezultate i Ispite; filteri položenih/nepoloženih.</li>
+<li>F-04 session timeout UX + draft recovery.</li>
+<li>F-06 molba: odluka o prilogu i jasnija dugmad.</li>
+<li>S-01/S-02: politika lozinke/MFA i maskiranje JMBG-a.</li>
+</ul>
+<h3 id="faza-3-kontinuirano-kvalitet">Faza 3 — kontinuirano (kvalitet)</h3>
+<ul>
+<li>Uvesti axe-core/pa11y u CI za sve rute (fail na serious/critical), Playwright E2E za kritične tokove i vizuelne snapshot testove na 320/375/768/1440, Lighthouse CI budžete za FCP/LCP/CLS.</li>
+<li>Definisati design system tokene za kontrast, veličine targeta, tipografsku skalu i ARIA obrasce (tabs, chips, accordion, modal, menu/sheet).</li>
+<li>Redovno proveravati prevode u EN režimu (uključujući <code>document.title</code> i serverske poruke).</li>
+<li>Uskladiti prikaz tehničkih grešaka i revidirati „istorija rada“ (F-10, S-04).</li>
+</ul>
+<h3 id="pitanja-za-developere-odluke-koje-treba-potvrditi">Pitanja za developere / odluke koje treba potvrditi</h3>
+<ol>
+<li>Da li je „Прилог“ u molbi namerno tekstualno polje ili treba da bude upload fajla? Da li „Сачувај“ odmah podnosi molbu ili čuva draft?</li>
+<li>Koje su rute namerno role/feature-gated (<code>raspored-grupa</code>, <code>raspored-vezbi</code>, <code>biografija</code>, <code>datoteke</code>...)? Treba li da postoje u bundle-u i da li im treba 404/403 stranica sa navigacijom?</li>
+<li>Da li je 420 s timeout poslovna odluka? Može li se dodati upozorenje pre isteka i čuvanje drafta?</li>
+<li>Zašto <code>/api/estudent/skolarine/read</code> vraća <code>warnings</code> sa greškom? Koji page options nedostaju za ETF?</li>
+<li>Da li je <code>https://outlook.cloud.microsoft/mail/</code> pravi WebMail URL za studente i kako se prijavljuju (ETF nalog vs Microsoft nalog)?</li>
+<li>Da li MSDNAA može na HTTPS?</li>
+<li>Treba li nazivi predmeta, nastavnika i serverske poruke da budu prevedeni u EN režimu ili ostaju u izvornom obliku?</li>
+<li>Da li je planiran MFA (<code>mfa_enabled: false</code>) pored passkey-eva i kako će korisnici birati između „Ključeva“ i MFA?</li>
+<li>Koji su ciljni breakpointi (da li 320 px ulazi u podržane uređaje)?</li>
+<li>Da li je maskiranje JMBG-a i finansijskih podataka prihvatljivo sa aspekta propisa i rada službe?</li>
+</ol>
+<hr />
+<h2 id="11-prilog-detalji-tehnickih-provera">11. Prilog — detalji tehničkih provera</h2>
+<h3 id="11-1-pregledi-interakcija">11.1. Pregledi interakcija</h3>
+<ul>
+<li><strong>Dashboard:</strong> 24 kartice; sortovi „Основно/А-Ш/Најчешће“ rade; pretraga <code>испит</code> → 3, <code>ispit</code>/<code>ISPIT</code> → 0; „Скривени банери (1)“ prikazuje „Питања и одговори (Q&amp;A)“ i „Врати“.</li>
+<li><strong>Korisnički meni:</strong> <code>Промена лозинке</code> (link <code>login.etf.bg.ac.rs</code>), <code>Кључеви</code> (<code>/ui/user/credentials</code>), <code>Одјава</code>, <code>Верзија 5cc2157f</code> (role <code>menuitem</code>).</li>
+<li><strong>Obaveštenja:</strong> accordion se otvara vizuelno; <code>aria-expanded</code>/<code>aria-controls</code> nisu prisutni.</li>
+<li><strong>Ispitni rokovi:</strong> 4 roka; 8 filter dugmadi <code>моји/сви</code>; <code>aria-label</code> ne sadrži vidljivi tekst, nema <code>aria-pressed</code>.</li>
+<li><strong>Raspored časova:</strong> 2 taba kao obična dugmad; 6 radio opcija (13×13 px input, ali klikabilan label); „Компактно“ chip aktivan; „Слободна сала“ menja sadržaj; na 320 px tab traka se horizontalno skroluje.</li>
+<li><strong>Molba:</strong> modal 320×518 px na 360 px viewportu; fokus startuje na <code>.modal</code>; Tab ciklus: <code>Затвори</code> → <code>Изаберите</code> → 3 textarea → <code>Сачувај</code> → <code>Одустани</code>; Escape ne zatvara; <code>Одустани</code> zatvara.</li>
+<li><strong>Mobilna navigacija:</strong> hamburger menja <code>aria-label</code> na „Menu“/„Close menu“ (na engleskom) bez <code>aria-expanded</code>; panel nema <code>role</code>/<code>aria-modal</code>; body scroll nije zaključan; Escape ne zatvara. Bottom nav ima 4 stavke, <code>aria-current="page"</code> na aktivnoj, visina 57 px, spacer 56 px.</li>
+<li><strong>Tastatura (desktop dashboard):</strong> redosled fokusa logičan; fokus outline je vidljiv (<code>auto 0.8px</code>), theme-toggle i search input imaju box-shadow prsten; skip link ne postoji.</li>
+</ul>
+<h3 id="11-2-ogranicenja-i-napomene-o-merenjima">11.2. Ograničenja i napomene o merenjima</h3>
+<ul>
+<li>Širine su merene u Chromium-u sa klasičnim skrolbarom (15 px), što umanjuje <code>clientWidth</code> u odnosu na realan mobilni uređaj; za 320 px je dodatno urađena provera sa CDP <code>Emulation.setScrollbarsHidden</code> radi simulacije overlay skrolbara. Nalazi R-01 (11 px) i R-02 (1 px sa overlay) su razdvojeni upravo iz tog razloga.</li>
+<li>Responzivne kartice umesto tabela se aktiviraju CSS media query-jem; provere su rađene i nakon promene viewporta i sa svežim učitavanjem na ciljnoj širini.</li>
+<li>Performanse su merene sa isključenim kešom u jednom prolazu; brojke su informativne i mogu varirati u zavisnosti od mreže i opterećenja servera.</li>
+<li>axe-core ne otkriva sve probleme pristupačnosti; ručno su provereni fokus, ARIA stanja i interakcije opisanih komponenti.</li>
+<li>Login stranica je auditovana u odvojenoj sesiji (bez uticaja na prijavljeni nalog); nisu testirani neuspešna prijava, CAPTCHA ni zaključavanje naloga.</li>
+</ul>
+      <div class="footer-note">Izveštaj je pripremljen isključivo za interno korišćenje na sastanku sa developerima platforme eStudent. Ne sadrži lične podatke, kredencijale ni ocene. Pregled je bio neinvazivan; nisu pokretane transakcije koje menjaju podatke niti eksploatacija bezbednosnih propusta.</div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

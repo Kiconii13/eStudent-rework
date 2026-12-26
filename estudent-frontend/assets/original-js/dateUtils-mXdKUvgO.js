@@ -1,0 +1,1 @@
+import{dt as e}from"./global-phlAY1Og.js";function t(t,n=`date`){return e(t,n)}function n(t){return e(t,`datetime`)}export{n,t};

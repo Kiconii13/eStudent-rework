@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eStudent — lokalni frontend snapshot-i</title>
+<link rel="stylesheet" href="assets/local/overrides.css">
+<style>
+  :root {
+    --bg: #F3F1EA; --panel: #FFFEFB; --text: #13201C; --muted: #5C6C65;
+    --border: #D9DDD6; --accent: #0B5D4E; --accent-soft: #DFF0EA;
+    --shadow: 0 8px 28px rgba(16, 38, 73, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.45; }
+  a { color: var(--accent); }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; background: var(--panel); border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand .mark { width: 34px; height: 34px; border-radius: 6px; background: #0C1F1A; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: 0 0 auto; }
+  .brand h1 { margin: 0; font-size: 17px; line-height: 1.2; }
+  .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+  .top-links { display: flex; gap: 10px; flex: 0 0 auto; }
+  .app { display: grid; grid-template-columns: 250px minmax(0, 1fr); height: calc(100vh - 63px); min-height: 560px; }
+  aside.sidebar { background: var(--panel); border-right: 1px solid var(--border); padding: 16px 12px; overflow: auto; }
+  .side-title { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 8px 8px; }
+  .page-btn { display: block; width: 100%; text-align: left; border: 1px solid transparent; background: transparent; border-radius: 9px; padding: 9px 10px; margin-bottom: 4px; cursor: pointer; font: inherit; color: var(--text); }
+  .page-btn:hover { background: #EFECE3; }
+  .page-btn.active { background: var(--accent-soft); border-color: #95CEBC; color: #08483D; }
+  .page-btn .pt { display: block; font-weight: 600; font-size: 13.5px; }
+  .page-btn .pr { display: block; color: var(--muted); font-size: 11.5px; font-family: Consolas, "Cascadia Mono", monospace; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side-note { margin: 14px 8px 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11.5px; }
+  main.main { display: flex; flex-direction: column; min-width: 0; padding: 14px 18px 18px; gap: 10px; }
+  .toolbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; box-shadow: var(--shadow); }
+  .group { display: flex; align-items: center; gap: 7px; }
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .seg { display: inline-flex; background: #EFECE3; border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+  .seg button { border: 0; background: transparent; border-radius: 6px; padding: 5px 9px; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--panel); color: #0B5D4E; font-weight: 600; box-shadow: 0 1px 3px rgba(15,26,22,.14); }
+  .spacer { flex: 1 1 auto; }
+  .btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #95CEBC; background: var(--accent-soft); color: #08483D; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .btn:hover { background: #CBE6DD; }
+  .btn.ghost { background: var(--panel); border-color: var(--border); color: var(--muted); font-weight: 500; }
+  .meta { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 0 4px; }
+  .meta strong { font-size: 15px; }
+  .meta code { background: #EFECE3; border-radius: 5px; padding: 2px 6px; font-size: 12px; color: #13201C; }
+  .meta span { color: var(--muted); font-size: 12px; }
+  .stage { flex: 1 1 auto; min-height: 0; overflow: auto; background: #E8E4DA repeating-linear-gradient(45deg, #E8E4DA 0 12px, #EFECE4 12px 24px); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; justify-content: center; align-items: flex-start; }
+  .frame { background: #fff; border: 1px solid #B8C2BC; border-radius: 10px; box-shadow: 0 12px 34px rgba(15, 26, 22, .16); overflow: hidden; flex: 0 0 auto; height: 100%; min-height: 540px; transition: width .18s ease; }
+  .frame iframe { border: 0; display: block; width: 100%; height: 100%; background: #fff; }
+  @media (max-width: 880px) {
+    .app { grid-template-columns: 1fr; height: auto; }
+    aside.sidebar { border-right: 0; border-bottom: 1px solid var(--border); padding: 10px 12px; display: flex; gap: 6px; align-items: center; overflow-x: auto; }
+    .side-title, .side-note { display: none; }
+    .page-btn { width: auto; white-space: nowrap; margin: 0; padding: 7px 10px; border-color: var(--border); }
+    .page-btn .pr { display: none; }
+    main.main { padding: 12px; }
+    .stage { height: 78vh; }
+    .frame { height: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">eS</div>
+    <div>
+      <h1>eStudent — lokalni frontend snapshot-i</h1>
+      <p>Statični DOM + originalni CSS · za lokalnu UI/UX dizajn iteraciju · bez API zavisnosti</p>
+    </div>
+  </div>
+  <div class="top-links">
+    <a class="btn ghost" href="README.md" target="_blank" rel="noopener">README / uputstvo</a>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar" aria-label="Stranice">
+    <div class="side-title">Stranice</div>
+    <div id="page-list"></div>
+    <div class="side-note">
+      Snapshot-i su na srpskom (ćirilica).<br>
+      Originalni JS se ne izvršava — dugmad koja vode na nepreuzete stranice su onemogućena.<br>
+      Dizajn menjajte u <code>pages/*.html</code> i <code>assets/local/overrides.css</code>.
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="group">
+        <span class="label">Širina</span>
+        <div class="seg" id="width-seg" role="group" aria-label="Širina pregleda">
+          <button type="button" data-width="1280">Desktop 1280</button>
+          <button type="button" data-width="768">Tablet 768</button>
+          <button type="button" data-width="390">Mobil 390</button>
+        </div>
+      </div>
+      <div class="group">
+        <span class="label">Tema</span>
+        <div class="seg" id="theme-seg" role="group" aria-label="Tema">
+          <button type="button" data-theme="auto">Auto</button>
+          <button type="button" data-theme="light">Svetla</button>
+          <button type="button" data-theme="dark">Tamna</button>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <a class="btn" id="open-new" target="_blank" rel="noopener">Otvori u novom tabu ↗</a>
+      <a class="btn ghost" id="open-original" target="_blank" rel="noopener">Original ↗</a>
+    </div>
+
+    <div class="meta">
+      <strong id="page-title"></strong>
+      <code id="page-route"></code>
+      <span id="page-note"></span>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="frame" id="frame">
+        <iframe id="preview" title="Pregled stranice" loading="lazy"></iframe>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var PAGES = [
+    { slug: 'auth', title: 'Prijava', route: '/ui/auth/', note: 'Javna login stranica · forma, help, logo' },
+    { slug: 'dashboard', title: 'Početna', route: '/ui/student/', note: 'hero bez pretrage, 5 primarnih kartica + grupisana navigacija (19 servisa)' },
+    { slug: 'obavestenja', title: 'Obaveštenja', route: '/ui/student/obavestenja', note: 'Studentska obaveštenja · kategorije, pretraga, nepročitana stanja' },
+    { slug: 'ispiti', title: 'Ispiti', route: '/ui/student/ispiti', note: 'Tabela + mobilne kartice, akcije Prijavi/Odjavi' },
+    { slug: 'rezultati-ispita', title: 'Rezultati ispita', route: '/ui/student/rezultati-ispita', note: 'Položeni/nepoloženi ispiti · najveći DOM' },
+    { slug: 'ispitni-rokovi', title: 'Ispitni rokovi', route: '/ui/student/ispitni-rokovi', note: 'Tabela rokova i filteri моји/сви' },
+    { slug: 'biranje-predmeta', title: 'Predmeti', route: '/ui/student/biranje-predmeta', note: 'Tabela predmeta, tabovi, izbor predmeta' },
+    { slug: 'raspored-casova', title: 'Raspored časova', route: '/ui/student/raspored-casova', note: 'Filteri, tabovi, raspored po danima' }
+  ];
+  var WIDTHS = { '1280': '1280px', '768': '768px', '390': '390px' };
+  var state = { slug: 'dashboard', width: '1280', theme: 'auto' };
+  var listEl = document.getElementById('page-list');
+  var frameEl = document.getElementById('frame');
+  var previewEl = document.getElementById('preview');
+
+  function currentPage() {
+    for (var i = 0; i < PAGES.length; i++) if (PAGES[i].slug === state.slug) return PAGES[i];
+    return PAGES[0];
+  }
+  function renderList() {
+    listEl.innerHTML = '';
+    PAGES.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'page-btn' + (p.slug === state.slug ? ' active' : '');
+      b.setAttribute('aria-current', p.slug === state.slug ? 'page' : 'false');
+      b.innerHTML = '<span class="pt"></span><span class="pr"></span>';
+      b.querySelector('.pt').textContent = p.title;
+      b.querySelector('.pr').textContent = p.route;
+      b.addEventListener('click', function () { state.slug = p.slug; render(); });
+      listEl.appendChild(b);
+    });
+  }
+  function renderSegments() {
+    Array.prototype.forEach.call(document.querySelectorAll('#width-seg button'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-width') === state.width);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#theme-seg button'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-theme') === state.theme);
+    });
+  }
+  function render(skipFrame) {
+    var p = currentPage();
+    renderList();
+    renderSegments();
+    document.getElementById('page-title').textContent = p.title;
+    document.getElementById('page-route').textContent = p.route;
+    document.getElementById('page-note').textContent = p.note || '';
+    var src = 'pages/' + p.slug + '.html?theme=' + encodeURIComponent(state.theme);
+    if (!skipFrame && previewEl.getAttribute('src') !== src) previewEl.setAttribute('src', src);
+    frameEl.style.width = WIDTHS[state.width] || '1280px';
+    var openHref = 'pages/' + p.slug + '.html?theme=' + encodeURIComponent(state.theme);
+    document.getElementById('open-new').href = openHref;
+    document.getElementById('open-original').href = 'https://student.etf.bg.ac.rs' + p.route;
+  }
+  window.addEventListener('message', function (ev) {
+    var d = ev.data;
+    if (!d || d.type !== 'estudent-snapshot' || !d.slug) return;
+    var known = PAGES.some(function (p) { return p.slug === d.slug; });
+    if (!known) return;
+    state.slug = d.slug;
+    if (d.themeMode === 'auto' || d.themeMode === 'light' || d.themeMode === 'dark') state.theme = d.themeMode;
+    render(true);
+  });
+  document.querySelectorAll('#width-seg button').forEach(function (b) {
+    b.addEventListener('click', function () { state.width = b.getAttribute('data-width'); render(); });
+  });
+  document.querySelectorAll('#theme-seg button').forEach(function (b) {
+    b.addEventListener('click', function () { state.theme = b.getAttribute('data-theme'); render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

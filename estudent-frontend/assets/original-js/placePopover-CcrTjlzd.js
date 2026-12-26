@@ -1,0 +1,1 @@
+function e(e,{desired:t,gap:n=4,margin:r=8,viewportHeight:i}={desired:0}){let a=i??(typeof window>`u`?0:window.innerHeight),o=Math.max(0,a-e.bottom-n-r),s=Math.max(0,e.top-n-r);return o>=t||o>=s?{placement:`below`,top:e.bottom+n,maxHeight:Math.floor(o)}:{placement:`above`,bottom:a-e.top+n,maxHeight:Math.floor(s)}}export{e as t};
