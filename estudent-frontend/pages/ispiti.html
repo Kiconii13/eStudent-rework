@@ -26,569 +26,666 @@
         <header class="header svelte-ymao9q">
           <a href="https://www.etf.bg.ac.rs" target="_blank"><img alt="logo" class="logo logo-desktop svelte-ymao9q" src="../assets/img/instance/logo-dark.png"> <img alt="logo" class="logo logo-mobile svelte-ymao9q" src="../assets/img/instance/logo-mobile-dark.png"></a>
           <div class="header-spacer svelte-ymao9q"></div>
-          <button aria-label="Тема: Аутоматски" class="theme-toggle svelte-n3bff8" title="Тема: Аутоматски"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 3 V21"></path><path d="M12 3 A9 9 0 0 1 12 21 Z" fill="currentColor"></path></svg></button>
-          <button aria-controls="account-menu" aria-expanded="false" aria-label="Мени налога" class="account-trigger" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg></button>
+          <button aria-label="Тема: Аутоматски" class="theme-toggle svelte-n3bff8" title="Тема: Аутоматски" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 3 V21"></path><path d="M12 3 A9 9 0 0 1 12 21 Z" fill="currentColor"></path></svg></button>
+          <button aria-controls="account-menu" aria-expanded="false" aria-label="Мени налога" class="account-trigger" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg></button>
         </header>
         <nav aria-label="Главна навигација" class="menu-desktop svelte-2i2940">
           <span class="svelte-2i2940"><a class="svelte-2i2940" href="dashboard.html">Студент</a></span>
-          <span class="right user-section svelte-2i2940">
-            <button class="lang-btn svelte-2i2940" data-testid="menu-lang-toggle">English</button>
-            <div class="user-menu-wrapper svelte-2i2940">
-              <button aria-expanded="false" aria-haspopup="true" class="user-menu-trigger svelte-2i2940">np240318d <span class="arrow svelte-2i2940">▾</span></button>
-            </div>
-          </span>
+          <span class="right user-section svelte-2i2940"><button class="lang-btn svelte-2i2940" data-testid="menu-lang-toggle" type="button">English</button> <div class="user-menu-wrapper svelte-2i2940">
+<button aria-expanded="false" aria-haspopup="true" class="user-menu-trigger svelte-2i2940" type="button">np240318d <span class="arrow svelte-2i2940">▾</span></button>
+</div></span>
         </nav>
         <nav aria-hidden="true" aria-label="Мени налога" class="menu-mobile svelte-2i2940" id="account-menu" inert="">
           <span class="svelte-2i2940"><a class="svelte-2i2940" href="dashboard.html">Студент</a></span>
-          <span class="user-section svelte-2i2940">
-            <span class="username svelte-2i2940">np240318d</span>
-            <button class="lang-btn svelte-2i2940">English</button>
-            <a class="svelte-2i2940" href="https://login.etf.bg.ac.rs/" rel="noopener noreferrer" target="_blank">Промена лозинке</a>
-            <a class="svelte-2i2940" data-unavailable="/ui/user/credentials" href="#">Кључеви</a>
-            <button class="logout-btn svelte-2i2940">Одјава</button>
-            <button class="app-version svelte-2i2940" title="Копирај верзију" type="button">Верзија 5cc2157f</button>
-          </span>
+          <span class="user-section svelte-2i2940"><span class="username svelte-2i2940">np240318d</span> <button class="lang-btn svelte-2i2940" type="button">English</button> <a class="svelte-2i2940" href="https://login.etf.bg.ac.rs/" rel="noopener noreferrer" target="_blank">Промена лозинке</a> <a class="svelte-2i2940" data-unavailable="/ui/user/credentials" href="#">Кључеви</a> <button class="logout-btn svelte-2i2940" type="button">Одјава</button> <button class="app-version svelte-2i2940" title="Копирај верзију" type="button">Верзија 5cc2157f</button></span>
         </nav>
         <main class="svelte-25jdke" id="main-content">
-          <div class="page svelte-4hybvd">
+          <div class="page svelte-4hybvd" data-density="compact">
             <header class="page-header">
               <div class="breadcrumb-container svelte-12sx1cq">
-                <div class="breadcrumb svelte-12sx1cq"> <a class="breadcrumb-link svelte-12sx1cq" href="dashboard.html">Почетна</a><span class="breadcrumb-separator svelte-12sx1cq">›</span> <span class="breadcrumb-current svelte-12sx1cq">Испити</span></div>
+                <div class="breadcrumb svelte-12sx1cq">
+                  <a class="breadcrumb-link svelte-12sx1cq" href="dashboard.html">Почетна</a>
+                  <span class="breadcrumb-separator svelte-12sx1cq">›</span>
+                  <span class="breadcrumb-current svelte-12sx1cq">Испити</span>
+                </div>
               </div>
               <h1 class="page-title">Испити</h1>
             </header>
-            <div class="stanje svelte-4hybvd">
-              <strong> Стање на рачуну: 4.850,00 RSD </strong>
+            <div class="table-page-bar">
+              <div class="stanje svelte-4hybvd">
+                <strong>Стање на рачуну: 4.850,00 RSD</strong>
+              </div>
+              <div aria-label="Густина табеле" class="table-density" role="group">
+                <button aria-pressed="true" class="table-density-btn active" data-table-density="compact" type="button">Компактно</button>
+                <button aria-pressed="false" class="table-density-btn" data-table-density="comfortable" type="button">Удобно</button>
+              </div>
             </div>
-            <h2 class="section-title">Могу да пријавим</h2>
+            <h2 class="section-title" id="heading-mogu-prijaviti">Могу да пријавим</h2>
             <div class="table-container svelte-o0jihj">
-              <table class="simple-table svelte-o0jihj">
+              <table aria-labelledby="heading-mogu-prijaviti" class="simple-table svelte-o0jihj">
                 <thead class="svelte-o0jihj">
                   <tr class="svelte-o0jihj">
-                    <th class="actions-col svelte-o0jihj" scope="col"><span class="sr-only">Акције</span></th>
-                    <th class="svelte-o0jihj" rowspan="1" scope="col">Акроним </th>
-                    <th class="svelte-o0jihj wrap" rowspan="1" scope="col">Назив предмета </th>
-                    <th class="svelte-o0jihj" rowspan="1" scope="col"><span class="th-lines svelte-o0jihj"><span>Наст.</span><span>група</span></span> </th>
-                    <th class="svelte-o0jihj cell-num" rowspan="1" scope="col">ЕСПБ </th>
-                    <th class="svelte-o0jihj wrap" rowspan="1" scope="col">Тип пријаве </th>
-                    <th class="svelte-o0jihj cell-num" rowspan="1" scope="col"><span class="th-lines svelte-o0jihj"><span>Број</span><span>пријава</span></span> </th>
-                    <th class="svelte-o0jihj wrap" rowspan="1" scope="col">Наставник </th>
+                    <th class="expand-col svelte-o0jihj" scope="col"><span class="sr-only">Детаљи</span></th>
+                    <th class="svelte-o0jihj" scope="col">Предмет</th>
+                    <th class="svelte-o0jihj cell-num" scope="col">ЕСПБ</th>
+                    <th class="svelte-o0jihj" scope="col">Тип</th>
+                    <th class="svelte-o0jihj cell-num" scope="col">Пријаве</th>
+                    <th class="svelte-o0jihj col-tablet-hide" scope="col">Наставник</th>
+                    <th class="actions-col svelte-o0jihj" scope="col">Акције</th>
                   </tr>
                 </thead>
                 <tbody class="svelte-o0jihj">
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е033ОТР</td>
-                    <td class="svelte-o0jihj wrap">Основи телекомуникација</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-0" aria-expanded="false" aria-label="Детаљи — Основи телекомуникација" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Основи телекомуникација</span><div class="cell-subject-meta"><span class="cell-code">13Е033ОТР</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">обавезан предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Иваниш Предраг, Благојевић Весна</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Предраг Иваниш, Весна Благојевић">Предраг Иваниш, Весна Благојевић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Основи телекомуникација" class="action-btn success svelte-o0jihj" title="Пријави — Основи телекомуникација" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е053МСР</td>
-                    <td class="svelte-o0jihj wrap">Мерни системи у рачунарству</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-0">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Предраг Иваниш, Весна Благојевић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-1" aria-expanded="false" aria-label="Детаљи — Мерни системи у рачунарству" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Мерни системи у рачунарству</span><div class="cell-subject-meta"><span class="cell-code">13Е053МСР</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">изборни предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--elective">Изборни</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Миљковић Надица</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Надица Миљковић">Надица Миљковић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Мерни системи у рачунарству" class="action-btn success svelte-o0jihj" title="Пријави — Мерни системи у рачунарству" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е083ПРМ</td>
-                    <td class="svelte-o0jihj wrap">Практикум из рачунарских алата у математици</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-1">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Надица Миљковић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-2" aria-expanded="false" aria-label="Детаљи — Практикум из рачунарских алата у математици" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Практикум из рачунарских алата у математици</span><div class="cell-subject-meta"><span class="cell-code">13Е083ПРМ</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">3,00</td>
-                    <td class="svelte-o0jihj wrap">изборни предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--elective">Изборни</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Ћировић Наташа</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Наташа Ћировић">Наташа Ћировић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Практикум из рачунарских алата у математици" class="action-btn success svelte-o0jihj" title="Пријави — Практикум из рачунарских алата у математици" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е112ОС1</td>
-                    <td class="svelte-o0jihj wrap">Оперативни системи 1</td>
-                    <td class="svelte-o0jihj">2</td>
-                    <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">обавезан предмет</td>
-                    <td class="svelte-o0jihj cell-num">2</td>
-                    <td class="svelte-o0jihj wrap">Милићев Драган, Раденковић Урош</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-2">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Наташа Ћировић</span></div>
+                      </div>
+                    </td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е113АОР1</td>
-                    <td class="svelte-o0jihj wrap">Архитектура и организација рачунара 1</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-3" aria-expanded="false" aria-label="Детаљи — Оперативни системи 1" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Оперативни системи 1</span><div class="cell-subject-meta"><span class="cell-code">13Е112ОС1</span><span class="status-pill status-pill--registered">Пријављен</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">обавезан предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span></td>
+                    <td class="svelte-o0jihj cell-num"><span class="attempts-pill">2</span></td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Драган Милићев, Урош Раденковић">Драган Милићев, Урош Раденковић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Оперативни системи 1" class="action-btn success svelte-o0jihj" title="Пријави — Оперативни системи 1" type="button">Пријави</button></div></td>
+                  </tr>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-3">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">2</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Драган Милићев, Урош Раденковић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-4" aria-expanded="false" aria-label="Детаљи — Архитектура и организација рачунара 1" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Архитектура и организација рачунара 1</span><div class="cell-subject-meta"><span class="cell-code">13Е113АОР1</span><span class="status-pill status-pill--registered">Пријављен</span></div></div></td>
+                    <td class="svelte-o0jihj cell-num">6,00</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Радивојевић Захарије</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Захарије Радивојевић">Захарије Радивојевић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Архитектура и организација рачунара 1" class="action-btn success svelte-o0jihj" title="Пријави — Архитектура и организација рачунара 1" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е113БП1</td>
-                    <td class="svelte-o0jihj wrap">Базе података 1</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-4">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Захарије Радивојевић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-5" aria-expanded="false" aria-label="Детаљи — Базе података 1" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Базе података 1</span><div class="cell-subject-meta"><span class="cell-code">13Е113БП1</span><span class="status-pill status-pill--registered">Пријављен</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">обавезан предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Цветановић Милош</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Милош Цветановић">Милош Цветановић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Базе података 1" class="action-btn success svelte-o0jihj" title="Пријави — Базе података 1" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е113ЗП</td>
-                    <td class="svelte-o0jihj wrap">Заштита података</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-5">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Милош Цветановић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-6" aria-expanded="false" aria-label="Детаљи — Заштита података" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Заштита података</span><div class="cell-subject-meta"><span class="cell-code">13Е113ЗП</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">обавезан предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Вулетић Павле, Станисављевић Жарко</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Павле Вулетић, Жарко Станисављевић">Павле Вулетић, Жарко Станисављевић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Заштита података" class="action-btn success svelte-o0jihj" title="Пријави — Заштита података" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е113КДП</td>
-                    <td class="svelte-o0jihj wrap">Конкурентно и дистрибуирано програмирање</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-6">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Павле Вулетић, Жарко Станисављевић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-7" aria-expanded="false" aria-label="Детаљи — Конкурентно и дистрибуирано програмирање" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Конкурентно и дистрибуирано програмирање</span><div class="cell-subject-meta"><span class="cell-code">13Е113КДП</span><span class="status-pill status-pill--registered">Пријављен</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">обавезан предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Радивојевић Захарије</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Захарије Радивојевић">Захарије Радивојевић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Конкурентно и дистрибуирано програмирање" class="action-btn success svelte-o0jihj" title="Пријави — Конкурентно и дистрибуирано програмирање" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е113ПИА</td>
-                    <td class="svelte-o0jihj wrap">Програмирање интернет апликација</td>
-                    <td class="svelte-o0jihj">2</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-7">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Захарије Радивојевић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-8" aria-expanded="false" aria-label="Детаљи — Програмирање интернет апликација" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Програмирање интернет апликација</span><div class="cell-subject-meta"><span class="cell-code">13Е113ПИА</span><span class="status-pill status-pill--registered">Пријављен</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">обавезан предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span></td>
                     <td class="svelte-o0jihj cell-num">1</td>
-                    <td class="svelte-o0jihj wrap">Драшковић Дражен, Цинцовић Јелица</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Дражен Драшковић, Јелица Цинцовић">Дражен Драшковић, Јелица Цинцовић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Програмирање интернет апликација" class="action-btn success svelte-o0jihj" title="Пријави — Програмирање интернет апликација" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е113ППК</td>
-                    <td class="svelte-o0jihj wrap">Практикум из пословне комуникације и презентације</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-8">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">2</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Дражен Драшковић, Јелица Цинцовић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-9" aria-expanded="false" aria-label="Детаљи — Практикум из пословне комуникације и презентације" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Практикум из пословне комуникације и презентације</span><div class="cell-subject-meta"><span class="cell-code">13Е113ППК</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">3,00</td>
-                    <td class="svelte-o0jihj wrap">изборни предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--elective">Изборни</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Цветановић Милош</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Милош Цветановић">Милош Цветановић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Практикум из пословне комуникације и презентације" class="action-btn success svelte-o0jihj" title="Пријави — Практикум из пословне комуникације и презентације" type="button">Пријави</button></div></td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави" type="button">Пријави</button></div></td>
-                    <td class="svelte-o0jihj">13Е113СС</td>
-                    <td class="svelte-o0jihj wrap">Системски софтвер</td>
-                    <td class="svelte-o0jihj">1</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-9">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Милош Цветановић</span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-avail-10" aria-expanded="false" aria-label="Детаљи — Системски софтвер" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><div class="cell-subject"><span class="cell-title">Системски софтвер</span><div class="cell-subject-meta"><span class="cell-code">13Е113СС</span></div></div></td>
                     <td class="svelte-o0jihj cell-num">6,00</td>
-                    <td class="svelte-o0jihj wrap">обавезан предмет</td>
+                    <td class="svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span></td>
                     <td class="svelte-o0jihj cell-num">0</td>
-                    <td class="svelte-o0jihj wrap">Стојановић Саша</td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="Саша Стојановић">Саша Стојановић</span></td>
+                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj"><button aria-label="Пријави — Системски софтвер" class="action-btn success svelte-o0jihj" title="Пријави — Системски софтвер" type="button">Пријави</button></div></td>
+                  </tr>
+                  <tr class="table-detail-row" hidden="" id="det-isp-avail-10">
+                    <td colspan="7">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наст. група</span><span class="table-detail-value">1</span></div>
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Наставник</span><span class="table-detail-value">Саша Стојановић</span></div>
+                      </div>
+                    </td>
                   </tr>
                 </tbody>
               </table>
               <div class="card-list svelte-o0jihj">
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Основи телекомуникација</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">обавезан предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Иваниш Предраг, Благојевић Весна</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Основи телекомуникација</span><span class="cell-subject-meta"><span class="cell-code">13Е033ОТР</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span> · Пријаве: 0 · Предраг Иваниш, Весна Благојевић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е033ОТР</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Основи телекомуникација" class="action-btn success svelte-o0jihj" title="Пријави — Основи телекомуникација" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Мерни системи у рачунарству</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">изборни предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Миљковић Надица</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Мерни системи у рачунарству</span><span class="cell-subject-meta"><span class="cell-code">13Е053МСР</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--elective">Изборни</span> · Пријаве: 0 · Надица Миљковић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е053МСР</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Мерни системи у рачунарству" class="action-btn success svelte-o0jihj" title="Пријави — Мерни системи у рачунарству" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Практикум из рачунарских алата у математици</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">3,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">изборни предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Ћировић Наташа</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Практикум из рачунарских алата у математици</span><span class="cell-subject-meta"><span class="cell-code">13Е083ПРМ</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">3,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--elective">Изборни</span> · Пријаве: 0 · Наташа Ћировић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е083ПРМ</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Практикум из рачунарских алата у математици" class="action-btn success svelte-o0jihj" title="Пријави — Практикум из рачунарских алата у математици" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Оперативни системи 1</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">обавезан предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">2</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Милићев Драган, Раденковић Урош</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Оперативни системи 1</span><span class="cell-subject-meta"><span class="cell-code">13Е112ОС1</span><span class="status-pill status-pill--registered">Пријављен</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span> · Пријаве: <span class="attempts-pill">2</span> · Драган Милићев, Урош Раденковић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е112ОС1</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">2</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Оперативни системи 1" class="action-btn success svelte-o0jihj" title="Пријави — Оперативни системи 1" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Архитектура и организација рачунара 1</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">обавезан предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Радивојевић Захарије</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Архитектура и организација рачунара 1</span><span class="cell-subject-meta"><span class="cell-code">13Е113АОР1</span><span class="status-pill status-pill--registered">Пријављен</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span> · Пријаве: 0 · Захарије Радивојевић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е113АОР1</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Архитектура и организација рачунара 1" class="action-btn success svelte-o0jihj" title="Пријави — Архитектура и организација рачунара 1" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Базе података 1</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">обавезан предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Цветановић Милош</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Базе података 1</span><span class="cell-subject-meta"><span class="cell-code">13Е113БП1</span><span class="status-pill status-pill--registered">Пријављен</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span> · Пријаве: 0 · Милош Цветановић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е113БП1</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Базе података 1" class="action-btn success svelte-o0jihj" title="Пријави — Базе података 1" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Заштита података</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">обавезан предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Вулетић Павле, Станисављевић Жарко</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Заштита података</span><span class="cell-subject-meta"><span class="cell-code">13Е113ЗП</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span> · Пријаве: 0 · Павле Вулетић, Жарко Станисављевић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е113ЗП</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Заштита података" class="action-btn success svelte-o0jihj" title="Пријави — Заштита података" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Конкурентно и дистрибуирано програмирање</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">обавезан предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Радивојевић Захарије</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Конкурентно и дистрибуирано програмирање</span><span class="cell-subject-meta"><span class="cell-code">13Е113КДП</span><span class="status-pill status-pill--registered">Пријављен</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span> · Пријаве: 0 · Захарије Радивојевић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е113КДП</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Конкурентно и дистрибуирано програмирање" class="action-btn success svelte-o0jihj" title="Пријави — Конкурентно и дистрибуирано програмирање" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Програмирање интернет апликација</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">обавезан предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">1</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Драшковић Дражен, Цинцовић Јелица</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Програмирање интернет апликација</span><span class="cell-subject-meta"><span class="cell-code">13Е113ПИА</span><span class="status-pill status-pill--registered">Пријављен</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span> · Пријаве: 1 · Дражен Драшковић, Јелица Цинцовић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е113ПИА</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">2</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Програмирање интернет апликација" class="action-btn success svelte-o0jihj" title="Пријави — Програмирање интернет апликација" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Практикум из пословне комуникације и презентације</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">3,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">изборни предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Цветановић Милош</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Практикум из пословне комуникације и презентације</span><span class="cell-subject-meta"><span class="cell-code">13Е113ППК</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">3,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--elective">Изборни</span> · Пријаве: 0 · Милош Цветановић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е113ППК</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Практикум из пословне комуникације и презентације" class="action-btn success svelte-o0jihj" title="Пријави — Практикум из пословне комуникације и презентације" type="button">Пријави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Системски софтвер</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Тип пријаве</span> <span class="card-value svelte-o0jihj">обавезан предмет</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Број пријава</span> <span class="card-value svelte-o0jihj">0</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Наставник</span> <span class="card-value svelte-o0jihj">Стојановић Саша</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj"><span class="cell-subject"><span class="cell-title">Системски софтвер</span><span class="cell-subject-meta"><span class="cell-code">13Е113СС</span></span></span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">ЕСПБ</span> <span class="card-value svelte-o0jihj">6,00</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Инфо</span> <span class="card-value svelte-o0jihj"><span class="type-pill type-pill--required">Обавезан</span> · Пријаве: 0 · Саша Стојановић</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Акроним</span> <span class="card-value svelte-o0jihj">13Е113СС</span></div>
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наст. група</span> <span class="card-value svelte-o0jihj">1</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Пријави" class="action-btn success svelte-o0jihj" title="Пријави">Пријави</button>
+                    <button aria-label="Пријави — Системски софтвер" class="action-btn success svelte-o0jihj" title="Пријави — Системски софтвер" type="button">Пријави</button>
                   </div>
                 </div>
               </div>
             </div>
-            <h2 class="section-title svelte-4hybvd">Пријављени испити</h2>
-            <div class="table-container svelte-o0jihj registered-table-container">
-              <table class="simple-table svelte-o0jihj registered-table">
+            <h2 class="section-title svelte-4hybvd" id="heading-prijavljeni">Пријављени испити</h2>
+            <div class="table-container svelte-o0jihj">
+              <table aria-labelledby="heading-prijavljeni" class="simple-table svelte-o0jihj">
                 <thead class="svelte-o0jihj">
                   <tr class="svelte-o0jihj">
-                    <th class="actions-col svelte-o0jihj" scope="col"><span class="sr-only">Акције</span></th>
-                    <th class="svelte-o0jihj" rowspan="1" scope="col">Рок </th>
-                    <th class="svelte-o0jihj wrap" rowspan="1" scope="col">Назив предмета </th>
-                    <th class="svelte-o0jihj wrap" rowspan="1" scope="col">Наставници </th>
-                    <th class="svelte-o0jihj" rowspan="1" scope="col"><span class="th-lines svelte-o0jihj"><span>Датум</span><span>полагања</span></span> </th>
-                    <th class="svelte-o0jihj" rowspan="1" scope="col">Термин </th>
-                    <th class="svelte-o0jihj" rowspan="1" scope="col">Сала </th>
-                    <th class="svelte-o0jihj cell-num" rowspan="1" scope="col">Оцена </th>
-                    <th class="svelte-o0jihj wrap" rowspan="1" scope="col">Порука </th>
-                    <th class="svelte-o0jihj" rowspan="1" scope="col">Потврђено </th>
+                    <th class="expand-col svelte-o0jihj" scope="col"><span class="sr-only">Детаљи</span></th>
+                    <th class="svelte-o0jihj" scope="col">Предмет</th>
+                    <th class="svelte-o0jihj col-tablet-hide" scope="col">Рок</th>
+                    <th class="svelte-o0jihj cell-num" scope="col">Датум и термин</th>
+                    <th class="svelte-o0jihj" scope="col">Сала</th>
+                    <th class="actions-col svelte-o0jihj" scope="col">Статус / Акције</th>
                   </tr>
                 </thead>
                 <tbody class="svelte-o0jihj">
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj stack"><button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави" type="button">Одјави</button><button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак" type="button">Потврди излазак</button></div></td>
-                    <td class="svelte-o0jihj">2026/27 Колоквијуми (јесењи семестар)</td>
-                    <td class="svelte-o0jihj wrap">Базе података 1</td>
-                    <td class="svelte-o0jihj wrap">Цветановић Милош</td>
-                    <td class="svelte-o0jihj">27.11.2026.</td>
-                    <td class="svelte-o0jihj">14:00</td>
-                    <td class="svelte-o0jihj">Амфитеатар Михајло Пупин (Амф. 65)</td>
-                    <td class="svelte-o0jihj cell-num"></td>
-                    <td class="svelte-o0jihj wrap"></td>
-                    <td class="svelte-o0jihj">Да</td>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-reg-0" aria-expanded="false" aria-label="Детаљи — Базе података 1" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><span class="cell-title">Базе података 1</span></td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="2026/27 Колоквијуми (јесењи семестар)">2026/27 Колоквијуми (јесењи семестар)</span></td>
+                    <td class="svelte-o0jihj cell-num">27.11.2026. · 14:00</td>
+                    <td class="svelte-o0jihj"><span class="cell-truncate" title="Амфитеатар Михајло Пупин (Амф. 65)">Амфитеатар Михајло Пупин (Амф. 65)</span></td>
+                    <td class="actions-col svelte-o0jihj">
+                      <div class="actions-inner svelte-o0jihj">
+                        <span class="status-pill status-pill--confirmed">✓ Потврђено</span>
+                        <div class="kebab-wrap">
+                          <button aria-expanded="false" aria-haspopup="menu" aria-label="Још акција — Базе података 1" class="kebab-btn" title="Још акција" type="button"><svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+                          <div class="kebab-menu" hidden="" role="menu">
+                            <button aria-label="Одјави испит — Базе података 1" class="kebab-item kebab-item--danger" data-action="odjavi" data-subject="Базе података 1" role="menuitem" type="button">Одјави испит</button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj stack"><button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави" type="button">Одјави</button><button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак" type="button">Потврди излазак</button></div></td>
-                    <td class="svelte-o0jihj">2026/27 Колоквијуми (јесењи семестар)</td>
-                    <td class="svelte-o0jihj wrap">Архитектура и организација рачунара 1</td>
-                    <td class="svelte-o0jihj wrap">Радивојевић Захарије</td>
-                    <td class="svelte-o0jihj">30.11.2026.</td>
-                    <td class="svelte-o0jihj">10:00</td>
-                    <td class="svelte-o0jihj">Сала 61</td>
-                    <td class="svelte-o0jihj cell-num"></td>
-                    <td class="svelte-o0jihj wrap"></td>
-                    <td class="svelte-o0jihj">Да</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-reg-0">
+                    <td colspan="6">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Рок</span><span class="table-detail-value">2026/27 Колоквијуми (јесењи семестар)</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наставници</span><span class="table-detail-value">Милош Цветановић</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Оцена</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Порука</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                      </div>
+                    </td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj stack"><button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави" type="button">Одјави</button><button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак" type="button">Потврди излазак</button></div></td>
-                    <td class="svelte-o0jihj">2026/27 Колоквијуми (јесењи семестар) - К2</td>
-                    <td class="svelte-o0jihj wrap">Конкурентно и дистрибуирано програмирање</td>
-                    <td class="svelte-o0jihj wrap">Радивојевић Захарије</td>
-                    <td class="svelte-o0jihj">18.01.2027.</td>
-                    <td class="svelte-o0jihj">12:00</td>
-                    <td class="svelte-o0jihj">Сала 310</td>
-                    <td class="svelte-o0jihj cell-num"></td>
-                    <td class="svelte-o0jihj wrap"></td>
-                    <td class="svelte-o0jihj">Не</td>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-reg-1" aria-expanded="false" aria-label="Детаљи — Архитектура и организација рачунара 1" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><span class="cell-title">Архитектура и организација рачунара 1</span></td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="2026/27 Колоквијуми (јесењи семестар)">2026/27 Колоквијуми (јесењи семестар)</span></td>
+                    <td class="svelte-o0jihj cell-num">30.11.2026. · 10:00</td>
+                    <td class="svelte-o0jihj"><span class="cell-truncate" title="Сала 61">Сала 61</span></td>
+                    <td class="actions-col svelte-o0jihj">
+                      <div class="actions-inner svelte-o0jihj">
+                        <span class="status-pill status-pill--confirmed">✓ Потврђено</span>
+                        <div class="kebab-wrap">
+                          <button aria-expanded="false" aria-haspopup="menu" aria-label="Још акција — Архитектура и организација рачунара 1" class="kebab-btn" title="Још акција" type="button"><svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+                          <div class="kebab-menu" hidden="" role="menu">
+                            <button aria-label="Одјави испит — Архитектура и организација рачунара 1" class="kebab-item kebab-item--danger" data-action="odjavi" data-subject="Архитектура и организација рачунара 1" role="menuitem" type="button">Одјави испит</button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj stack"><button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави" type="button">Одјави</button><button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак" type="button">Потврди излазак</button></div></td>
-                    <td class="svelte-o0jihj">2026/27 Колоквијуми (јесењи семестар) - К2</td>
-                    <td class="svelte-o0jihj wrap">Програмирање интернет апликација</td>
-                    <td class="svelte-o0jihj wrap">Драшковић Дражен, Цинцовић Јелица</td>
-                    <td class="svelte-o0jihj">21.01.2027.</td>
-                    <td class="svelte-o0jihj"></td>
-                    <td class="svelte-o0jihj"></td>
-                    <td class="svelte-o0jihj cell-num"></td>
-                    <td class="svelte-o0jihj wrap"></td>
-                    <td class="svelte-o0jihj">Не</td>
+                  <tr class="table-detail-row" hidden="" id="det-isp-reg-1">
+                    <td colspan="6">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Рок</span><span class="table-detail-value">2026/27 Колоквијуми (јесењи семестар)</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наставници</span><span class="table-detail-value">Захарије Радивојевић</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Оцена</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Порука</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                      </div>
+                    </td>
                   </tr>
-                  <tr class="svelte-o0jihj">
-                    <td class="actions-col svelte-o0jihj"><div class="actions-inner svelte-o0jihj stack"><button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави" type="button">Одјави</button><button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак" type="button">Потврди излазак</button></div></td>
-                    <td class="svelte-o0jihj">2026/27 јануар</td>
-                    <td class="svelte-o0jihj wrap">Оперативни системи 1</td>
-                    <td class="svelte-o0jihj wrap">Милићев Драган, Раденковић Урош</td>
-                    <td class="svelte-o0jihj">04.02.2027.</td>
-                    <td class="svelte-o0jihj"></td>
-                    <td class="svelte-o0jihj"></td>
-                    <td class="svelte-o0jihj cell-num"></td>
-                    <td class="svelte-o0jihj wrap"></td>
-                    <td class="svelte-o0jihj">Не</td>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-reg-2" aria-expanded="false" aria-label="Детаљи — Конкурентно и дистрибуирано програмирање" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><span class="cell-title">Конкурентно и дистрибуирано програмирање</span></td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="2026/27 Колоквијуми (јесењи семестар) - К2">2026/27 Колоквијуми (јесењи семестар) - К2</span></td>
+                    <td class="svelte-o0jihj cell-num">18.01.2027. · 12:00</td>
+                    <td class="svelte-o0jihj"><span class="cell-truncate" title="Сала 310">Сала 310</span></td>
+                    <td class="actions-col svelte-o0jihj">
+                      <div class="actions-inner svelte-o0jihj">
+                        <button aria-label="Потврди излазак — Конкурентно и дистрибуирано програмирање" class="action-btn success svelte-o0jihj" data-action="potvrdi" data-subject="Конкурентно и дистрибуирано програмирање" title="Потврди излазак" type="button">Потврди</button>
+                        <div class="kebab-wrap">
+                          <button aria-expanded="false" aria-haspopup="menu" aria-label="Још акција — Конкурентно и дистрибуирано програмирање" class="kebab-btn" title="Још акција" type="button"><svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+                          <div class="kebab-menu" hidden="" role="menu">
+                            <button aria-label="Одјави испит — Конкурентно и дистрибуирано програмирање" class="kebab-item kebab-item--danger" data-action="odjavi" data-subject="Конкурентно и дистрибуирано програмирање" role="menuitem" type="button">Одјави испит</button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-detail-row" hidden="" id="det-isp-reg-2">
+                    <td colspan="6">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Рок</span><span class="table-detail-value">2026/27 Колоквијуми (јесењи семестар) - К2</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наставници</span><span class="table-detail-value">Захарије Радивојевић</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Оцена</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Порука</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-reg-3" aria-expanded="false" aria-label="Детаљи — Програмирање интернет апликација" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><span class="cell-title">Програмирање интернет апликација</span></td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="2026/27 Колоквијуми (јесењи семестар) - К2">2026/27 Колоквијуми (јесењи семестар) - К2</span></td>
+                    <td class="svelte-o0jihj cell-num">21.01.2027.</td>
+                    <td class="svelte-o0jihj"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></td>
+                    <td class="actions-col svelte-o0jihj">
+                      <div class="actions-inner svelte-o0jihj">
+                        <button aria-label="Потврди излазак — Програмирање интернет апликација" class="action-btn success svelte-o0jihj" data-action="potvrdi" data-subject="Програмирање интернет апликација" title="Потврди излазак" type="button">Потврди</button>
+                        <div class="kebab-wrap">
+                          <button aria-expanded="false" aria-haspopup="menu" aria-label="Још акција — Програмирање интернет апликација" class="kebab-btn" title="Још акција" type="button"><svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+                          <div class="kebab-menu" hidden="" role="menu">
+                            <button aria-label="Одјави испит — Програмирање интернет апликација" class="kebab-item kebab-item--danger" data-action="odjavi" data-subject="Програмирање интернет апликација" role="menuitem" type="button">Одјави испит</button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-detail-row" hidden="" id="det-isp-reg-3">
+                    <td colspan="6">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Рок</span><span class="table-detail-value">2026/27 Колоквијуми (јесењи семестар) - К2</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наставници</span><span class="table-detail-value">Дражен Драшковић, Јелица Цинцовић</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Оцена</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Порука</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-row-main svelte-o0jihj">
+                    <td class="expand-col svelte-o0jihj"><button aria-controls="det-isp-reg-4" aria-expanded="false" aria-label="Детаљи — Оперативни системи 1" class="row-expand-btn" title="Детаљи" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M9 18l6-6-6-6"></path></svg></button></td>
+                    <td class="svelte-o0jihj"><span class="cell-title">Оперативни системи 1</span></td>
+                    <td class="svelte-o0jihj col-tablet-hide"><span class="cell-truncate" title="2026/27 јануар">2026/27 јануар</span></td>
+                    <td class="svelte-o0jihj cell-num">04.02.2027.</td>
+                    <td class="svelte-o0jihj"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></td>
+                    <td class="actions-col svelte-o0jihj">
+                      <div class="actions-inner svelte-o0jihj">
+                        <button aria-label="Потврди излазак — Оперативни системи 1" class="action-btn success svelte-o0jihj" data-action="potvrdi" data-subject="Оперативни системи 1" title="Потврди излазак" type="button">Потврди</button>
+                        <div class="kebab-wrap">
+                          <button aria-expanded="false" aria-haspopup="menu" aria-label="Још акција — Оперативни системи 1" class="kebab-btn" title="Још акција" type="button"><svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></button>
+                          <div class="kebab-menu" hidden="" role="menu">
+                            <button aria-label="Одјави испит — Оперативни системи 1" class="kebab-item kebab-item--danger" data-action="odjavi" data-subject="Оперативни системи 1" role="menuitem" type="button">Одјави испит</button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="table-detail-row" hidden="" id="det-isp-reg-4">
+                    <td colspan="6">
+                      <div class="table-detail-grid">
+                        <div class="table-detail-item" data-detail-vis="tablet"><span class="table-detail-label">Рок</span><span class="table-detail-value">2026/27 јануар</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Наставници</span><span class="table-detail-value">Драган Милићев, Урош Раденковић</span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Оцена</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                        <div class="table-detail-item" data-detail-vis="always"><span class="table-detail-label">Порука</span><span class="table-detail-value"><span aria-hidden="true" class="cell-muted">—</span><span class="sr-only">Нема података</span></span></div>
+                      </div>
+                    </td>
                   </tr>
                 </tbody>
               </table>
-              <div class="card-list svelte-o0jihj registered-card-list">
+              <div class="card-list svelte-o0jihj">
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Базе података 1</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Датум полагања</span> <span class="card-value svelte-o0jihj">27.11.2026.</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj">14:00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Сала</span> <span class="card-value svelte-o0jihj">Амфитеатар Михајло Пупин (Амф. 65)</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Оцена</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Потврђено</span> <span class="card-value svelte-o0jihj">Да</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj">Базе података 1</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">Статус</span> <span class="card-value svelte-o0jihj"><span class="status-pill status-pill--confirmed">✓ Потврђено</span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj">27.11.2026. · 14:00 · Амфитеатар Михајло Пупин (Амф. 65)</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Рок</span> <span class="card-value svelte-o0jihj">2026/27 Колоквијуми (јесењи семестар)</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Цветановић Милош</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Порука</span> <span class="card-value svelte-o0jihj"></span></div>
+                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Милош Цветановић</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави">Одјави</button>
-                    <button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак">Потврди излазак</button>
+                    <button aria-label="Одјави испит — Базе података 1" class="action-btn danger svelte-o0jihj" data-action="odjavi" data-subject="Базе података 1" title="Одјави испит" type="button">Одјави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Архитектура и организација рачунара 1</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Датум полагања</span> <span class="card-value svelte-o0jihj">30.11.2026.</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj">10:00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Сала</span> <span class="card-value svelte-o0jihj">Сала 61</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Оцена</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Потврђено</span> <span class="card-value svelte-o0jihj">Да</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj">Архитектура и организација рачунара 1</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">Статус</span> <span class="card-value svelte-o0jihj"><span class="status-pill status-pill--confirmed">✓ Потврђено</span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj">30.11.2026. · 10:00 · Сала 61</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Рок</span> <span class="card-value svelte-o0jihj">2026/27 Колоквијуми (јесењи семестар)</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Радивојевић Захарије</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Порука</span> <span class="card-value svelte-o0jihj"></span></div>
+                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Захарије Радивојевић</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави">Одјави</button>
-                    <button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак">Потврди излазак</button>
+                    <button aria-label="Одјави испит — Архитектура и организација рачунара 1" class="action-btn danger svelte-o0jihj" data-action="odjavi" data-subject="Архитектура и организација рачунара 1" title="Одјави испит" type="button">Одјави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Конкурентно и дистрибуирано програмирање</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Датум полагања</span> <span class="card-value svelte-o0jihj">18.01.2027.</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj">12:00</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Сала</span> <span class="card-value svelte-o0jihj">Сала 310</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Оцена</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Потврђено</span> <span class="card-value svelte-o0jihj">Не</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj">Конкурентно и дистрибуирано програмирање</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">Статус</span> <span class="card-value svelte-o0jihj"><span class="status-pill status-pill--unconfirmed">Није потврђено</span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj">18.01.2027. · 12:00 · Сала 310</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Рок</span> <span class="card-value svelte-o0jihj">2026/27 Колоквијуми (јесењи семестар) - К2</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Радивојевић Захарије</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Порука</span> <span class="card-value svelte-o0jihj"></span></div>
+                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Захарије Радивојевић</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави">Одјави</button>
-                    <button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак">Потврди излазак</button>
+                    <button aria-label="Потврди излазак — Конкурентно и дистрибуирано програмирање" class="action-btn success svelte-o0jihj" data-action="potvrdi" data-subject="Конкурентно и дистрибуирано програмирање" title="Потврди излазак" type="button">Потврди</button>
+                    <button aria-label="Одјави испит — Конкурентно и дистрибуирано програмирање" class="action-btn danger svelte-o0jihj" data-action="odjavi" data-subject="Конкурентно и дистрибуирано програмирање" title="Одјави испит" type="button">Одјави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Програмирање интернет апликација</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Датум полагања</span> <span class="card-value svelte-o0jihj">21.01.2027.</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Сала</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Оцена</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Потврђено</span> <span class="card-value svelte-o0jihj">Не</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj">Програмирање интернет апликација</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">Статус</span> <span class="card-value svelte-o0jihj"><span class="status-pill status-pill--unconfirmed">Није потврђено</span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj">21.01.2027.</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Рок</span> <span class="card-value svelte-o0jihj">2026/27 Колоквијуми (јесењи семестар) - К2</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Драшковић Дражен, Цинцовић Јелица</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Порука</span> <span class="card-value svelte-o0jihj"></span></div>
+                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Дражен Драшковић, Јелица Цинцовић</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави">Одјави</button>
-                    <button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак">Потврди излазак</button>
+                    <button aria-label="Потврди излазак — Програмирање интернет апликација" class="action-btn success svelte-o0jihj" data-action="potvrdi" data-subject="Програмирање интернет апликација" title="Потврди излазак" type="button">Потврди</button>
+                    <button aria-label="Одјави испит — Програмирање интернет апликација" class="action-btn danger svelte-o0jihj" data-action="odjavi" data-subject="Програмирање интернет апликација" title="Одјави испит" type="button">Одјави</button>
                   </div>
                 </div>
                 <div class="card svelte-o0jihj">
                   <div class="card-primary">
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Назив предмета</span> <span class="card-value svelte-o0jihj">Оперативни системи 1</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Датум полагања</span> <span class="card-value svelte-o0jihj">04.02.2027.</span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary card-field--wide"><span class="card-label svelte-o0jihj">Сала</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Оцена</span> <span class="card-value svelte-o0jihj"></span></div>
-                    <div class="card-field svelte-o0jihj card-field--primary"><span class="card-label svelte-o0jihj">Потврђено</span> <span class="card-value svelte-o0jihj">Не</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--title"><span class="card-label svelte-o0jihj">Предмет</span> <span class="card-value svelte-o0jihj">Оперативни системи 1</span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--badge"><span class="card-label svelte-o0jihj">Статус</span> <span class="card-value svelte-o0jihj"><span class="status-pill status-pill--unconfirmed">Није потврђено</span></span></div>
+                    <div class="card-field svelte-o0jihj card-field--primary card-field--meta"><span class="card-label svelte-o0jihj">Термин</span> <span class="card-value svelte-o0jihj">04.02.2027.</span></div>
                   </div>
                   <details class="card-details">
                     <summary>Детаљи</summary>
                     <div class="card-details-grid">
                       <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Рок</span> <span class="card-value svelte-o0jihj">2026/27 јануар</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Милићев Драган, Раденковић Урош</span></div>
-                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Порука</span> <span class="card-value svelte-o0jihj"></span></div>
+                      <div class="card-field svelte-o0jihj card-field--secondary"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">Драган Милићев, Урош Раденковић</span></div>
                     </div>
                   </details>
                   <div class="card-actions svelte-o0jihj">
-                    <button aria-label="Одјави" class="action-btn danger svelte-o0jihj" title="Одјави">Одјави</button>
-                    <button aria-label="Потврди излазак" class="action-btn success svelte-o0jihj" title="Потврди излазак">Потврди излазак</button>
+                    <button aria-label="Потврди излазак — Оперативни системи 1" class="action-btn success svelte-o0jihj" data-action="potvrdi" data-subject="Оперативни системи 1" title="Потврди излазак" type="button">Потврди</button>
+                    <button aria-label="Одјави испит — Оперативни системи 1" class="action-btn danger svelte-o0jihj" data-action="odjavi" data-subject="Оперативни системи 1" title="Одјави испит" type="button">Одјави</button>
                   </div>
                 </div>
               </div>
@@ -600,10 +697,10 @@
         </footer>
         <div aria-hidden="true" class="bottom-nav-spacer svelte-15jig2y"></div>
         <nav aria-label="Брза навигација" class="bottom-nav svelte-15jig2y" data-testid="bottom-nav">
-          <a class="bn-item svelte-15jig2y" data-route="" data-testid="bottom-nav-item" href="dashboard.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewbox="0 0 1664 1792" width="14.857142857142858"><path d="M1408 992v480q0 26-19 45t-45 19h-384v-384h-256v384h-384q-26 0-45-19t-19-45v-480q0-1 0.5-3t0.5-3l575-474 575 474q1 2 1 6zM1631 923l-62 74q-8 9-21 11h-3q-13 0-21-7l-692-577-692 577q-12 8-24 7-13-2-21-11l-62-74q-8-10-7-23.5t11-21.5l719-599q32-26 76-26t76 26l244 204v-195q0-14 9-23t23-9h192q14 0 23 9t9 23v408l219 182q10 8 11 21.5t-7 23.5z"></path></svg> <span class="bn-label svelte-15jig2y">Почетна</span></a>
-          <a class="bn-item svelte-15jig2y" data-route="raspored-casova" data-testid="bottom-nav-item" href="raspored-casova.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewbox="0 0 1664 1792" width="14.857142857142858"><path d="M512 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM512 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM512 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1664 288v1088q0 66-47 113t-113 47h-1344q-66 0-113-47t-47-113v-1088q0-66 47-113t113-47h1344q66 0 113 47t47 113z"></path></svg> <span class="bn-label svelte-15jig2y">Распоред часова</span></a>
-          <a aria-current="page" class="bn-item svelte-15jig2y active" data-route="ispiti" data-testid="bottom-nav-item" href="ispiti.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewbox="0 0 1792 1792" width="16"><path d="M1303 964l-512 512q-10 9-23 9t-23-9l-288-288q-9-10-9-23t9-22l46-46q9-9 22-9t23 9l220 220 444-444q10-9 23-9t22 9l46 46q9 9 9 22t-9 23zM128 1664h1408v-1024h-1408v1024zM512 448v-288q0-14-9-23t-23-9h-64q-14 0-23 9t-9 23v288q0 14 9 23t23 9h64q14 0 23-9t9-23zM1280 448v-288q0-14-9-23t-23-9h-64q-14 0-23 9t-9 23v288q0 14 9 23t23 9h64q14 0 23-9t9-23zM1664 384v1280q0 52-38 90t-90 38h-1408q-52 0-90-38t-38-90v-1280q0-52 38-90t90-38h128v-96q0-66 47-113t113-47h64q66 0 113 47t47 113v96h384v-96q0-66 47-113t113-47h64q66 0 113 47t47 113v96h128q52 0 90 38t38 90z"></path></svg> <span class="bn-label svelte-15jig2y">Испити</span></a>
-          <button aria-expanded="false" aria-haspopup="dialog" class="bn-item svelte-15jig2y bn-more" data-testid="bottom-nav-more" type="button"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewbox="0 0 1408 1792" width="12.571428571428571"><path d="M384 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zM896 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zM1408 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z"></path></svg> <span class="bn-label svelte-15jig2y">Више</span></button>
+          <a class="bn-item svelte-15jig2y" data-route="" data-testid="bottom-nav-item" href="dashboard.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewBox="0 0 1664 1792" width="14.857142857142858"><path d="M1408 992v480q0 26-19 45t-45 19h-384v-384h-256v384h-384q-26 0-45-19t-19-45v-480q0-1 0.5-3t0.5-3l575-474 575 474q1 2 1 6zM1631 923l-62 74q-8 9-21 11h-3q-13 0-21-7l-692-577-692 577q-12 8-24 7-13-2-21-11l-62-74q-8-10-7-23.5t11-21.5l719-599q32-26 76-26t76 26l244 204v-195q0-14 9-23t23-9h192q14 0 23 9t9 23v408l219 182q10 8 11 21.5t-7 23.5z"></path></svg> <span class="bn-label svelte-15jig2y">Почетна</span></a>
+          <a class="bn-item svelte-15jig2y" data-route="raspored-casova" data-testid="bottom-nav-item" href="raspored-casova.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewBox="0 0 1664 1792" width="14.857142857142858"><path d="M512 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM512 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM512 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1664 288v1088q0 66-47 113t-113 47h-1344q-66 0-113-47t-47-113v-1088q0-66 47-113t113-47h1344q66 0 113 47t47 113z"></path></svg> <span class="bn-label svelte-15jig2y">Распоред часова</span></a>
+          <a aria-current="page" class="bn-item svelte-15jig2y active" data-route="ispiti" data-testid="bottom-nav-item" href="ispiti.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewBox="0 0 1792 1792" width="16"><path d="M1303 964l-512 512q-10 9-23 9t-23-9l-288-288q-9-10-9-23t9-22l46-46q9-9 22-9t23 9l220 220 444-444q10-9 23-9t22 9l46 46q9 9 9 22t-9 23zM128 1664h1408v-1024h-1408v1024zM512 448v-288q0-14-9-23t-23-9h-64q-14 0-23 9t-9 23v288q0 14 9 23t23 9h64q14 0 23-9t9-23zM1280 448v-288q0-14-9-23t-23-9h-64q-14 0-23 9t-9 23v288q0 14 9 23t23 9h64q14 0 23-9t9-23zM1664 384v1280q0 52-38 90t-90 38h-1408q-52 0-90-38t-38-90v-1280q0-52 38-90t90-38h128v-96q0-66 47-113t113-47h64q66 0 113 47t47 113v96h384v-96q0-66 47-113t113-47h64q66 0 113 47t47 113v96h128q52 0 90 38t38 90z"></path></svg> <span class="bn-label svelte-15jig2y">Испити</span></a>
+          <button aria-expanded="false" aria-haspopup="dialog" class="bn-item svelte-15jig2y bn-more" data-testid="bottom-nav-more" type="button"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewBox="0 0 1408 1792" width="12.571428571428571"><path d="M384 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zM896 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zM1408 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z"></path></svg> <span class="bn-label svelte-15jig2y">Више</span></button>
         </nav>
       </div>
     </div>

@@ -133,29 +133,150 @@
     }
   }
 
+  // Global Kebab Menu (A2) helpers
+  function closeAllKebabMenus(returnFocusTo) {
+    document.querySelectorAll('.kebab-menu:not([hidden])').forEach(function (m) {
+      m.hidden = true;
+    });
+    document.querySelectorAll('.kebab-btn[aria-expanded="true"]').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false');
+    });
+    if (returnFocusTo && typeof returnFocusTo.focus === 'function') {
+      returnFocusTo.focus();
+    }
+  }
+
+  function getActionSubject(el, ownerBtn) {
+    var subject = (el && el.getAttribute('data-subject') || '').trim();
+    if (!subject && ownerBtn) subject = (ownerBtn.getAttribute('data-subject') || '').trim();
+    if (!subject && el) {
+      var hostRow = el.closest('tr');
+      if (hostRow) {
+        subject = (hostRow.getAttribute('data-name') || '').trim();
+        if (!subject) {
+          var nameCell = hostRow.querySelector('td.col-subject, td.wrap');
+          if (nameCell) subject = nameCell.textContent.trim();
+        }
+      }
+    }
+    if (!subject && el) {
+      var hostCard = el.closest('.card');
+      if (hostCard) {
+        subject = (hostCard.getAttribute('data-name') || '').trim();
+        if (!subject) {
+          var cardTitle = hostCard.querySelector('.card-field--title .card-value');
+          if (cardTitle) subject = cardTitle.textContent.trim();
+        }
+      }
+    }
+    return subject;
+  }
+
+  // Global Escape handler for open kebab menus (A2)
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    var openMenu = document.querySelector('.kebab-menu:not([hidden])');
+    if (!openMenu) return;
+    var triggerBtn = (openMenu.parentElement && openMenu.parentElement.querySelector('.kebab-btn'))
+      || document.querySelector('.kebab-btn[aria-expanded="true"]');
+    closeAllKebabMenus(triggerBtn);
+  });
+
   // Global click delegation
   document.addEventListener('click', function (ev) {
     var t = ev.target;
-    var disabledCard = t && t.closest ? t.closest('[aria-disabled="true"]') : null;
+    var hasClosest = t && typeof t.closest === 'function';
+
+    // Close open kebab menus when clicking outside
+    if (!hasClosest || (!t.closest('.kebab-btn') && !t.closest('.kebab-menu'))) {
+      if (document.querySelector('.kebab-menu:not([hidden])')) {
+        closeAllKebabMenus();
+      }
+    }
+
+    // A3: Global expandable row toggle
+    var expandBtn = hasClosest ? t.closest('.row-expand-btn') : null;
+    if (expandBtn) {
+      var targetId = expandBtn.getAttribute('aria-controls');
+      var detailRow = targetId ? document.getElementById(targetId) : null;
+      if (detailRow) {
+        var nextOpen = expandBtn.getAttribute('aria-expanded') !== 'true';
+        expandBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        detailRow.hidden = !nextOpen;
+      }
+      return;
+    }
+
+    // A2: Global kebab menu trigger
+    var kebabBtn = hasClosest ? t.closest('.kebab-btn') : null;
+    if (kebabBtn) {
+      ev.preventDefault();
+      var menu = null;
+      var ctrlId = kebabBtn.getAttribute('aria-controls');
+      if (ctrlId) menu = document.getElementById(ctrlId);
+      if (!menu && kebabBtn.parentElement) menu = kebabBtn.parentElement.querySelector('.kebab-menu');
+      if (!menu && kebabBtn.nextElementSibling && kebabBtn.nextElementSibling.classList.contains('kebab-menu')) {
+        menu = kebabBtn.nextElementSibling;
+      }
+      var wasOpen = !!(menu && !menu.hidden);
+      closeAllKebabMenus();
+      if (menu && !wasOpen) {
+        menu.hidden = false;
+        kebabBtn.setAttribute('aria-expanded', 'true');
+      }
+      return;
+    }
+
+    // A2: Global kebab menu item
+    var kebabItem = hasClosest ? t.closest('.kebab-item') : null;
+    if (kebabItem) {
+      var menuWrap = kebabItem.closest('.kebab-menu');
+      var ownerBtn = (menuWrap && menuWrap.parentElement) ? menuWrap.parentElement.querySelector('.kebab-btn') : null;
+      var itemAction = kebabItem.getAttribute('data-action');
+      var subject = getActionSubject(kebabItem, ownerBtn);
+      closeAllKebabMenus();
+      if (itemAction === 'odjavi') {
+        showToast(subject
+          ? ('Одјава испита за „' + subject + '“ није доступна у локалном прототипу.')
+          : 'Одјава испита није доступна у локалном прототипу.');
+      } else if (itemAction === 'potvrdi') {
+        showToast('Потврда изласка није доступна у локалном прототипу.');
+      } else if (itemAction === 'aktivnosti') {
+        showToast('Преглед активности није доступан у локалном прототипу.');
+      }
+      return;
+    }
+
+    var disabledCard = hasClosest ? t.closest('[aria-disabled="true"]') : null;
     if (disabledCard) {
       ev.preventDefault();
       showToast('Ова страница није доступна у локалном прототипу.');
       return;
     }
-    var local = t && t.closest ? t.closest('[data-local-href]') : null;
+    var local = hasClosest ? t.closest('[data-local-href]') : null;
     if (local) {
       ev.preventDefault();
       var href = local.getAttribute('data-local-href');
       if (href) window.location.href = withThemeMode(href);
       return;
     }
-    var unavailable = t && t.closest ? t.closest('a[data-unavailable]') : null;
+    var unavailable = hasClosest ? t.closest('a[data-unavailable]') : null;
     if (unavailable) {
       ev.preventDefault();
       showToast('Ова страница није доступна у локалном прототипу.');
       return;
     }
-    var anchor = t && t.closest ? t.closest('a[href]') : null;
+    var directAction = hasClosest ? t.closest('[data-action="potvrdi"], [data-action="aktivnosti"]') : null;
+    if (directAction) {
+      var da = directAction.getAttribute('data-action');
+      if (da === 'potvrdi') {
+        showToast('Потврда изласка није доступна у локалном прототипу.');
+      } else if (da === 'aktivnosti') {
+        showToast('Преглед активности није доступан у локалном прототипу.');
+      }
+      return;
+    }
+    var anchor = hasClosest ? t.closest('a[href]') : null;
     if (anchor && !anchor.target) {
       var raw = anchor.getAttribute('href') || '';
       if (!/^(https?:|mailto:|tel:|javascript:|#)/i.test(raw) && /\.html(?:[?#]|$)/i.test(raw)) {
@@ -527,10 +648,54 @@
     }
   }
 
+  // Global Density Controller (A1 — runs on any page with .table-density)
+  var TABLE_DENSITY_KEY = 'estudent.table.density.v1';
+  var densityWrap = document.querySelector('.table-density');
+  var densityBtns = Array.prototype.slice.call(document.querySelectorAll('.table-density-btn[data-table-density]'));
+  var densityPage = document.querySelector('.page');
+
+  function getTableDensity() {
+    var parsed = readStore(TABLE_DENSITY_KEY, null);
+    if (parsed === 'compact' || parsed === 'comfortable') return parsed;
+    try {
+      var raw = window.localStorage.getItem(TABLE_DENSITY_KEY);
+      if (raw === 'compact' || raw === 'comfortable') return raw;
+    } catch (e) {}
+    try {
+      var sraw = window.sessionStorage.getItem(TABLE_DENSITY_KEY);
+      if (sraw === 'compact' || sraw === 'comfortable') return sraw;
+    } catch (e) {}
+    return 'compact';
+  }
+
+  function applyTableDensity(mode) {
+    var safe = (mode === 'comfortable') ? 'comfortable' : 'compact';
+    if (densityPage) densityPage.setAttribute('data-density', safe);
+    densityBtns.forEach(function (btn) {
+      var on = btn.getAttribute('data-table-density') === safe;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  if (densityWrap || densityBtns.length) {
+    applyTableDensity(getTableDensity());
+    densityBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-table-density') === 'comfortable' ? 'comfortable' : 'compact';
+        writeStore(TABLE_DENSITY_KEY, mode);
+        applyTableDensity(mode);
+      });
+    });
+  }
+
   // Initial sync of unread notice badges across all pages
   syncNoticeBadges(getUnreadIds().length);
   window.addEventListener('storage', function (ev) {
     if (ev.key === UNREAD_KEY) syncNoticeBadges(getUnreadIds().length);
+    if (ev.key === TABLE_DENSITY_KEY && (densityWrap || densityBtns.length)) {
+      applyTableDensity(getTableDensity());
+    }
   });
 
   // Page: Обавештења
@@ -734,13 +899,10 @@
     var gradeSelect = document.querySelector('[data-rez-grade]');
     var sortSelect = document.querySelector('[data-rez-sort]');
     var resetBtn = document.querySelector('[data-rez-reset]');
-    var densityBtns = Array.prototype.slice.call(document.querySelectorAll('[data-rez-density]'));
     var distPills = Array.prototype.slice.call(document.querySelectorAll('[data-dist-grade]'));
     var footerBar = panels.passed.querySelector('.footer-bar');
 
-    var DENSITY_KEY = 'estudent.rez.density.v1';
     var PAGESIZE_KEY = 'estudent.rez.pageSize.v1';
-    var storedDensity = readStore(DENSITY_KEY, 'comfortable');
     var storedPageSize = readStore(PAGESIZE_KEY, 10);
     var state = {
       tab: 'passed',
@@ -754,154 +916,123 @@
     state.shown.passed = state.pageSize === 'all' ? 999 : state.pageSize;
     state.shown.failed = state.pageSize === 'all' ? 999 : state.pageSize;
 
-    function gradeBadgeInfo(raw) {
-      var g = (raw || '').trim();
-      if (g === '10' || g === '9' || g === '8' || g === '7' || g === '6') return { cls: 'grade-badge--' + g, key: g, num: parseInt(g, 10) };
-      if (g === '5') return { cls: 'grade-badge--fail', key: '5', num: 5 };
-      return { cls: 'grade-badge--ni', key: 'ni', num: 0 };
+    // Ensure all 6 sort keys (asc & desc) exist in sortSelect
+    var ALL_SORT_OPTIONS = [
+      { value: 'date-desc', label: 'Датум: најновије' },
+      { value: 'date-asc', label: 'Датум: најстарије' },
+      { value: 'grade-desc', label: 'Оцена: опадајуће' },
+      { value: 'grade-asc', label: 'Оцена: растуће' },
+      { value: 'name-asc', label: 'Назив: А–Ш' },
+      { value: 'name-desc', label: 'Назив: Ш–А' },
+      { value: 'points-desc', label: 'Поени: опадајуће' },
+      { value: 'points-asc', label: 'Поени: растуће' },
+      { value: 'ects-desc', label: 'ЕСПБ: опадајуће' },
+      { value: 'ects-asc', label: 'ЕСПБ: растуће' },
+      { value: 'session-desc', label: 'Рок: најновије' },
+      { value: 'session-asc', label: 'Рок: најстарије' }
+    ];
+    if (sortSelect) {
+      var existingSortOpts = {};
+      Array.prototype.slice.call(sortSelect.options).forEach(function (o) {
+        existingSortOpts[o.value] = true;
+      });
+      ALL_SORT_OPTIONS.forEach(function (def) {
+        if (existingSortOpts[def.value]) return;
+        var opt = document.createElement('option');
+        opt.value = def.value;
+        opt.textContent = def.label;
+        sortSelect.appendChild(opt);
+      });
     }
 
-    function setupPanelData(kind, secondaryIndices) {
+    function setupPanelData(kind) {
       var panel = panels[kind];
       var tc = panel.querySelector('.table-container');
-      var table = tc.querySelector('table.simple-table');
-      var tbody = table.querySelector('tbody');
-      var cardList = tc.querySelector('.card-list');
-      var ths = Array.prototype.slice.call(table.querySelectorAll('thead th'));
-      var trs = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-      var cards = Array.prototype.slice.call(cardList.querySelectorAll('.card'));
+      var table = tc ? tc.querySelector('table.simple-table') : null;
+      var tbody = table ? table.querySelector('tbody') : null;
+      var cardList = tc ? tc.querySelector('.card-list') : null;
+      if (!tc || !table || !tbody) return null;
 
-      // Mark secondary columns on header for 1280px responsive hiding
-      secondaryIndices.forEach(function (ci) {
-        if (ths[ci]) ths[ci].classList.add('col-secondary');
+      var ths = Array.prototype.slice.call(table.querySelectorAll('thead th'));
+      var trs = Array.prototype.slice.call(tbody.querySelectorAll('tr.table-row-main'));
+      var cards = cardList ? Array.prototype.slice.call(cardList.querySelectorAll('.card')) : [];
+
+      var cardByIdx = {};
+      cards.forEach(function (card, i) {
+        var cIdx = card.getAttribute('data-row-idx');
+        var key = cIdx !== null ? cIdx : String(i);
+        cardByIdx[key] = card;
       });
 
-      // Bind interactive sorting on relevant headers
-      var colSortMap = (kind === 'passed')
-        ? { 3: 'name', 7: 'grade', 8: 'ects', 10: 'date' }
-        : { 3: 'name', 6: 'date', 7: 'grade' };
-      Object.keys(colSortMap).forEach(function (ciStr) {
-        var ci = parseInt(ciStr, 10);
-        var th = ths[ci];
-        if (!th) return;
-        th.classList.add('sortable');
-        th.setAttribute('tabindex', '0');
-        th.setAttribute('role', 'button');
-        th.setAttribute('data-sort-key', colSortMap[ciStr]);
-        function onSort() {
-          var key = colSortMap[ciStr];
+      // Bind native sortable header buttons (.th-sort-btn[data-sort-key])
+      var sortBtns = Array.prototype.slice.call(table.querySelectorAll('thead th.sortable .th-sort-btn[data-sort-key]'));
+      sortBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-sort-key');
+          if (!key) return;
           var cur = state.sort;
-          var next = (key === 'name')
-            ? 'name-asc'
-            : (cur === key + '-desc' ? key + '-asc' : key + '-desc');
+          var next;
+          if (cur === key + '-desc') {
+            next = key + '-asc';
+          } else if (cur === key + '-asc') {
+            next = key + '-desc';
+          } else {
+            next = (key === 'name') ? 'name-asc' : (key + '-desc');
+          }
           state.sort = next;
           if (sortSelect) sortSelect.value = next;
           updateAll();
-        }
-        th.addEventListener('click', onSort);
-        th.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onSort();
-          }
         });
       });
 
       var items = trs.map(function (tr, i) {
-        var tds = Array.prototype.slice.call(tr.querySelectorAll('td'));
-        var card = cards[i] || null;
-        tr.setAttribute('data-row-idx', String(i));
-        if (card) card.setAttribute('data-row-idx', String(i));
+        var idxAttr = tr.getAttribute('data-row-idx');
+        var idx = idxAttr !== null ? parseInt(idxAttr, 10) : i;
+        if (isNaN(idx)) idx = i;
+        var card = (idxAttr !== null && cardByIdx[idxAttr]) ? cardByIdx[idxAttr] : (cards[i] || null);
 
-        var gradeIdx = 7;
-        var dateIdx = (kind === 'passed') ? 10 : 6;
-        var sessionIdx = (kind === 'passed') ? 9 : 8;
-        var ectsIdx = (kind === 'passed') ? 8 : -1;
-        var code = tds[2] ? tds[2].textContent.trim() : '';
-        var name = tds[3] ? tds[3].textContent.trim() : '';
-        var gradeRaw = tds[gradeIdx] ? tds[gradeIdx].textContent.trim() : '';
-        var session = tds[sessionIdx] ? tds[sessionIdx].textContent.trim() : '';
-        var dateStr = tds[dateIdx] ? tds[dateIdx].textContent.trim() : '';
-        var ectsVal = ectsIdx !== -1 && tds[ectsIdx] ? parseFloat(tds[ectsIdx].textContent.trim().replace(',', '.')) || 0 : 0;
-        var signedBy = (kind === 'passed' ? tds[11] : tds[9]);
-        var signedStr = signedBy ? signedBy.textContent.trim() : '';
-        var gInfo = gradeBadgeInfo(gradeRaw);
-
-        // Wrap grade in color-coded badge inside desktop table cell
-        if (tds[gradeIdx]) {
-          tds[gradeIdx].innerHTML = '<span class="grade-badge ' + gInfo.cls + '">' + gradeRaw + '</span>';
-        }
-        // Wrap grade in mobile card
-        if (card) {
-          card.querySelectorAll('.card-primary .card-field').forEach(function (cf) {
-            var lbl = cf.querySelector('.card-label');
-            var val = cf.querySelector('.card-value');
-            if (lbl && val && lbl.textContent.trim() === 'Оцена') {
-              val.innerHTML = '<span class="grade-badge ' + gInfo.cls + '">' + gradeRaw + '</span>';
-            }
-          });
+        var expBtn = tr.querySelector('.row-expand-btn');
+        var detailRow = null;
+        if (expBtn) {
+          var detId = expBtn.getAttribute('aria-controls');
+          if (detId) detailRow = document.getElementById(detId);
         }
 
-        // Tag secondary cells & build expandable detail row for 769-1439px
-        var detailItems = [];
-        secondaryIndices.forEach(function (ci) {
-          if (tds[ci]) {
-            tds[ci].classList.add('col-secondary');
-            var lbl = ths[ci] ? ths[ci].textContent.replace(/[↕↑↓]/g, '').trim() : '';
-            var val = tds[ci].textContent.trim();
-            detailItems.push({ label: lbl, value: val });
-          }
-        });
-
-        var detailRow = document.createElement('tr');
-        detailRow.className = 'rez-detail-row';
-        detailRow.hidden = true;
-        var dTd = document.createElement('td');
-        dTd.colSpan = Math.max(1, ths.length - secondaryIndices.length);
-        var dGrid = document.createElement('div');
-        dGrid.className = 'rez-detail-grid';
-        detailItems.forEach(function (di) {
-          var box = document.createElement('div');
-          box.className = 'rez-detail-item';
-          box.innerHTML = '<span class="rez-detail-label"></span><span class="rez-detail-value"></span>';
-          box.querySelector('.rez-detail-label').textContent = di.label;
-          box.querySelector('.rez-detail-value').textContent = di.value;
-          dGrid.appendChild(box);
-        });
-        dTd.appendChild(dGrid);
-        detailRow.appendChild(dTd);
-
-        var actionsInner = tr.querySelector('.actions-inner');
-        if (actionsInner) {
-          var expBtn = document.createElement('button');
-          expBtn.type = 'button';
-          expBtn.className = 'rez-expand-btn';
-          expBtn.setAttribute('aria-expanded', 'false');
-          expBtn.setAttribute('aria-label', 'Детаљи — ' + name);
-          expBtn.setAttribute('title', 'Детаљи');
-          expBtn.textContent = '▸';
-          expBtn.addEventListener('click', function () {
-            var open = expBtn.getAttribute('aria-expanded') !== 'true';
-            expBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            detailRow.hidden = !open;
-          });
-          actionsInner.insertBefore(expBtn, actionsInner.firstChild);
-        }
+        var code = (tr.getAttribute('data-code') || '').trim();
+        var name = (tr.getAttribute('data-name') || '').trim();
+        var gradeRaw = (tr.getAttribute('data-grade') || '').trim().toLowerCase();
+        var gradeKey = (gradeRaw === '10' || gradeRaw === '9' || gradeRaw === '8' || gradeRaw === '7' || gradeRaw === '6' || gradeRaw === '5' || gradeRaw === 'ni')
+          ? gradeRaw
+          : (gradeRaw === '' ? 'ni' : gradeRaw);
+        var gradeNum = (gradeKey === 'ni') ? 0 : (parseInt(gradeKey, 10) || 0);
+        var pointsAttr = (tr.getAttribute('data-points') || '').trim();
+        var pointsVal = pointsAttr === '' ? -1 : parseFloat(pointsAttr.replace(',', '.'));
+        if (isNaN(pointsVal)) pointsVal = -1;
+        var ectsAttr = (tr.getAttribute('data-ects') || '').trim();
+        var ectsVal = ectsAttr === '' ? 0 : (parseFloat(ectsAttr.replace(',', '.')) || 0);
+        var session = (tr.getAttribute('data-session') || '').trim();
+        var dateAttr = (tr.getAttribute('data-date') || '').trim();
+        var dateTs = /^\d{8}$/.test(dateAttr) ? parseInt(dateAttr, 10) : parseSrDate(dateAttr);
+        var signed = (tr.getAttribute('data-signed') || '').trim();
+        var gradeSearch = gradeKey === 'ni' ? 'ni н.и.' : gradeKey;
 
         return {
-          idx: i,
+          idx: idx,
           tr: tr,
+          expBtn: expBtn,
           detailRow: detailRow,
           card: card,
           code: code,
           name: name,
-          gradeKey: gInfo.key,
-          gradeNum: gInfo.num,
+          gradeKey: gradeKey,
+          gradeNum: gradeNum,
+          points: pointsVal,
+          ects: ectsVal,
           session: session,
           year: (session.split(' ')[0] || ''),
-          dateTs: parseSrDate(dateStr),
-          ects: ectsVal,
-          haystack: normSr(code + ' ' + name + ' ' + session + ' ' + signedStr + ' ' + gradeRaw)
+          dateTs: dateTs,
+          signed: signed,
+          haystack: normSr(code + ' ' + name + ' ' + session + ' ' + signed + ' ' + gradeSearch)
         };
       });
 
@@ -947,33 +1078,29 @@
       return { kind: kind, panel: panel, table: table, tbody: tbody, cardList: cardList, ths: ths, items: items, emptyBox: emptyBox, pag: pag };
     }
 
-    var dsPassed = setupPanelData('passed', [4, 5, 11, 12]);
-    var dsFailed = setupPanelData('failed', [4, 5, 9]);
+    var dsPassed = setupPanelData('passed');
+    var dsFailed = setupPanelData('failed');
+    if (!dsPassed || !dsFailed) return;
 
     // Populate specific session options
     if (sessionSelect) {
+      var existingSessionOpts = {};
+      Array.prototype.slice.call(sessionSelect.options).forEach(function (o) {
+        existingSessionOpts[o.value] = true;
+      });
       var seenSessions = {};
       dsPassed.items.concat(dsFailed.items).forEach(function (it) {
         if (it.session) seenSessions[it.session] = true;
       });
       Object.keys(seenSessions).sort().reverse().forEach(function (s) {
+        var val = 'session:' + s;
+        if (existingSessionOpts[val]) return;
         var opt = document.createElement('option');
-        opt.value = 'session:' + s;
+        opt.value = val;
         opt.textContent = s;
         sessionSelect.appendChild(opt);
       });
     }
-
-    function applyDensity(d) {
-      var mode = (d === 'compact') ? 'compact' : 'comfortable';
-      page.setAttribute('data-density', mode);
-      densityBtns.forEach(function (b) {
-        var on = b.getAttribute('data-rez-density') === mode;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    }
-    applyDensity(storedDensity);
 
     function filterAndSort(ds) {
       var qNorm = normSr(state.q);
@@ -991,10 +1118,20 @@
       filtered.sort(function (a, b) {
         if (sortKey === 'date-asc') return a.dateTs - b.dateTs || a.idx - b.idx;
         if (sortKey === 'date-desc') return b.dateTs - a.dateTs || a.idx - b.idx;
-        if (sortKey === 'grade-desc') return b.gradeNum - a.gradeNum || b.dateTs - a.dateTs;
-        if (sortKey === 'grade-asc') return a.gradeNum - b.gradeNum || b.dateTs - a.dateTs;
-        if (sortKey === 'name-asc') return a.name.localeCompare(b.name, 'sr');
-        if (sortKey === 'ects-desc') return b.ects - a.ects || b.dateTs - a.dateTs;
+        if (sortKey === 'grade-desc') return b.gradeNum - a.gradeNum || b.dateTs - a.dateTs || a.idx - b.idx;
+        if (sortKey === 'grade-asc') return a.gradeNum - b.gradeNum || b.dateTs - a.dateTs || a.idx - b.idx;
+        if (sortKey === 'name-asc') return a.name.localeCompare(b.name, 'sr') || a.idx - b.idx;
+        if (sortKey === 'name-desc') return b.name.localeCompare(a.name, 'sr') || a.idx - b.idx;
+        if (sortKey === 'points-desc') return b.points - a.points || b.dateTs - a.dateTs || a.idx - b.idx;
+        if (sortKey === 'points-asc') {
+          if (a.points === -1 && b.points !== -1) return 1;
+          if (b.points === -1 && a.points !== -1) return -1;
+          return a.points - b.points || b.dateTs - a.dateTs || a.idx - b.idx;
+        }
+        if (sortKey === 'ects-desc') return b.ects - a.ects || b.dateTs - a.dateTs || a.idx - b.idx;
+        if (sortKey === 'ects-asc') return a.ects - b.ects || b.dateTs - a.dateTs || a.idx - b.idx;
+        if (sortKey === 'session-desc') return b.dateTs - a.dateTs || b.session.localeCompare(a.session, 'sr') || a.idx - b.idx;
+        if (sortKey === 'session-asc') return a.dateTs - b.dateTs || a.session.localeCompare(b.session, 'sr') || a.idx - b.idx;
         return a.idx - b.idx;
       });
 
@@ -1006,13 +1143,12 @@
         var vis = pos < shownCap;
         it.tr.hidden = !vis;
         if (!vis) {
-          it.detailRow.hidden = true;
-          var eb = it.tr.querySelector('.rez-expand-btn');
-          if (eb) eb.setAttribute('aria-expanded', 'false');
+          if (it.detailRow) it.detailRow.hidden = true;
+          if (it.expBtn) it.expBtn.setAttribute('aria-expanded', 'false');
         }
         ds.tbody.appendChild(it.tr);
-        ds.tbody.appendChild(it.detailRow);
-        if (it.card) {
+        if (it.detailRow) ds.tbody.appendChild(it.detailRow);
+        if (it.card && ds.cardList) {
           it.card.hidden = !vis;
           ds.cardList.appendChild(it.card);
         }
@@ -1020,18 +1156,20 @@
       ds.items.forEach(function (it) {
         if (!matchedSet[it.idx]) {
           it.tr.hidden = true;
-          it.detailRow.hidden = true;
+          if (it.detailRow) it.detailRow.hidden = true;
+          if (it.expBtn) it.expBtn.setAttribute('aria-expanded', 'false');
           if (it.card) it.card.hidden = true;
         }
       });
 
       ds.emptyBox.hidden = filtered.length > 0;
       ds.table.hidden = filtered.length === 0;
-      ds.cardList.hidden = filtered.length === 0;
+      if (ds.cardList) ds.cardList.hidden = filtered.length === 0;
 
       // Update sortable header indicators
       ds.ths.forEach(function (th) {
-        var sk = th.getAttribute('data-sort-key');
+        var btn = th.querySelector('.th-sort-btn[data-sort-key]');
+        var sk = btn ? btn.getAttribute('data-sort-key') : th.getAttribute('data-sort-key');
         if (!sk) return;
         th.classList.remove('sort-asc', 'sort-desc');
         if (sortKey === sk + '-asc') {
@@ -1086,7 +1224,7 @@
       // Panel visibility
       panels.passed.hidden = !(state.tab === 'passed' || state.tab === 'all');
       panels.failed.hidden = !(state.tab === 'failed' || state.tab === 'all');
-      panels.external.hidden = !(state.tab === 'external' || state.tab === 'all');
+      if (panels.external) panels.external.hidden = !(state.tab === 'external' || state.tab === 'all');
 
       // Filtered footer bar on passed exams
       if (footerBar) {
@@ -1138,14 +1276,6 @@
           });
         }
         updateAll();
-      });
-    });
-
-    densityBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var mode = btn.getAttribute('data-rez-density');
-        writeStore(DENSITY_KEY, mode);
-        applyDensity(mode);
       });
     });
 
