@@ -469,7 +469,7 @@ body {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
-#app :where(.btn, .action-btn, .tab, .tab-header, .chip, .sort-btn, .theme-toggle, .account-trigger, .password-input .toggle, .card, .term, .bn-item, .bn-link, .sheet-item, .feature-card, .table-density-btn, .row-expand-btn, .kebab-btn, .kebab-item, .icon-action-btn, .th-sort-btn, .rez-tab, .rez-density-btn, .rez-dist-pill, .rez-page-btn, .rez-reset-btn, .ntf-pill, .ntf-seg-btn, .ntf-trigger, .ntf-toggle-read, .ntf-link-btn):focus-visible {
+#app :where(.btn, .action-btn, .tab, .tab-header, .chip, .sort-btn, .theme-toggle, .account-trigger, .password-input .toggle, .card, .term, .day-tab, .bn-item, .bn-link, .sheet-item, .feature-card, .table-density-btn, .row-expand-btn, .kebab-btn, .kebab-item, .icon-action-btn, .th-sort-btn, .sched-mode-select, .sched-input, .sched-select, .sched-reset-btn, .rez-tab, .rez-density-btn, .rez-dist-pill, .rez-page-btn, .rez-reset-btn, .ntf-pill, .ntf-seg-btn, .ntf-trigger, .ntf-toggle-read, .ntf-link-btn):focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
   box-shadow: none;
@@ -1948,52 +1948,162 @@ body[data-page="biranje-predmeta"] #app .page-toolbar .btn.svelte-1y20w01 { min-
 
 /* ---------- Raspored casova ---------- */
 body[data-page="raspored-casova"] #app .tabs.svelte-1fdinus { display: flex; gap: 4px; margin: 0 0 16px; border-bottom: 1px solid var(--color-border-light); }
-body[data-page="raspored-casova"] #app .search.card.svelte-1fdinus {
-  padding: 18px;
-  margin: 0 0 18px;
-  background: var(--color-bg-white);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-}
-body[data-page="raspored-casova"] #app .radios.svelte-1ie29vq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 0 0 12px; }
-body[data-page="raspored-casova"] #app .option.svelte-1ie29vq {
+body[data-page="raspored-casova"] #app .sched-search-form {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+body[data-page="raspored-casova"] #app .sched-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 6px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 14px;
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-card);
+  box-sizing: border-box;
+  transform-origin: left center;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+body[data-page="raspored-casova"] #app .sched-bar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light), var(--shadow-card);
+}
+body[data-page="raspored-casova"] #app .sched-search-form[data-mode="my"] .sched-bar { width: fit-content; }
+body[data-page="raspored-casova"] #app .sched-search-form:not([data-mode="my"]) .sched-bar { width: fit-content; }
+body[data-page="raspored-casova"] #app .sched-scope-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+body[data-page="raspored-casova"] #app .sched-scope-icon {
+  position: absolute;
+  left: 11px;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+body[data-page="raspored-casova"] #app .sched-chevron-icon {
+  position: absolute;
+  right: 10px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+body[data-page="raspored-casova"] #app .sched-mode-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 38px;
+  padding: 6px 32px 6px 34px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  font: 600 13.5px/1.2 var(--font-family-base);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+body[data-page="raspored-casova"] #app .sched-mode-select:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+body[data-page="raspored-casova"] #app .sched-params-slot:empty,
+body[data-page="raspored-casova"] #app .sched-submit-slot:empty { display: none; }
+body[data-page="raspored-casova"] #app .sched-params-slot {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 8px;
+  border-left: 1px solid var(--color-border-subtle);
+}
+body[data-page="raspored-casova"] #app .sched-param-field {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: var(--control-height-md);
-  padding: 8px;
-  border: 1px solid var(--color-border-light);
+  min-width: 0;
+}
+body[data-page="raspored-casova"] #app .sched-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+body[data-page="raspored-casova"] #app .sched-input,
+body[data-page="raspored-casova"] #app .sched-select {
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1px solid var(--color-border-strong);
   border-radius: 10px;
   background: var(--color-bg-white);
   color: var(--color-text-primary);
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  font: 400 13.5px/1.3 var(--font-family-base);
+  box-sizing: border-box;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
-body[data-page="raspored-casova"] #app .option.svelte-1ie29vq:hover { background: var(--color-bg-light); border-color: var(--color-primary); }
-body[data-page="raspored-casova"] #app .option.svelte-1ie29vq:has(input:checked) { background: var(--color-primary-bg); border-color: var(--color-primary); color: var(--color-primary); font-weight: 600; }
-body[data-page="raspored-casova"] #app .option input[type="radio"] { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--color-primary); }
-body[data-page="raspored-casova"] #app .criteria.svelte-1fdinus { gap: 12px; margin-top: 12px; }
-body[data-page="raspored-casova"] #app .field-label.svelte-1fdinus { font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-secondary); }
-body[data-page="raspored-casova"] #app .input.svelte-1fdinus { min-height: var(--control-height-md); padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-white); color: var(--color-text-primary); font-size: var(--font-size-base); }
-body[data-page="raspored-casova"] #app .search-actions.svelte-1fdinus { align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--color-border-light); }
-body[data-page="raspored-casova"] #app .search-actions .btn.svelte-1y20w01 { min-height: var(--control-height-md); min-width: 124px; box-shadow: var(--shadow-md); }
-body[data-page="raspored-casova"] #app .layout-toggle.svelte-1fdinus { display: inline-flex; align-items: stretch; gap: 0; padding: 0; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-white); overflow: hidden; }
-body[data-page="raspored-casova"] #app .layout-toggle .field-label.svelte-1fdinus { display: flex; align-items: center; min-height: 40px; padding: 0 10px; border-right: 1px solid var(--color-border-light); background: var(--color-bg-light); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
-body[data-page="raspored-casova"] #app .layout-toggle .chip.svelte-1fdinus {
-  min-height: 40px;
-  margin: 0;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 0;
-  background: var(--color-bg-white);
+body[data-page="raspored-casova"] #app .sched-input { width: 220px; max-width: 100%; }
+body[data-page="raspored-casova"] #app .sched-input--index { width: 158px; font-variant-numeric: tabular-nums; font-family: var(--font-family-mono); font-size: 13px; }
+body[data-page="raspored-casova"] #app .sched-input--room { width: 185px; }
+body[data-page="raspored-casova"] #app .sched-select--profile { min-width: 210px; max-width: 280px; cursor: pointer; }
+body[data-page="raspored-casova"] #app .sched-select--year { width: 118px; cursor: pointer; }
+body[data-page="raspored-casova"] #app .sched-input::placeholder { color: var(--color-text-muted); font-family: var(--font-family-base); }
+body[data-page="raspored-casova"] #app .sched-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+body[data-page="raspored-casova"] #app .sched-submit-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+body[data-page="raspored-casova"] #app .sched-submit-btn {
+  min-height: 38px;
+  padding: 6px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+body[data-page="raspored-casova"] #app .sched-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--color-border-light);
+  border-radius: 9px;
+  background: var(--color-surface-subtle);
   color: var(--color-text-secondary);
-  font: 500 var(--font-size-sm)/1.2 var(--font-family-base);
+  font: 500 18px/1 var(--font-family-base);
   cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
-body[data-page="raspored-casova"] #app .layout-toggle .chip.svelte-1fdinus + .chip.svelte-1fdinus { border-left: 1px solid var(--color-border-light); }
-body[data-page="raspored-casova"] #app .layout-toggle .chip.svelte-1fdinus.active { background: var(--color-primary); color: var(--color-text-on-filled); font-weight: 600; }
+body[data-page="raspored-casova"] #app .sched-reset-btn:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+body[data-page="raspored-casova"] #app .sched-feedback {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--color-info-border);
+  background: var(--color-info-bg);
+  color: var(--color-info-text);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+body[data-page="raspored-casova"] #app .sched-feedback[data-kind="error"] {
+  border-color: var(--color-error-border);
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+  font-weight: 500;
+}
 body[data-page="raspored-casova"] #app .meta.svelte-1fdinus { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; font-size: var(--font-size-sm); }
 body[data-page="raspored-casova"] #app .meta.svelte-1fdinus span { padding: 3px 9px; border: 1px solid var(--color-border-light); border-radius: 8px; background: var(--color-bg-white); color: var(--color-text-secondary); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 body[data-page="raspored-casova"] #app .day-tabs { display: none; }
@@ -2027,14 +2137,6 @@ body[data-page="raspored-casova"] #app .term-predmet { color: var(--color-text-p
 body[data-page="raspored-casova"] #app .term-tip.svelte-1fdinus { flex: none; padding: 1px 6px; border: 1px solid var(--color-border-light); border-radius: 6px; background: var(--color-primary-bg); color: var(--color-primary); font-size: 11px; font-weight: 600; }
 body[data-page="raspored-casova"] #app .term-nastavnik.svelte-1fdinus { display: block; margin-top: 3px; color: var(--color-text-secondary); font-size: 12px; line-height: 1.35; }
 body[data-page="raspored-casova"] #app .term-more.svelte-1fdinus { display: block; color: var(--color-text-secondary); font-size: 12px; line-height: 1.35; }
-body[data-page="raspored-casova"] #app .axis.svelte-1fdinus { --px-hour: 56px; --axis-gutter: 3rem; --day-w: 8rem; }
-body[data-page="raspored-casova"] #app .axis-hour.svelte-1fdinus { color: var(--color-text-secondary); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; }
-body[data-page="raspored-casova"] #app .axis-dayhead.svelte-1fdinus { color: var(--color-text-primary); font-size: var(--font-size-sm); font-weight: 600; }
-body[data-page="raspored-casova"] #app .axis-term.svelte-1fdinus { padding: 4px 6px; border: 1px solid var(--color-border-light); border-left: 3px solid var(--color-primary); border-radius: 8px; background: var(--color-bg-white); color: var(--color-text-primary); font-size: var(--font-size-xs); line-height: 1.25; }
-body[data-page="raspored-casova"] #app .axis-term.even.svelte-1fdinus { border-left-color: var(--color-success); }
-body[data-page="raspored-casova"] #app .axis-term.odd.svelte-1fdinus { border-left-color: var(--color-accent); }
-body[data-page="raspored-casova"] #app .axis-term.svelte-1fdinus .term-predmet { font-weight: 600; }
-body[data-page="raspored-casova"] #app .axis-term.svelte-1fdinus .term-tip { padding: 0 4px; font-size: 10px; }
 
 /* ---------- Responsive shell + dashboard + pages ---------- */
 @media (max-width: 1099px) {
@@ -2239,15 +2341,39 @@ body[data-page="raspored-casova"] #app .axis-term.svelte-1fdinus .term-tip { pad
   body[data-page="raspored-casova"] #app .term-sala.svelte-1fdinus { justify-self: start; white-space: nowrap; font-size: 12px; }
   body[data-page="raspored-casova"] #app .term-predmet { min-width: 0; font-size: 13.5px; line-height: 1.25; }
   body[data-page="raspored-casova"] #app .term-tip.svelte-1fdinus { justify-self: end; min-width: 28px; padding: 2px 6px; border-color: var(--color-primary); background: var(--color-primary-bg); color: var(--color-primary); font-size: 12px; font-weight: 700; text-align: center; }
-  body[data-page="raspored-casova"] #app .search-actions.svelte-1fdinus { flex-direction: column; align-items: stretch; gap: 12px; }
-  body[data-page="raspored-casova"] #app .search-actions .btn.svelte-1y20w01 { width: 100%; }
-  body[data-page="raspored-casova"] #app .layout-toggle.svelte-1fdinus { width: 100%; flex-wrap: nowrap; justify-content: center; }
-  body[data-page="raspored-casova"] #app .layout-toggle .field-label.svelte-1fdinus { flex: 0 0 auto; }
-  body[data-page="raspored-casova"] #app .layout-toggle .chip.svelte-1fdinus { flex: 1; min-height: var(--control-height-md); padding: 8px 10px; }
-  body[data-page="raspored-casova"] #app .axis.svelte-1fdinus { --px-hour: 52px; --axis-gutter: 2.9rem; }
-  body[data-page="raspored-casova"] #app .axis-hour.svelte-1fdinus,
-  body[data-page="raspored-casova"] #app .axis-term.svelte-1fdinus { font-size: var(--font-size-xs); }
-  body[data-page="raspored-casova"] #app .axis-term.svelte-1fdinus { padding: 4px 5px; }
+  body[data-page="raspored-casova"] #app .sched-search-form { align-items: stretch; }
+  body[data-page="raspored-casova"] #app .sched-bar {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 8px;
+    gap: 8px;
+  }
+  body[data-page="raspored-casova"] #app .sched-search-form[data-mode="my"] .sched-bar,
+  body[data-page="raspored-casova"] #app .sched-search-form:not([data-mode="my"]) .sched-bar { width: 100%; }
+  body[data-page="raspored-casova"] #app .sched-scope-wrap { width: 100%; }
+  body[data-page="raspored-casova"] #app .sched-mode-select { width: 100%; min-height: 44px; font-size: 15px; }
+  body[data-page="raspored-casova"] #app .sched-params-slot {
+    flex: 1 1 100%;
+    width: 100%;
+    padding-left: 0;
+    padding-top: 8px;
+    border-left: 0;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+  body[data-page="raspored-casova"] #app .sched-param-field,
+  body[data-page="raspored-casova"] #app .sched-pair { width: 100%; }
+  body[data-page="raspored-casova"] #app .sched-input,
+  body[data-page="raspored-casova"] #app .sched-select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  body[data-page="raspored-casova"] #app .sched-input { width: 100%; }
+  body[data-page="raspored-casova"] #app .sched-select--profile { flex: 1 1 60%; min-width: 0; max-width: none; }
+  body[data-page="raspored-casova"] #app .sched-select--year { flex: 0 0 112px; width: 112px; }
+  body[data-page="raspored-casova"] #app .sched-submit-slot { width: 100%; }
+  body[data-page="raspored-casova"] #app .sched-submit-btn { flex: 1 1 auto; min-height: 44px; }
+  body[data-page="raspored-casova"] #app .sched-reset-btn { width: 44px; height: 44px; }
 }
 @media (max-width: 599px) {
   :root { --sticky-top: 58px; }
@@ -2300,7 +2426,9 @@ body[data-page="raspored-casova"] #app .axis-term.svelte-1fdinus .term-tip { pad
   body[data-page="raspored-casova"] #app .tabs.svelte-1fdinus .tab { width: 100%; padding: 10px 6px; white-space: normal; text-align: center; }
 }
 @media (max-width: 359px) {
-  body[data-page="raspored-casova"] #app .radios.svelte-1ie29vq { grid-template-columns: 1fr; }
+  body[data-page="raspored-casova"] #app .sched-pair { flex-direction: column; }
+  body[data-page="raspored-casova"] #app .sched-select--profile,
+  body[data-page="raspored-casova"] #app .sched-select--year { width: 100%; flex: 1 1 auto; }
   #app .feature-stat--balance-value { font-size: 26px; }
 }
 

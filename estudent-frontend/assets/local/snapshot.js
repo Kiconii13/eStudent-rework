@@ -1296,9 +1296,325 @@
     updateAll();
   }
 
+  // Page: Распоред часова — compact morphing search bar with symmetric liquid transitions
+  function initRasporedSearch() {
+    var form = document.querySelector('[data-sched-form]');
+    var bar = document.querySelector('[data-sched-bar]');
+    var modeSelect = document.querySelector('[data-sched-mode]');
+    var paramsSlot = document.querySelector('[data-sched-params]');
+    var submitSlot = document.querySelector('[data-sched-submit]');
+    var feedbackEl = document.querySelector('[data-sched-feedback]');
+    if (!form || !bar || !modeSelect || !paramsSlot || !submitSlot) return;
+
+    var LIQUID_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    var CONTAINER_MS = 320;
+    var CONTENT_MS = 240;
+    var INDEX_RE = /^\d{4}\/\d{4}$/;
+
+    var PROFILES = [
+      { value: 'RTI', label: 'РТИ — Рачунарска техника и информатика' },
+      { value: 'SI', label: 'СИ — Софтверско инжењерство' },
+      { value: 'ER', label: 'ЕР — Електротехника и рачунарство' },
+      { value: 'OE', label: 'ОЕ — Општа електротехника' },
+      { value: 'EE', label: 'ЕЕ — Енергетика' },
+      { value: 'OG', label: 'ОГ — Електроника' },
+      { value: 'TI', label: 'ТИ — Телекомуникације' },
+      { value: 'FE', label: 'ФЕ — Физичка електроника' }
+    ];
+
+    var currentMode = modeSelect.value || 'my';
+    var transitionSeq = 0;
+    var activeAnims = [];
+
+    function prefersReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function cancelActiveAnims() {
+      activeAnims.forEach(function (anim) {
+        try { anim.cancel(); } catch (e) {}
+      });
+      activeAnims = [];
+      bar.style.width = '';
+      bar.style.height = '';
+      bar.style.overflow = '';
+    }
+
+    function clearFeedback() {
+      if (!feedbackEl) return;
+      feedbackEl.hidden = true;
+      feedbackEl.textContent = '';
+      feedbackEl.removeAttribute('data-kind');
+    }
+
+    function setFeedback(msg, kind) {
+      if (!feedbackEl) return;
+      feedbackEl.textContent = msg;
+      if (kind) feedbackEl.setAttribute('data-kind', kind);
+      else feedbackEl.removeAttribute('data-kind');
+      feedbackEl.hidden = false;
+    }
+
+    function buildModeNodes(mode) {
+      if (mode === 'my') return { params: null, submit: null };
+
+      var frag = document.createDocumentFragment();
+      var wrap = document.createElement('div');
+      wrap.className = (mode === 'profile') ? 'sched-pair' : 'sched-param-field';
+
+      if (mode === 'student') {
+        wrap.innerHTML =
+          '<label class="sr-only" for="sched-student">Број индекса (формат gggg/bbbb)</label>' +
+          '<input autocomplete="off" class="sched-input sched-input--index" id="sched-student" inputmode="numeric" maxlength="9" name="index" placeholder="нпр. 2024/0318" spellcheck="false" type="text">';
+        var idxInput = wrap.querySelector('#sched-student');
+        idxInput.addEventListener('input', function () {
+          var raw = idxInput.value.replace(/[^\d/]/g, '');
+          if (/^\d{5,}$/.test(raw)) {
+            raw = raw.slice(0, 4) + '/' + raw.slice(4, 8);
+          }
+          if (idxInput.value !== raw) idxInput.value = raw;
+          if (idxInput.getAttribute('aria-invalid') === 'true' && INDEX_RE.test(idxInput.value.trim())) {
+            idxInput.removeAttribute('aria-invalid');
+            idxInput.removeAttribute('aria-describedby');
+            clearFeedback();
+          }
+        });
+        idxInput.addEventListener('blur', function () {
+          var v = idxInput.value.trim();
+          if (v && !INDEX_RE.test(v)) {
+            idxInput.setAttribute('aria-invalid', 'true');
+            idxInput.setAttribute('aria-describedby', 'sched-feedback');
+            setFeedback('Унесите број индекса у формату gggg/bbbb (нпр. 2024/0318).', 'error');
+          }
+        });
+      } else if (mode === 'course') {
+        wrap.innerHTML =
+          '<label class="sr-only" for="sched-course">Назив или шифра предмета</label>' +
+          '<input autocomplete="off" class="sched-input" id="sched-course" name="course" placeholder="Назив или шифра, нпр. 13Е113БП1" type="search">';
+      } else if (mode === 'teacher') {
+        wrap.innerHTML =
+          '<label class="sr-only" for="sched-teacher">Име и презиме наставника</label>' +
+          '<input autocomplete="off" class="sched-input" id="sched-teacher" name="teacher" placeholder="Име и презиме наставника" type="search">';
+      } else if (mode === 'profile') {
+        var opts = PROFILES.map(function (p) {
+          return '<option value="' + p.value + '">' + p.label + '</option>';
+        }).join('');
+        wrap.innerHTML =
+          '<label class="sr-only" for="sched-profile">Профил</label>' +
+          '<select class="sched-select sched-select--profile" id="sched-profile" name="profile">' + opts + '</select>' +
+          '<label class="sr-only" for="sched-year">Година студија</label>' +
+          '<select class="sched-select sched-select--year" id="sched-year" name="year">' +
+            '<option value="1">1. година</option>' +
+            '<option value="2">2. година</option>' +
+            '<option selected value="3">3. година</option>' +
+            '<option value="4">4. година</option>' +
+          '</select>';
+      } else if (mode === 'room') {
+        wrap.innerHTML =
+          '<label class="sr-only" for="sched-room">Назив или број сале</label>' +
+          '<input autocomplete="off" class="sched-input sched-input--room" id="sched-room" name="room" placeholder="Сала, нпр. Амф. 65, 310" type="search">';
+      }
+
+      frag.appendChild(wrap);
+
+      var subFrag = document.createDocumentFragment();
+      var submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'btn svelte-1y20w01 btn-primary sched-submit-btn';
+      submitBtn.textContent = 'Прикажи';
+
+      var resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'sched-reset-btn';
+      resetBtn.setAttribute('aria-label', 'Врати на Мој распоред');
+      resetBtn.setAttribute('title', 'Врати на Мој распоред');
+      resetBtn.textContent = '×';
+      resetBtn.addEventListener('click', function () {
+        modeSelect.value = 'my';
+        switchMode('my', false);
+        modeSelect.focus({ preventScroll: true });
+      });
+
+      subFrag.appendChild(submitBtn);
+      subFrag.appendChild(resetBtn);
+      return { params: frag, submit: subFrag };
+    }
+
+    function mountModeImmediate(mode, focusInput) {
+      form.setAttribute('data-mode', mode);
+      paramsSlot.innerHTML = '';
+      submitSlot.innerHTML = '';
+      var built = buildModeNodes(mode);
+      if (built.params) paramsSlot.appendChild(built.params);
+      if (built.submit) submitSlot.appendChild(built.submit);
+      if (focusInput && mode !== 'my') {
+        var firstCtrl = paramsSlot.querySelector('input, select');
+        if (firstCtrl) firstCtrl.focus({ preventScroll: true });
+      }
+    }
+
+    function switchMode(nextMode, focusInput) {
+      if (nextMode === currentMode) return;
+      var prevMode = currentMode;
+      currentMode = nextMode;
+      var seq = ++transitionSeq;
+      clearFeedback();
+      cancelActiveAnims();
+
+      var reduced = prefersReducedMotion() || typeof Element.prototype.animate !== 'function';
+      if (reduced) {
+        mountModeImmediate(nextMode, focusInput);
+        if (typeof Element.prototype.animate === 'function' && nextMode !== 'my') {
+          var targets = [paramsSlot, submitSlot];
+          targets.forEach(function (el) {
+            var a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' });
+            activeAnims.push(a);
+          });
+        }
+        return;
+      }
+
+      // Measure FIRST geometry before any DOM mutation
+      var firstRect = bar.getBoundingClientRect();
+
+      // Symmetric EXIT: collapsing from parameter mode back to "my"
+      if (nextMode === 'my') {
+        var outgoing = [paramsSlot, submitSlot].filter(function (el) { return el.childNodes.length > 0; });
+
+        // Measure target collapsed width/height by temporarily hiding slots
+        var prevParamDisp = paramsSlot.style.display;
+        var prevSubDisp = submitSlot.style.display;
+        paramsSlot.style.display = 'none';
+        submitSlot.style.display = 'none';
+        form.setAttribute('data-mode', 'my');
+        var lastRect = bar.getBoundingClientRect();
+        paramsSlot.style.display = prevParamDisp;
+        submitSlot.style.display = prevSubDisp;
+
+        // Lock current size, then smoothly contract container & dissolve outgoing content symmetrically
+        bar.style.overflow = 'hidden';
+        var barAnim = bar.animate(
+          [
+            { width: firstRect.width + 'px', height: firstRect.height + 'px' },
+            { width: lastRect.width + 'px', height: lastRect.height + 'px' }
+          ],
+          { duration: CONTAINER_MS, easing: LIQUID_EASE, fill: 'forwards' }
+        );
+        activeAnims.push(barAnim);
+
+        outgoing.forEach(function (el) {
+          var outAnim = el.animate(
+            [
+              { opacity: 1, transform: 'scale(1) translateY(0px)', filter: 'blur(0px)' },
+              { opacity: 0, transform: 'scale(0.95) translateY(-3px)', filter: 'blur(5px)' }
+            ],
+            { duration: Math.round(CONTENT_MS * 0.85), easing: LIQUID_EASE, fill: 'forwards' }
+          );
+          activeAnims.push(outAnim);
+        });
+
+        barAnim.onfinish = function () {
+          if (seq !== transitionSeq) return;
+          paramsSlot.innerHTML = '';
+          submitSlot.innerHTML = '';
+          cancelActiveAnims();
+        };
+        return;
+      }
+
+      // ENTER ("my" -> param mode) OR MORPH (paramA -> paramB)
+      mountModeImmediate(nextMode, false);
+      var lastRect = bar.getBoundingClientRect();
+
+      bar.style.overflow = 'hidden';
+      var morphAnim = bar.animate(
+        [
+          { width: firstRect.width + 'px', height: firstRect.height + 'px' },
+          { width: lastRect.width + 'px', height: lastRect.height + 'px' }
+        ],
+        { duration: CONTAINER_MS, easing: LIQUID_EASE }
+      );
+      activeAnims.push(morphAnim);
+
+      var incoming = prevMode === 'my' ? [paramsSlot, submitSlot] : [paramsSlot];
+      incoming.forEach(function (el) {
+        var inAnim = el.animate(
+          [
+            { opacity: 0, transform: 'scale(0.95) translateY(3px)', filter: 'blur(5px)' },
+            { opacity: 1, transform: 'scale(1) translateY(0px)', filter: 'blur(0px)' }
+          ],
+          { duration: CONTENT_MS, easing: LIQUID_EASE }
+        );
+        activeAnims.push(inAnim);
+      });
+
+      morphAnim.onfinish = function () {
+        if (seq !== transitionSeq) return;
+        bar.style.overflow = '';
+        if (focusInput) {
+          var firstCtrl = paramsSlot.querySelector('input, select');
+          if (firstCtrl) firstCtrl.focus({ preventScroll: true });
+        }
+      };
+    }
+
+    modeSelect.addEventListener('change', function () {
+      switchMode(modeSelect.value, true);
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (currentMode === 'my') return;
+
+      if (currentMode === 'student') {
+        var idxInput = paramsSlot.querySelector('#sched-student');
+        var val = idxInput ? idxInput.value.trim() : '';
+        if (!INDEX_RE.test(val)) {
+          if (idxInput) {
+            idxInput.setAttribute('aria-invalid', 'true');
+            idxInput.setAttribute('aria-describedby', 'sched-feedback');
+            idxInput.focus();
+          }
+          setFeedback('Унесите број индекса у формату gggg/bbbb (нпр. 2024/0318).', 'error');
+          return;
+        }
+        idxInput.removeAttribute('aria-invalid');
+        idxInput.removeAttribute('aria-describedby');
+        setFeedback('Приказан је демо распоред за студента ' + val + ' (локални прототип).', 'info');
+        return;
+      }
+
+      if (currentMode === 'profile') {
+        var profSel = paramsSlot.querySelector('#sched-profile');
+        var yearSel = paramsSlot.querySelector('#sched-year');
+        var pLabel = profSel ? profSel.value : '';
+        var yLabel = yearSel ? yearSel.options[yearSel.selectedIndex].textContent : '';
+        setFeedback('Приказан је демо распоред за профил ' + pLabel + ' (' + yLabel + ').', 'info');
+        return;
+      }
+
+      var textInput = paramsSlot.querySelector('input');
+      var query = textInput ? textInput.value.trim() : '';
+      if (!query) {
+        if (textInput) {
+          textInput.setAttribute('aria-invalid', 'true');
+          textInput.setAttribute('aria-describedby', 'sched-feedback');
+          textInput.focus();
+        }
+        setFeedback('Унесите параметар за претрагу пре приказа распореда.', 'error');
+        return;
+      }
+      textInput.removeAttribute('aria-invalid');
+      textInput.removeAttribute('aria-describedby');
+      var modeLabel = modeSelect.options[modeSelect.selectedIndex].textContent;
+      setFeedback('Претрага „' + modeLabel + ': ' + query + '“ (локални прототип).', 'info');
+    });
+  }
+
   var pageName = document.body.getAttribute('data-page');
   if (pageName === 'obavestenja') initObavestenjaPage();
   if (pageName === 'rezultati-ispita') initRezultatiPage();
+  if (pageName === 'raspored-casova') initRasporedSearch();
 
   // Theme toggle in the prototype
   document.querySelectorAll('.theme-toggle').forEach(function (toggle) {

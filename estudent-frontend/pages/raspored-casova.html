@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <link href="../assets/img/instance/favicon.svg" rel="icon" type="image/svg+xml">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="#0C1F1A" name="theme-color">
     <title>Распоред часова - Електротехнички факултет</title>
     <link href="../assets/css/global-DrwhfnJv.css" rel="stylesheet">
     <link href="../assets/css/Main-CqABhAuS.css" rel="stylesheet">
@@ -23,17 +24,17 @@
     <div id="app">
       <div class="svelte-14954yl">
         <header class="header svelte-ymao9q">
-          <a href="https://www.etf.bg.ac.rs" target="_blank"><img alt="logo" class="logo logo-desktop svelte-ymao9q" src="../assets/img/instance/logo-dark.png"> <img alt="logo" class="logo logo-mobile svelte-ymao9q" src="../assets/img/instance/logo-mobile-dark.png"></a>
+          <a href="https://www.etf.bg.ac.rs" rel="noopener noreferrer" target="_blank"><img alt="Електротехнички факултет" class="logo logo-desktop svelte-ymao9q" height="40" src="../assets/img/instance/logo-dark.png"> <img alt="Електротехнички факултет" class="logo logo-mobile svelte-ymao9q" height="32" src="../assets/img/instance/logo-mobile-dark.png"></a>
           <div class="header-spacer svelte-ymao9q"></div>
-          <button aria-label="Тема: Аутоматски" class="theme-toggle svelte-n3bff8" title="Тема: Аутоматски"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 3 V21"></path><path d="M12 3 A9 9 0 0 1 12 21 Z" fill="currentColor"></path></svg></button>
-          <button aria-controls="account-menu" aria-expanded="false" aria-label="Мени налога" class="account-trigger" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg></button>
+          <button aria-label="Тема: Аутоматски" class="theme-toggle svelte-n3bff8" title="Тема: Аутоматски" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9"></circle><path d="M12 3 V21"></path><path d="M12 3 A9 9 0 0 1 12 21 Z" fill="currentColor"></path></svg></button>
+          <button aria-controls="account-menu" aria-expanded="false" aria-label="Мени налога" class="account-trigger" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path></svg></button>
         </header>
         <nav aria-label="Главна навигација" class="menu-desktop svelte-2i2940">
           <span class="svelte-2i2940"><a class="svelte-2i2940" href="dashboard.html">Студент</a></span>
           <span class="right user-section svelte-2i2940">
-            <button class="lang-btn svelte-2i2940" data-testid="menu-lang-toggle">English</button>
+            <button class="lang-btn svelte-2i2940" data-testid="menu-lang-toggle" type="button">English</button>
             <div class="user-menu-wrapper svelte-2i2940">
-              <button aria-expanded="false" aria-haspopup="true" class="user-menu-trigger svelte-2i2940">np240318d <span class="arrow svelte-2i2940">▾</span></button>
+              <button aria-expanded="false" aria-haspopup="true" class="user-menu-trigger svelte-2i2940" type="button">np240318d <span class="arrow svelte-2i2940">▾</span></button>
             </div>
           </span>
         </nav>
@@ -41,10 +42,10 @@
           <span class="svelte-2i2940"><a class="svelte-2i2940" href="dashboard.html">Студент</a></span>
           <span class="user-section svelte-2i2940">
             <span class="username svelte-2i2940">np240318d</span>
-            <button class="lang-btn svelte-2i2940">English</button>
+            <button class="lang-btn svelte-2i2940" type="button">English</button>
             <a class="svelte-2i2940" href="https://login.etf.bg.ac.rs/" rel="noopener noreferrer" target="_blank">Промена лозинке</a>
             <a class="svelte-2i2940" data-unavailable="/ui/user/credentials" href="#">Кључеви</a>
-            <button class="logout-btn svelte-2i2940">Одјава</button>
+            <button class="logout-btn svelte-2i2940" type="button">Одјава</button>
             <button class="app-version svelte-2i2940" title="Копирај верзију" type="button">Верзија 5cc2157f</button>
           </span>
         </nav>
@@ -56,25 +57,30 @@
               </div>
               <h1 class="page-title">Распоред часова</h1>
             </header>
-            <div class="tabs svelte-1fdinus" role="tablist">
+            <div aria-label="Секције распореда" class="tabs svelte-1fdinus" role="tablist">
               <button aria-selected="true" class="tab svelte-1fdinus active" role="tab" type="button">Распоред часова</button>
               <button aria-selected="false" class="tab svelte-1fdinus" role="tab" type="button">Слободна сала</button>
             </div>
-            <div class="search card svelte-1fdinus">
-              <div class="radios svelte-1ie29vq" role="radiogroup">
-                <label class="option svelte-1ie29vq"><input checked="checked" class="svelte-1ie29vq" id="izbor-rasporeda" name="izbor-rasporeda" type="radio" value="0"> <span class="svelte-1ie29vq">Мој распоред</span></label>
-                <label class="option svelte-1ie29vq"><input class="svelte-1ie29vq" name="izbor-rasporeda" type="radio" value="1"> <span class="svelte-1ie29vq">За студента</span></label>
-                <label class="option svelte-1ie29vq"><input class="svelte-1ie29vq" name="izbor-rasporeda" type="radio" value="2"> <span class="svelte-1ie29vq">За предмет</span></label>
-                <label class="option svelte-1ie29vq"><input class="svelte-1ie29vq" name="izbor-rasporeda" type="radio" value="3"> <span class="svelte-1ie29vq">За наставника</span></label>
-                <label class="option svelte-1ie29vq"><input class="svelte-1ie29vq" name="izbor-rasporeda" type="radio" value="4"> <span class="svelte-1ie29vq">За профил</span></label>
-                <label class="option svelte-1ie29vq"><input class="svelte-1ie29vq" name="izbor-rasporeda" type="radio" value="5"> <span class="svelte-1ie29vq">За салу</span></label>
+            <form aria-label="Претрага распореда часова" class="sched-search-form" data-mode="my" data-sched-form="" novalidate="">
+              <div class="sched-bar" data-sched-bar="">
+                <div class="sched-scope-wrap">
+                  <svg aria-hidden="true" class="sched-scope-icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  <label class="sr-only" for="sched-mode">Начин претраге распореда</label>
+                  <select class="sched-mode-select" data-sched-mode="" id="sched-mode" name="mode">
+                    <option selected="" value="my">Мој распоред</option>
+                    <option value="student">За студента</option>
+                    <option value="course">За предмет</option>
+                    <option value="teacher">За наставника</option>
+                    <option value="profile">За профил</option>
+                    <option value="room">За салу</option>
+                  </select>
+                  <svg aria-hidden="true" class="sched-chevron-icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="14"><path d="m6 9 6 6 6-6"></path></svg>
+                </div>
+                <div class="sched-params-slot" data-sched-params=""></div>
+                <div class="sched-submit-slot" data-sched-submit=""></div>
               </div>
-              <div class="criteria svelte-1fdinus"></div>
-              <div class="search-actions svelte-1fdinus">
-                <button class="btn svelte-1y20w01 btn-primary" type="button"> Прикажи</button>
-                <div class="layout-toggle svelte-1fdinus"><span class="field-label svelte-1fdinus">Приказ:</span> <button aria-pressed="true" class="chip svelte-1fdinus active" type="button">Компактно</button> <button aria-pressed="false" class="chip svelte-1fdinus" type="button">Временска оса</button></div>
-              </div>
-            </div>
+              <p aria-live="polite" class="sched-feedback" data-sched-feedback="" hidden="" id="sched-feedback" role="status"></p>
+            </form>
             <div class="meta svelte-1fdinus"><span>2026/27</span> <span>јесењи</span></div>
             <div aria-label="Дани" class="day-tabs" role="group">
               <button aria-pressed="true" class="day-tab active" data-day="0" type="button">Пон</button>
@@ -86,30 +92,30 @@
             <div class="days svelte-1fdinus">
               <div class="day-col svelte-1fdinus is-active" data-day="0">
                 <div class="day-head svelte-1fdinus">Понедељак</div>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>08:15–10:00</span> <span class="term-sala svelte-1fdinus">Амф. 65</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113АОР1</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>10:15–12:00</span> <span class="term-sala svelte-1fdinus">310</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113БП1</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>13:15–15:00</span> <span class="term-sala svelte-1fdinus">Лола-2</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113ПИА</span> <span class="term-tip svelte-1fdinus" title="вежбе">В2</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>08:15–10:00</span> <span class="term-sala svelte-1fdinus">Амф. 65</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113АОР1</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>10:15–12:00</span> <span class="term-sala svelte-1fdinus">310</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113БП1</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>13:15–15:00</span> <span class="term-sala svelte-1fdinus">Лола-2</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113ПИА</span> <span class="term-tip svelte-1fdinus" title="вежбе">В2</span></span> </button>
               </div>
               <div class="day-col svelte-1fdinus" data-day="1">
                 <div class="day-head svelte-1fdinus">Уторак</div>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>10:15–12:00</span> <span class="term-sala svelte-1fdinus">61</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113КДП</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>12:15–14:00</span> <span class="term-sala svelte-1fdinus">313</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е053МСР</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>15:15–17:00</span> <span class="term-sala svelte-1fdinus">Пав. 26</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113АОР1</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>10:15–12:00</span> <span class="term-sala svelte-1fdinus">61</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113КДП</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>12:15–14:00</span> <span class="term-sala svelte-1fdinus">313</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е053МСР</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>15:15–17:00</span> <span class="term-sala svelte-1fdinus">Пав. 26</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113АОР1</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
               </div>
               <div class="day-col svelte-1fdinus" data-day="2">
                 <div class="day-head svelte-1fdinus">Среда</div>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>11:15–13:00</span> <span class="term-sala svelte-1fdinus">311</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113ПИА</span> <span class="term-tip svelte-1fdinus" title="предавања">П2</span></span> </button>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>14:15–16:00</span> <span class="term-sala svelte-1fdinus">314</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113БП1</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>11:15–13:00</span> <span class="term-sala svelte-1fdinus">311</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113ПИА</span> <span class="term-tip svelte-1fdinus" title="предавања">П2</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>14:15–16:00</span> <span class="term-sala svelte-1fdinus">314</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113БП1</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
               </div>
               <div class="day-col svelte-1fdinus" data-day="3">
                 <div class="day-head svelte-1fdinus">Четвртак</div>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>09:15–11:00</span> <span class="term-sala svelte-1fdinus">Лола-А</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113КДП</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>12:15–14:00</span> <span class="term-sala svelte-1fdinus">312</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е053МСР</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>14:15–16:00</span> <span class="term-sala svelte-1fdinus">59</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113ППК</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>09:15–11:00</span> <span class="term-sala svelte-1fdinus">Лола-А</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113КДП</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>12:15–14:00</span> <span class="term-sala svelte-1fdinus">312</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е053МСР</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>14:15–16:00</span> <span class="term-sala svelte-1fdinus">59</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113ППК</span> <span class="term-tip svelte-1fdinus" title="предавања">П1</span></span> </button>
               </div>
               <div class="day-col svelte-1fdinus" data-day="4">
                 <div class="day-head svelte-1fdinus">Петак</div>
-                <button class="term svelte-1fdinus"><span class="term-time svelte-1fdinus"><span>10:15–12:00</span> <span class="term-sala svelte-1fdinus">310</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113ППК</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
+                <button class="term svelte-1fdinus" type="button"><span class="term-time svelte-1fdinus"><span>10:15–12:00</span> <span class="term-sala svelte-1fdinus">310</span></span> <span class="term-item svelte-1fdinus"><span class="term-predmet svelte-1fdinus">13Е113ППК</span> <span class="term-tip svelte-1fdinus" title="вежбе">В1</span></span> </button>
               </div>
             </div>
           </div>
@@ -119,10 +125,10 @@
         </footer>
         <div aria-hidden="true" class="bottom-nav-spacer svelte-15jig2y"></div>
         <nav aria-label="Брза навигација" class="bottom-nav svelte-15jig2y" data-testid="bottom-nav">
-          <a class="bn-item svelte-15jig2y" data-route="" data-testid="bottom-nav-item" href="dashboard.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewbox="0 0 1664 1792" width="14.857142857142858"><path d="M1408 992v480q0 26-19 45t-45 19h-384v-384h-256v384h-384q-26 0-45-19t-19-45v-480q0-1 0.5-3t0.5-3l575-474 575 474q1 2 1 6zM1631 923l-62 74q-8 9-21 11h-3q-13 0-21-7l-692-577-692 577q-12 8-24 7-13-2-21-11l-62-74q-8-10-7-23.5t11-21.5l719-599q32-26 76-26t76 26l244 204v-195q0-14 9-23t23-9h192q14 0 23 9t9 23v408l219 182q10 8 11 21.5t-7 23.5z"></path></svg> <span class="bn-label svelte-15jig2y">Почетна</span></a>
-          <a aria-current="page" class="bn-item svelte-15jig2y active" data-route="raspored-casova" data-testid="bottom-nav-item" href="raspored-casova.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewbox="0 0 1664 1792" width="14.857142857142858"><path d="M512 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM512 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM512 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1664 288v1088q0 66-47 113t-113 47h-1344q-66 0-113-47t-47-113v-1088q0-66 47-113t113-47h1344q66 0 113 47t47 113z"></path></svg> <span class="bn-label svelte-15jig2y">Распоред часова</span></a>
-          <a class="bn-item svelte-15jig2y" data-route="ispiti" data-testid="bottom-nav-item" href="ispiti.html"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewbox="0 0 1792 1792" width="16"><path d="M1303 964l-512 512q-10 9-23 9t-23-9l-288-288q-9-10-9-23t9-22l46-46q9-9 22-9t23 9l220 220 444-444q10-9 23-9t22 9l46 46q9 9 9 22t-9 23zM128 1664h1408v-1024h-1408v1024zM512 448v-288q0-14-9-23t-23-9h-64q-14 0-23 9t-9 23v288q0 14 9 23t23 9h64q14 0 23-9t9-23zM1280 448v-288q0-14-9-23t-23-9h-64q-14 0-23 9t-9 23v288q0 14 9 23t23 9h64q14 0 23-9t9-23zM1664 384v1280q0 52-38 90t-90 38h-1408q-52 0-90-38t-38-90v-1280q0-52 38-90t90-38h128v-96q0-66 47-113t113-47h64q66 0 113 47t47 113v96h384v-96q0-66 47-113t113-47h64q66 0 113 47t47 113v96h128q52 0 90 38t38 90z"></path></svg> <span class="bn-label svelte-15jig2y">Испити</span></a>
-          <button aria-expanded="false" aria-haspopup="dialog" class="bn-item svelte-15jig2y bn-more" data-testid="bottom-nav-more" type="button"><svg aria-label="" class="fa-icon svelte-v67cny" height="16" role="presentation" style="" version="1.1" viewbox="0 0 1408 1792" width="12.571428571428571"><path d="M384 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zM896 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zM1408 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z"></path></svg> <span class="bn-label svelte-15jig2y">Више</span></button>
+          <a class="bn-item svelte-15jig2y" data-route="" data-testid="bottom-nav-item" href="dashboard.html"><svg aria-hidden="true" class="fa-icon svelte-v67cny" height="16" version="1.1" viewBox="0 0 1664 1792" width="14.857142857142858"><path d="M1408 992v480q0 26-19 45t-45 19h-384v-384h-256v384h-384q-26 0-45-19t-19-45v-480q0-1 0.5-3t0.5-3l575-474 575 474q1 2 1 6zM1631 923l-62 74q-8 9-21 11h-3q-13 0-21-7l-692-577-692 577q-12 8-24 7-13-2-21-11l-62-74q-8-10-7-23.5t11-21.5l719-599q32-26 76-26t76 26l244 204v-195q0-14 9-23t23-9h192q14 0 23 9t9 23v408l219 182q10 8 11 21.5t-7 23.5z"></path></svg> <span class="bn-label svelte-15jig2y">Почетна</span></a>
+          <a aria-current="page" class="bn-item svelte-15jig2y active" data-route="raspored-casova" data-testid="bottom-nav-item" href="raspored-casova.html"><svg aria-hidden="true" class="fa-icon svelte-v67cny" height="16" version="1.1" viewBox="0 0 1664 1792" width="14.857142857142858"><path d="M512 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM512 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM512 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 1376v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1024 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 992v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1536 608v-192q0-14-9-23t-23-9h-320q-14 0-23 9t-9 23v192q0 14 9 23t23 9h320q14 0 23-9t9-23zM1664 288v1088q0 66-47 113t-113 47h-1344q-66 0-113-47t-47-113v-1088q0-66 47-113t113-47h1344q66 0 113 47t47 113z"></path></svg> <span class="bn-label svelte-15jig2y">Распоред часова</span></a>
+          <a class="bn-item svelte-15jig2y" data-route="ispiti" data-testid="bottom-nav-item" href="ispiti.html"><svg aria-hidden="true" class="fa-icon svelte-v67cny" height="16" version="1.1" viewBox="0 0 1792 1792" width="16"><path d="M1303 964l-512 512q-10 9-23 9t-23-9l-288-288q-9-10-9-23t9-22l46-46q9-9 22-9t23 9l220 220 444-444q10-9 23-9t22 9l46 46q9 9 9 22t-9 23zM128 1664h1408v-1024h-1408v1024zM512 448v-288q0-14-9-23t-23-9h-64q-14 0-23 9t-9 23v288q0 14 9 23t23 9h64q14 0 23-9t9-23zM1280 448v-288q0-14-9-23t-23-9h-64q-14 0-23 9t-9 23v288q0 14 9 23t23 9h64q14 0 23-9t9-23zM1664 384v1280q0 52-38 90t-90 38h-1408q-52 0-90-38t-38-90v-1280q0-52 38-90t90-38h128v-96q0-66 47-113t113-47h64q66 0 113 47t47 113v96h384v-96q0-66 47-113t113-47h64q66 0 113 47t47 113v96h128q52 0 90 38t38 90z"></path></svg> <span class="bn-label svelte-15jig2y">Испити</span></a>
+          <button aria-expanded="false" aria-haspopup="dialog" class="bn-item svelte-15jig2y bn-more" data-testid="bottom-nav-more" type="button"><svg aria-hidden="true" class="fa-icon svelte-v67cny" height="16" version="1.1" viewBox="0 0 1408 1792" width="12.571428571428571"><path d="M384 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zM896 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zM1408 736v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z"></path></svg> <span class="bn-label svelte-15jig2y">Више</span></button>
         </nav>
       </div>
     </div>
