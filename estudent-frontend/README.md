@@ -65,7 +65,7 @@ sve putanje su relativne, pa radi i preko `file://`).
 `index.html` omogućava:
 
 - izbor stranice (leva lista / horizontalni chip-ovi na malim ekranima),
-- izbor širine viewporta: **Desktop 1280**, **Tablet 768**, **Mobil 390**,
+- izbor širine viewporta: **Desktop 1280**, **Tablet 768**, **Mobilni 390**,
 - izbor teme: **Auto** (prati OS), **Svetla**, **Tamna**,
 - dugme **Otvori u novom tabu** i link ka originalnoj stranici na eStudentu.
 

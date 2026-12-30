@@ -2,61 +2,413 @@
 <html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>eStudent — lokalni frontend snapshot-i</title>
 <link rel="stylesheet" href="assets/local/overrides.css">
 <style>
   :root {
-    --bg: #F3F1EA; --panel: #FFFEFB; --text: #13201C; --muted: #5C6C65;
-    --border: #D9DDD6; --accent: #0B5D4E; --accent-soft: #DFF0EA;
-    --shadow: 0 8px 28px rgba(16, 38, 73, .08);
+    --bg: #F6F2ED;
+    --panel: #FFFDFA;
+    --panel-sub: #EFEAE0;
+    --text: #211417;
+    --muted: #6B585D;
+    --border: #DDD3CE;
+    --stage-a: #E8E4DA;
+    --stage-b: #EFECE4;
+    --frame-bd: #C4BCB7;
+    --accent: #AC2430;
+    --accent-soft: #F9E9EB;
+    --accent-bd: #E4B2B8;
+    --accent-hover: #F2D6DA;
+    --brand-mark: #240C11;
+    --shadow: 0 8px 28px rgba(36, 12, 17, .09);
+  }
+  :root[data-shell-theme="dark"] {
+    --bg: #120E10;
+    --panel: #1B1517;
+    --panel-sub: #261E21;
+    --text: #F4EFEA;
+    --muted: #B0A3A0;
+    --border: #362A2E;
+    --stage-a: #151113;
+    --stage-b: #1B1618;
+    --frame-bd: #3E3136;
+    --shadow: 0 8px 28px rgba(0, 0, 0, .42);
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.45; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+  }
   a { color: var(--accent); }
-  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; background: var(--panel); border-bottom: 1px solid var(--border); }
-  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .brand .mark { width: 34px; height: 34px; border-radius: 6px; background: #0C1F1A; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: 0 0 auto; }
-  .brand h1 { margin: 0; font-size: 17px; line-height: 1.2; }
+  :where(button, a, select):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Top developer bar */
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    padding: 12px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand .mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: var(--brand-mark);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex: 0 0 auto;
+  }
+  .brand-copy { min-width: 0; }
+  .brand h1 {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
-  .top-links { display: flex; gap: 10px; flex: 0 0 auto; }
-  .app { display: grid; grid-template-columns: 250px minmax(0, 1fr); height: calc(100vh - 63px); min-height: 560px; }
-  aside.sidebar { background: var(--panel); border-right: 1px solid var(--border); padding: 16px 12px; overflow: auto; }
-  .side-title { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 8px 8px; }
-  .page-btn { display: block; width: 100%; text-align: left; border: 1px solid transparent; background: transparent; border-radius: 9px; padding: 9px 10px; margin-bottom: 4px; cursor: pointer; font: inherit; color: var(--text); }
-  .page-btn:hover { background: #EFECE3; }
-  .page-btn.active { background: var(--accent-soft); border-color: #95CEBC; color: #08483D; }
+  .top-links { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .mobile-only { display: none !important; }
+
+  /* Workbench shell */
+  .app {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    height: calc(100vh - 60px);
+    height: calc(100dvh - 60px);
+    min-height: 520px;
+  }
+  aside.sidebar {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 14px 12px;
+    overflow: auto;
+  }
+  .side-title {
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 0 8px 8px;
+  }
+  #page-list { display: flex; flex-direction: column; gap: 4px; }
+  .page-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 9px;
+    padding: 9px 10px;
+    cursor: pointer;
+    font: inherit;
+    color: var(--text);
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .page-btn:hover { background: var(--panel-sub); }
+  .page-btn.active { background: var(--accent-soft); border-color: var(--accent-bd); color: var(--accent); }
   .page-btn .pt { display: block; font-weight: 600; font-size: 13.5px; }
-  .page-btn .pr { display: block; color: var(--muted); font-size: 11.5px; font-family: Consolas, "Cascadia Mono", monospace; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .side-note { margin: 14px 8px 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11.5px; }
-  main.main { display: flex; flex-direction: column; min-width: 0; padding: 14px 18px 18px; gap: 10px; }
-  .toolbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; box-shadow: var(--shadow); }
-  .group { display: flex; align-items: center; gap: 7px; }
-  .label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
-  .seg { display: inline-flex; background: #EFECE3; border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
-  .seg button { border: 0; background: transparent; border-radius: 6px; padding: 5px 9px; font: inherit; font-size: 12.5px; color: var(--muted); cursor: pointer; white-space: nowrap; }
-  .seg button.active { background: var(--panel); color: #0B5D4E; font-weight: 600; box-shadow: 0 1px 3px rgba(15,26,22,.14); }
+  .page-btn .pr {
+    display: block;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .side-note {
+    margin: 14px 8px 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  /* Main preview workspace */
+  main.main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 14px 18px 18px;
+    gap: 10px;
+  }
+  .controls-drawer { display: flex; flex-direction: column; gap: 10px; }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 12px;
+    box-shadow: var(--shadow);
+  }
+  .group { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    font-weight: 700;
+    flex: none;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--panel-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  .seg button:hover { color: var(--text); }
+  .seg button.active {
+    background: var(--panel);
+    color: var(--accent);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(15, 26, 22, .16);
+  }
+  .palette-sel {
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font: 600 12.5px/1.2 inherit;
+    cursor: pointer;
+    max-width: 100%;
+  }
   .spacer { flex: 1 1 auto; }
-  .btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #95CEBC; background: var(--accent-soft); color: #08483D; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  .btn:hover { background: #CBE6DD; }
+  .toolbar-links { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    border: 1px solid var(--accent-bd);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font: 600 12.5px/1.2 inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .btn:hover { background: var(--accent-hover); }
   .btn.ghost { background: var(--panel); border-color: var(--border); color: var(--muted); font-weight: 500; }
-  .meta { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 0 4px; }
-  .meta strong { font-size: 15px; }
-  .meta code { background: #EFECE3; border-radius: 5px; padding: 2px 6px; font-size: 12px; color: #13201C; }
+  .btn.ghost:hover { background: var(--panel-sub); color: var(--text); }
+  .btn[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent-bd); color: var(--accent); font-weight: 600; }
+
+  .meta { display: flex; align-items: baseline; gap: 8px 10px; flex-wrap: wrap; padding: 0 4px; }
+  .meta strong { font-size: 14.5px; }
+  .meta code {
+    background: var(--panel-sub);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 11.5px;
+    color: var(--text);
+  }
   .meta span { color: var(--muted); font-size: 12px; }
-  .stage { flex: 1 1 auto; min-height: 0; overflow: auto; background: #E8E4DA repeating-linear-gradient(45deg, #E8E4DA 0 12px, #EFECE4 12px 24px); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; justify-content: center; align-items: flex-start; }
-  .frame { background: #fff; border: 1px solid #B8C2BC; border-radius: 10px; box-shadow: 0 12px 34px rgba(15, 26, 22, .16); overflow: hidden; flex: 0 0 auto; height: 100%; min-height: 540px; transition: width .18s ease; }
+
+  .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    background: var(--stage-a) repeating-linear-gradient(45deg, var(--stage-a) 0 12px, var(--stage-b) 12px 24px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+  .frame {
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--frame-bd);
+    border-radius: 10px;
+    box-shadow: 0 12px 34px rgba(15, 26, 22, .16);
+    overflow: hidden;
+    flex: 0 0 auto;
+    height: 100%;
+    min-height: 480px;
+    transition: width .18s ease;
+  }
+  .frame.is-fit { width: 100% !important; min-width: 0; }
   .frame iframe { border: 0; display: block; width: 100%; height: 100%; background: #fff; }
-  @media (max-width: 880px) {
-    .app { grid-template-columns: 1fr; height: auto; }
-    aside.sidebar { border-right: 0; border-bottom: 1px solid var(--border); padding: 10px 12px; display: flex; gap: 6px; align-items: center; overflow-x: auto; }
+
+  /* Tablet & Mobile responsive workbench */
+  @media (max-width: 900px) {
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: 52px;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .brand .mark { width: 30px; height: 30px; font-size: 13px; border-radius: 6px; }
+    .brand h1 { font-size: 14.5px; }
+    .brand p { display: none; }
+    .desktop-only { display: none !important; }
+    .mobile-only { display: inline-flex !important; }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 52px);
+      height: calc(100dvh - 52px);
+      min-height: 0;
+    }
+
+    /* Single-row horizontal swipeable page strip */
+    aside.sidebar {
+      flex: 0 0 auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    aside.sidebar::-webkit-scrollbar { display: none; }
     .side-title, .side-note { display: none; }
-    .page-btn { width: auto; white-space: nowrap; margin: 0; padding: 7px 10px; border-color: var(--border); }
+    #page-list {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      width: max-content;
+    }
+    .page-btn {
+      width: auto;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border-color: var(--border);
+      background: var(--bg);
+    }
+    .page-btn .pt { font-size: 12.5px; }
     .page-btn .pr { display: none; }
-    main.main { padding: 12px; }
-    .stage { height: 78vh; }
-    .frame { height: 100%; }
+
+    main.main {
+      flex: 1 1 auto;
+      padding: 8px 10px 10px;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    /* Collapsible developer controls drawer on mobile */
+    .controls-drawer {
+      gap: 8px;
+    }
+    .controls-drawer.is-collapsed { display: none; }
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .toolbar .spacer { display: none; }
+    .group {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+    }
+    .seg {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      width: 100%;
+    }
+    .seg button {
+      min-height: 34px;
+      padding: 5px 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .palette-sel { width: 100%; min-height: 38px; font-size: 13.5px; }
+    .toolbar-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+    .toolbar-links .btn { min-height: 36px; width: 100%; }
+
+    .meta {
+      padding: 8px 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      gap: 4px 8px;
+    }
+    .meta strong { font-size: 13.5px; }
+    .meta span { font-size: 11.5px; }
+
+    /* Maximize preview stage height & width on phone */
+    .stage {
+      padding: 0;
+      border-radius: 10px;
+      background: var(--panel);
+    }
+    .frame {
+      min-height: 0;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    header.top { padding: 7px 10px; }
+    .brand h1 { font-size: 13.5px; }
+    .top-links .btn { padding: 5px 8px; font-size: 12px; min-height: 32px; }
+    main.main { padding: 6px 6px 8px; }
   }
 </style>
 </head>
@@ -64,13 +416,18 @@
 <header class="top">
   <div class="brand">
     <div class="mark" aria-hidden="true">eS</div>
-    <div>
-      <h1>eStudent — lokalni frontend snapshot-i</h1>
+    <div class="brand-copy">
+      <h1>eStudent — frontend snapshot-i</h1>
       <p>Statični DOM + originalni CSS · za lokalnu UI/UX dizajn iteraciju · bez API zavisnosti</p>
     </div>
   </div>
   <div class="top-links">
-    <a class="btn ghost" href="README.md" target="_blank" rel="noopener">README / uputstvo</a>
+    <button type="button" class="btn ghost mobile-only" id="toggle-controls" aria-expanded="false" aria-controls="controls-drawer">
+      <svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line><circle cx="9" cy="6" fill="currentColor" r="2"></circle><circle cx="15" cy="12" fill="currentColor" r="2"></circle><circle cx="10" cy="18" fill="currentColor" r="2"></circle></svg>
+      <span>Opcije</span>
+    </button>
+    <a class="btn mobile-only" id="open-new-mobile" target="_blank" rel="noopener" title="Otvori stranicu u novom tabu">Novi tab ↗</a>
+    <a class="btn ghost desktop-only" href="README.md" target="_blank" rel="noopener">README / uputstvo</a>
   </div>
 </header>
 
@@ -86,32 +443,54 @@
   </aside>
 
   <main class="main">
-    <div class="toolbar">
-      <div class="group">
-        <span class="label">Širina</span>
-        <div class="seg" id="width-seg" role="group" aria-label="Širina pregleda">
-          <button type="button" data-width="1280">Desktop 1280</button>
-          <button type="button" data-width="768">Tablet 768</button>
-          <button type="button" data-width="390">Mobil 390</button>
+    <div class="controls-drawer is-collapsed" id="controls-drawer">
+      <div class="toolbar">
+        <div class="group">
+          <span class="label">Širina</span>
+          <div class="seg" id="width-seg" role="group" aria-label="Širina pregleda">
+            <button type="button" data-width="fit">100%</button>
+            <button type="button" data-width="1280">Desktop</button>
+            <button type="button" data-width="768">Tablet</button>
+            <button type="button" data-width="390">Mobilni</button>
+          </div>
+        </div>
+        <div class="group">
+          <span class="label">Tema</span>
+          <div class="seg" id="theme-seg" role="group" aria-label="Tema">
+            <button type="button" data-theme="auto">Auto</button>
+            <button type="button" data-theme="light">Svetla</button>
+            <button type="button" data-theme="dark">Tamna</button>
+          </div>
+        </div>
+        <div class="group">
+          <label class="label" for="palette-select">Paleta</label>
+          <select class="palette-sel" id="palette-select" aria-label="Paleta boja">
+            <option value="etf-heritage">ETF Heritage (Default)</option>
+            <option value="etf-patina">ETF Patina (Muted)</option>
+            <option value="emerald-console">Emerald Console</option>
+            <option value="nordic-slate">Nordic Slate</option>
+            <option value="oscilloscope">Oscilloscope</option>
+            <option value="high-contrast">High Contrast (AAA)</option>
+            <option value="amethyst-dusk">Amethyst Dusk</option>
+            <option value="amber-foundry">Amber Foundry</option>
+            <option value="cobalt-studio">Cobalt Studio</option>
+            <option value="forest-moss">Forest Moss</option>
+            <option value="monochrome-ink">Monochrome Ink</option>
+          </select>
+        </div>
+        <div class="spacer"></div>
+        <div class="toolbar-links">
+          <a class="btn desktop-only" id="open-new" target="_blank" rel="noopener">Otvori u novom tabu ↗</a>
+          <a class="btn ghost" id="open-original" target="_blank" rel="noopener">Original ↗</a>
+          <a class="btn ghost mobile-only" href="README.md" target="_blank" rel="noopener">README ↗</a>
         </div>
       </div>
-      <div class="group">
-        <span class="label">Tema</span>
-        <div class="seg" id="theme-seg" role="group" aria-label="Tema">
-          <button type="button" data-theme="auto">Auto</button>
-          <button type="button" data-theme="light">Svetla</button>
-          <button type="button" data-theme="dark">Tamna</button>
-        </div>
-      </div>
-      <div class="spacer"></div>
-      <a class="btn" id="open-new" target="_blank" rel="noopener">Otvori u novom tabu ↗</a>
-      <a class="btn ghost" id="open-original" target="_blank" rel="noopener">Original ↗</a>
-    </div>
 
-    <div class="meta">
-      <strong id="page-title"></strong>
-      <code id="page-route"></code>
-      <span id="page-note"></span>
+      <div class="meta">
+        <strong id="page-title"></strong>
+        <code id="page-route"></code>
+        <span id="page-note"></span>
+      </div>
     </div>
 
     <div class="stage" id="stage">
@@ -126,24 +505,67 @@
 (function () {
   var PAGES = [
     { slug: 'auth', title: 'Prijava', route: '/ui/auth/', note: 'Javna login stranica · forma, help, logo' },
-    { slug: 'dashboard', title: 'Početna', route: '/ui/student/', note: 'hero bez pretrage, 5 primarnih kartica + grupisana navigacija (19 servisa)' },
+    { slug: 'dashboard', title: 'Početna', route: '/ui/student/', note: 'hero bez pretrage, 5 primarnih kartica + grupisana navigacija' },
     { slug: 'obavestenja', title: 'Obaveštenja', route: '/ui/student/obavestenja', note: 'Studentska obaveštenja · kategorije, pretraga, nepročitana stanja' },
-    { slug: 'ispiti', title: 'Ispiti', route: '/ui/student/ispiti', note: 'Tabela + mobilne kartice, akcije Prijavi/Odjavi' },
-    { slug: 'rezultati-ispita', title: 'Rezultati ispita', route: '/ui/student/rezultati-ispita', note: 'Položeni/nepoloženi ispiti · najveći DOM' },
+    { slug: 'ispiti', title: 'Ispiti i rezultati', route: '/ui/student/ispiti', note: '2 taba: Ispiti (prijava, kalendar, PDF) + Rezultati ispita' },
     { slug: 'ispitni-rokovi', title: 'Ispitni rokovi', route: '/ui/student/ispitni-rokovi', note: 'Tabela rokova i filteri моји/сви' },
     { slug: 'biranje-predmeta', title: 'Predmeti', route: '/ui/student/biranje-predmeta', note: 'Tabela predmeta, tabovi, izbor predmeta' },
-    { slug: 'raspored-casova', title: 'Raspored časova', route: '/ui/student/raspored-casova', note: 'Filteri, tabovi, raspored po danima' }
+    { slug: 'raspored-casova', title: 'Raspored časova', route: '/ui/student/raspored-casova', note: 'Pretraga, celonedeljni mobilni prikaz, PDF eksport' }
   ];
-  var WIDTHS = { '1280': '1280px', '768': '768px', '390': '390px' };
-  var state = { slug: 'dashboard', width: '1280', theme: 'auto' };
+  var WIDTHS = { 'fit': '100%', '1280': '1280px', '768': '768px', '390': '390px' };
+  var PALETTE_ACCENTS = {
+    'etf-heritage':    { accent: '#AC2430', accentDark: '#E66773', soft: '#F9E9EB', softDark: '#32131A', bd: '#E4B2B8', bdDark: '#662A36', hover: '#F2D6DA', hoverDark: '#471B24', mark: '#240C11' },
+    'etf-patina':      { accent: '#76333B', accentDark: '#BC737A', soft: '#F2EAEB', softDark: '#281A1D', bd: '#D6BDC0', bdDark: '#52353B', hover: '#E8D9DB', hoverDark: '#382428', mark: '#1B1618' },
+    'emerald-console': { accent: '#0B5D4E', accentDark: '#74D2BD', soft: '#DFF0EA', softDark: '#123029', bd: '#95CEBC', bdDark: '#265C4E', hover: '#CBE6DD', hoverDark: '#1A4238', mark: '#0C1F1A' },
+    'nordic-slate':    { accent: '#2B5B84', accentDark: '#82B8E5', soft: '#E6EFF7', softDark: '#182838', bd: '#A8C5DE', bdDark: '#2E4F6E', hover: '#D6E5F2', hoverDark: '#21364C', mark: '#151921' },
+    'oscilloscope':    { accent: '#0A5D6E', accentDark: '#47CFE0', soft: '#DCF1F5', softDark: '#0F313B', bd: '#91CEDB', bdDark: '#215C6C', hover: '#C7E7EE', hoverDark: '#16424F', mark: '#0B141B' },
+    'high-contrast':   { accent: '#0B3D91', accentDark: '#FFD452', soft: '#DCE8FC', softDark: '#332909', bd: '#5C89D6', bdDark: '#9C7D1E', hover: '#C8DCFA', hoverDark: '#47390D', mark: '#0A0E17' },
+    'amethyst-dusk':   { accent: '#5B38A8', accentDark: '#B699F7', soft: '#EFEAF9', softDark: '#282040', bd: '#C5B4EB', bdDark: '#4F3F7D', hover: '#E3D9F6', hoverDark: '#352B54', mark: '#151021' },
+    'amber-foundry':   { accent: '#9B510E', accentDark: '#E8A054', soft: '#FBEFE3', softDark: '#332211', bd: '#E5C19E', bdDark: '#614121', hover: '#F5DFCA', hoverDark: '#452E17', mark: '#1B1510' },
+    'cobalt-studio':   { accent: '#1D4ED8', accentDark: '#85B2FF', soft: '#E6EEFD', softDark: '#15264A', bd: '#A8C1F5', bdDark: '#2B4D91', hover: '#D5E3FC', hoverDark: '#1D3566', mark: '#0B1224' },
+    'forest-moss':     { accent: '#2B6B38', accentDark: '#8ED195', soft: '#E5F2E7', softDark: '#18301D', bd: '#A5D1AC', bdDark: '#2F5E38', hover: '#D4EAD7', hoverDark: '#214228', mark: '#111A13' },
+    'monochrome-ink':  { accent: '#1D1F24', accentDark: '#D8DBE2', soft: '#EAECEF', softDark: '#27282E', bd: '#B4B8C4', bdDark: '#525563', hover: '#DCDFE6', hoverDark: '#353740', mark: '#111214' }
+  };
+
+  var isSmallViewport = function () { return window.innerWidth <= 900; };
+  var state = {
+    slug: 'dashboard',
+    width: isSmallViewport() ? 'fit' : '1280',
+    theme: 'auto',
+    palette: 'etf-heritage'
+  };
+
   var listEl = document.getElementById('page-list');
   var frameEl = document.getElementById('frame');
   var previewEl = document.getElementById('preview');
+  var paletteSel = document.getElementById('palette-select');
+  var controlsDrawer = document.getElementById('controls-drawer');
+  var toggleControlsBtn = document.getElementById('toggle-controls');
+
+  function effectiveShellTheme() {
+    if (state.theme === 'dark' || state.theme === 'light') return state.theme;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
+  function applyShellPalette() {
+    var mode = effectiveShellTheme();
+    document.documentElement.setAttribute('data-shell-theme', mode);
+    var t = PALETTE_ACCENTS[state.palette] || PALETTE_ACCENTS['etf-heritage'];
+    var rs = document.documentElement.style;
+    var dark = mode === 'dark';
+    rs.setProperty('--accent', dark ? t.accentDark : t.accent);
+    rs.setProperty('--accent-soft', dark ? t.softDark : t.soft);
+    rs.setProperty('--accent-bd', dark ? t.bdDark : t.bd);
+    rs.setProperty('--accent-hover', dark ? t.hoverDark : t.hover);
+    rs.setProperty('--brand-mark', t.mark);
+    if (paletteSel && paletteSel.value !== state.palette) paletteSel.value = state.palette;
+  }
 
   function currentPage() {
     for (var i = 0; i < PAGES.length; i++) if (PAGES[i].slug === state.slug) return PAGES[i];
     return PAGES[0];
   }
+
   function renderList() {
     listEl.innerHTML = '';
     PAGES.forEach(function (p) {
@@ -154,10 +576,17 @@
       b.innerHTML = '<span class="pt"></span><span class="pr"></span>';
       b.querySelector('.pt').textContent = p.title;
       b.querySelector('.pr').textContent = p.route;
-      b.addEventListener('click', function () { state.slug = p.slug; render(); });
+      b.addEventListener('click', function () {
+        state.slug = p.slug;
+        render();
+        if (isSmallViewport() && b.scrollIntoView) {
+          try { b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+        }
+      });
       listEl.appendChild(b);
     });
   }
+
   function renderSegments() {
     Array.prototype.forEach.call(document.querySelectorAll('#width-seg button'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-width') === state.width);
@@ -166,20 +595,35 @@
       b.classList.toggle('active', b.getAttribute('data-theme') === state.theme);
     });
   }
+
   function render(skipFrame) {
     var p = currentPage();
+    applyShellPalette();
     renderList();
     renderSegments();
     document.getElementById('page-title').textContent = p.title;
     document.getElementById('page-route').textContent = p.route;
     document.getElementById('page-note').textContent = p.note || '';
-    var src = 'pages/' + p.slug + '.html?theme=' + encodeURIComponent(state.theme);
+
+    var src = 'pages/' + p.slug + '.html?theme=' + encodeURIComponent(state.theme) + '&palette=' + encodeURIComponent(state.palette);
     if (!skipFrame && previewEl.getAttribute('src') !== src) previewEl.setAttribute('src', src);
-    frameEl.style.width = WIDTHS[state.width] || '1280px';
-    var openHref = 'pages/' + p.slug + '.html?theme=' + encodeURIComponent(state.theme);
-    document.getElementById('open-new').href = openHref;
+
+    var isFit = state.width === 'fit';
+    frameEl.classList.toggle('is-fit', isFit);
+    frameEl.style.width = isFit ? '100%' : (WIDTHS[state.width] || '1280px');
+
+    document.getElementById('open-new').href = src;
+    document.getElementById('open-new-mobile').href = src;
     document.getElementById('open-original').href = 'https://student.etf.bg.ac.rs' + p.route;
   }
+
+  if (toggleControlsBtn && controlsDrawer) {
+    toggleControlsBtn.addEventListener('click', function () {
+      var open = controlsDrawer.classList.toggle('is-collapsed') === false;
+      toggleControlsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
   window.addEventListener('message', function (ev) {
     var d = ev.data;
     if (!d || d.type !== 'estudent-snapshot' || !d.slug) return;
@@ -187,14 +631,33 @@
     if (!known) return;
     state.slug = d.slug;
     if (d.themeMode === 'auto' || d.themeMode === 'light' || d.themeMode === 'dark') state.theme = d.themeMode;
+    if (d.palette && PALETTE_ACCENTS[d.palette]) state.palette = d.palette;
     render(true);
   });
+
+  if (paletteSel) {
+    paletteSel.addEventListener('change', function () {
+      state.palette = paletteSel.value;
+      render();
+    });
+  }
   document.querySelectorAll('#width-seg button').forEach(function (b) {
     b.addEventListener('click', function () { state.width = b.getAttribute('data-width'); render(); });
   });
   document.querySelectorAll('#theme-seg button').forEach(function (b) {
     b.addEventListener('click', function () { state.theme = b.getAttribute('data-theme'); render(); });
   });
+
+  var lastSmall = isSmallViewport();
+  window.addEventListener('resize', function () {
+    var nowSmall = isSmallViewport();
+    if (nowSmall !== lastSmall) {
+      lastSmall = nowSmall;
+      if (nowSmall && state.width === '1280') { state.width = 'fit'; render(true); }
+      else if (!nowSmall && state.width === 'fit') { state.width = '1280'; render(true); }
+    }
+  });
+
   render();
 })();
 </script>

@@ -50,7 +50,7 @@
           </span>
         </nav>
         <main class="svelte-25jdke" id="main-content">
-          <div class="page svelte-1fdinus">
+          <div class="page svelte-1fdinus" data-mobile-view="week">
             <header class="page-header">
               <div class="breadcrumb-container svelte-12sx1cq">
                 <div class="breadcrumb svelte-12sx1cq"> <a class="breadcrumb-link svelte-12sx1cq" href="dashboard.html">Почетна</a><span class="breadcrumb-separator svelte-12sx1cq">›</span> <span class="breadcrumb-current svelte-12sx1cq">Распоред часова</span></div>
@@ -81,7 +81,20 @@
               </div>
               <p aria-live="polite" class="sched-feedback" data-sched-feedback="" hidden="" id="sched-feedback" role="status"></p>
             </form>
-            <div class="meta svelte-1fdinus"><span>2026/27</span> <span>јесењи</span></div>
+            <div class="sched-meta-bar">
+              <div class="meta svelte-1fdinus"><span>2026/27</span> <span>јесењи</span></div>
+              <div class="sched-meta-actions">
+                <div aria-label="Приказ распореда на телефону" class="sched-mobile-view-switch" role="group">
+                  <button aria-pressed="true" class="sched-mview-btn active" data-sched-mview="week" type="button">Недеља</button>
+                  <button aria-pressed="false" class="sched-mview-btn" data-sched-mview="day" type="button">По дану</button>
+                </div>
+                <div class="sched-tool-group">
+                  <button aria-label="Додај у календар — Функционалност у изради" class="sched-tool-btn sched-tool-btn--wip" data-tooltip="Функционалност у изради" id="sched-add-calendar-btn" title="Функционалност у изради" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><rect height="18" rx="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line><line x1="12" x2="12" y1="13" y2="19"></line><line x1="9" x2="15" y1="16" y2="16"></line></svg><span>Додај у календар</span></button>
+                  <button aria-label="Извези распоред часова у PDF" class="sched-tool-btn sched-tool-btn--export" id="sched-export-pdf-btn" title="Извези распоред часова у PDF" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg><span>Извези</span></button>
+                </div>
+              </div>
+            </div>
+            <section aria-label="Недељни преглед распореда часова" class="sched-week-mobile" id="sched-week-mobile"></section>
             <div aria-label="Дани" class="day-tabs" role="group">
               <button aria-pressed="true" class="day-tab active" data-day="0" type="button">Пон</button>
               <button aria-pressed="false" class="day-tab" data-day="1" type="button">Уто</button>

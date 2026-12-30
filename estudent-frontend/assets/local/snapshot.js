@@ -10,6 +10,72 @@
   }
   root.setAttribute('data-theme', effective);
 
+  var PALETTE_KEY = 'estudent.palette.v1';
+  var PALETTES = [
+    { id: 'etf-heritage', label: 'ETF Heritage (Default)', themeColor: '#240C11', sw: ['#AC2430', '#F2AF5B'] },
+    { id: 'etf-patina', label: 'ETF Patina (Muted)', themeColor: '#1B1618', sw: ['#76333B', '#C4B37A'] },
+    { id: 'emerald-console', label: 'Emerald Console', themeColor: '#0C1F1A', sw: ['#0B5D4E', '#E37A55'] },
+    { id: 'nordic-slate', label: 'Nordic Slate', themeColor: '#151921', sw: ['#2B5B84', '#D68A6E'] },
+    { id: 'oscilloscope', label: 'Oscilloscope', themeColor: '#0B141B', sw: ['#0A5D6E', '#F0A84B'] },
+    { id: 'high-contrast', label: 'High Contrast (AAA)', themeColor: '#0A0E17', sw: ['#0B3D91', '#FFD452'] },
+    { id: 'amethyst-dusk', label: 'Amethyst Dusk', themeColor: '#151021', sw: ['#7C55D6', '#E8BE76'] },
+    { id: 'amber-foundry', label: 'Amber Foundry', themeColor: '#1B1510', sw: ['#D48236', '#6DC7B3'] },
+    { id: 'cobalt-studio', label: 'Cobalt Studio', themeColor: '#0B1224', sw: ['#2B63E8', '#F58D80'] },
+    { id: 'forest-moss', label: 'Forest Moss', themeColor: '#111A13', sw: ['#3E8E4E', '#E6A275'] },
+    { id: 'monochrome-ink', label: 'Monochrome Ink', themeColor: '#111214', sw: ['#2F323A', '#F28472'] }
+  ];
+  function isKnownPalette(id) {
+    return PALETTES.some(function (p) { return p.id === id; });
+  }
+  var requestedPalette = params ? params.get('palette') : null;
+  var activePalette = 'etf-heritage';
+  if (requestedPalette && isKnownPalette(requestedPalette)) {
+    activePalette = requestedPalette;
+  } else {
+    try {
+      var savedPal = window.localStorage.getItem(PALETTE_KEY);
+      if (savedPal) {
+        var parsedPal = savedPal.charAt(0) === '"' ? JSON.parse(savedPal) : savedPal;
+        if (isKnownPalette(parsedPal)) activePalette = parsedPal;
+      }
+    } catch (e) {}
+  }
+  function applyPalette(id, persist) {
+    if (!isKnownPalette(id)) id = 'etf-heritage';
+    activePalette = id;
+    root.setAttribute('data-palette', id);
+    var metaTc = document.querySelector('meta[name="theme-color"]');
+    var found = PALETTES.filter(function (p) { return p.id === id; })[0];
+    if (metaTc && found) metaTc.setAttribute('content', found.themeColor);
+    document.querySelectorAll('.palette-select').forEach(function (sel) {
+      if (sel.value !== id) sel.value = id;
+    });
+    document.querySelectorAll('.palette-option-btn[data-palette-id]').forEach(function (optBtn) {
+      var isCur = optBtn.getAttribute('data-palette-id') === id;
+      optBtn.classList.toggle('active', isCur);
+      optBtn.setAttribute('aria-checked', isCur ? 'true' : 'false');
+      var chk = optBtn.querySelector('.palette-option-check');
+      if (chk) chk.textContent = isCur ? '✓' : '';
+    });
+    document.querySelectorAll('.palette-toggle-btn').forEach(function (tb) {
+      if (found) {
+        tb.setAttribute('title', 'Палета боја: ' + found.label);
+        tb.setAttribute('aria-label', 'Палета боја: ' + found.label);
+      }
+    });
+    if (persist) {
+      try { window.localStorage.setItem(PALETTE_KEY, JSON.stringify(id)); } catch (e) {}
+      try { window.sessionStorage.setItem(PALETTE_KEY, JSON.stringify(id)); } catch (e) {}
+      try {
+        if (window.parent && window.parent !== window) {
+          var slugNow = window.location.pathname.split('/').pop().replace(/\.html$/i, '');
+          window.parent.postMessage({ type: 'estudent-snapshot', slug: slugNow, themeMode: themeMode, palette: activePalette }, '*');
+        }
+      } catch (e) {}
+    }
+  }
+  applyPalette(activePalette, !!(requestedPalette && isKnownPalette(requestedPalette)));
+
   function setLogo(selector, lightFile, darkFile) {
     var img = document.querySelector(selector);
     if (!img) return;
@@ -24,6 +90,7 @@
       var u = new URL(href, window.location.href);
       if (u.protocol === window.location.protocol && u.host === window.location.host && /\.html$/i.test(u.pathname)) {
         u.searchParams.set('theme', themeMode);
+        u.searchParams.set('palette', activePalette);
         return u.href;
       }
     } catch (e) {}
@@ -207,6 +274,29 @@
       return;
     }
 
+    // Ispiti: click anywhere on card or table row to toggle its detailed view
+    if (hasClosest && document.body && document.body.getAttribute('data-page') === 'ispiti') {
+      var hasSel = window.getSelection && String(window.getSelection()).trim().length > 0;
+      if (!hasSel && !t.closest('button, a, input, select, textarea, summary, .kebab-menu')) {
+        var ispCard = t.closest('.card-list .card, .isp-cal-card');
+        if (ispCard) {
+          var cardDet = ispCard.querySelector(':scope > details.card-details') || ispCard.querySelector('details.card-details');
+          if (cardDet) {
+            cardDet.open = !cardDet.open;
+            return;
+          }
+        }
+        var ispRow = t.closest('tr.table-row-main');
+        if (ispRow) {
+          var rowExpBtn = ispRow.querySelector('.row-expand-btn');
+          if (rowExpBtn) {
+            rowExpBtn.click();
+            return;
+          }
+        }
+      }
+    }
+
     // A2: Global kebab menu trigger
     var kebabBtn = hasClosest ? t.closest('.kebab-btn') : null;
     if (kebabBtn) {
@@ -266,11 +356,18 @@
       showToast('Ова страница није доступна у локалном прототипу.');
       return;
     }
-    var directAction = hasClosest ? t.closest('[data-action="potvrdi"], [data-action="aktivnosti"]') : null;
+    var directAction = hasClosest ? t.closest('[data-action="potvrdi"], [data-action="odjavi"], [data-action="aktivnosti"]') : null;
     if (directAction) {
       var da = directAction.getAttribute('data-action');
+      var dSubj = getActionSubject(directAction, null);
       if (da === 'potvrdi') {
-        showToast('Потврда изласка није доступна у локалном прототипу.');
+        showToast(dSubj
+          ? ('Потврда изласка за „' + dSubj + '“ није доступна у локалном прототипу.')
+          : 'Потврда изласка није доступна у локалном прототипу.');
+      } else if (da === 'odjavi') {
+        showToast(dSubj
+          ? ('Одјава испита за „' + dSubj + '“ није доступна у локалном прототипу.')
+          : 'Одјава испита није доступна у локалном прототипу.');
       } else if (da === 'aktivnosti') {
         showToast('Преглед активности није доступан у локалном прототипу.');
       }
@@ -420,10 +517,6 @@
 
   // Grouped services: desktop sidebar navigation + mobile "Više" bottom sheet
   var SERVICE_GROUPS = [
-    { title: 'Испити', items: [
-      { label: 'Резултати испита', href: 'rezultati-ispita.html' },
-      { label: 'Испитни рокови', href: 'ispitni-rokovi.html' }
-    ]},
     { title: 'Настава', items: [
       { label: 'Промена групе' },
       { label: 'Спискови' }
@@ -436,6 +529,7 @@
     ]},
     { title: 'Обавезе', items: [
       { label: 'Обавештења', href: 'obavestenja.html', badge: true, sheetOnly: true },
+      { label: 'Испитни рокови', href: 'ispitni-rokovi.html' },
       { label: 'Активности' },
       { label: 'Обавезе' }
     ]},
@@ -1294,6 +1388,279 @@
     }
 
     updateAll();
+
+    // PDF export buttons for Passed Exams & Currently Filtered Results
+    function buildResultsPdf(itemList, docTitle, summaryMeta) {
+      var W = 2200;
+      var H = 1556;
+      var M = 84;
+      var contentW = W - M * 2;
+      var fontStack = '"IBM Plex Sans", "Segoe UI", system-ui, Arial, sans-serif';
+
+      var userEl = document.querySelector('.menu-mobile .username, .user-menu-trigger');
+      var studentId = userEl ? userEl.textContent.replace(/[▾\s]+/g, ' ').trim() : 'np240318d';
+      var now = new Date();
+      var pad2 = function (n) { return String(n).padStart(2, '0'); };
+      var exportedAt = pad2(now.getDate()) + '.' + pad2(now.getMonth() + 1) + '.' + now.getFullYear() + '. ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
+      function fmtDateIso8(d8) {
+        var s = String(d8 || '');
+        if (/^\d{8}$/.test(s)) return s.slice(6, 8) + '.' + s.slice(4, 6) + '.' + s.slice(0, 4) + '.';
+        return s || '—';
+      }
+      function fmtEcts(v) {
+        if (!v || v <= 0) return '—';
+        return v.toFixed(2).replace('.', ',');
+      }
+      function wrapTxt(ctx, text, maxW) {
+        var str = String(text || '').trim();
+        if (!str) return ['—'];
+        var words = str.split(/\s+/);
+        var lines = [], cur = '';
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i];
+          var cand = cur ? (cur + ' ' + w) : w;
+          if (ctx.measureText(cand).width <= maxW) cur = cand;
+          else { if (cur) lines.push(cur); cur = w; }
+        }
+        if (cur) lines.push(cur);
+        return lines.length ? lines : ['—'];
+      }
+
+      var cols = [
+        { key: 'num', label: '#', w: 56, align: 'center' },
+        { key: 'code', label: 'Шифра', w: 170, align: 'left' },
+        { key: 'name', label: 'Предмет', w: 480, align: 'left' },
+        { key: 'points', label: 'Поени', w: 110, align: 'center' },
+        { key: 'grade', label: 'Оцена', w: 115, align: 'center' },
+        { key: 'ects', label: 'ЕСПБ', w: 110, align: 'center' },
+        { key: 'session', label: 'Рок', w: 300, align: 'left' },
+        { key: 'date', label: 'Датум', w: 175, align: 'center' },
+        { key: 'signed', label: 'Потписао', w: 516, align: 'left' }
+      ];
+      var sumW = cols.reduce(function (a, c) { return a + c.w; }, 0);
+      cols[cols.length - 1].w += (contentW - sumW);
+
+      var mCanvas = document.createElement('canvas');
+      mCanvas.width = W;
+      mCanvas.height = H;
+      var mctx = mCanvas.getContext('2d');
+
+      var rowsData = itemList.map(function (it, idx) {
+        var gLabel = it.gradeKey === 'ni' ? 'Н.И.' : String(it.gradeNum || it.gradeKey || '—');
+        var vals = {
+          num: String(idx + 1),
+          code: it.code || '—',
+          name: it.name || '—',
+          points: (it.points >= 0) ? String(it.points) : '—',
+          grade: gLabel,
+          ects: fmtEcts(it.ects),
+          session: it.session || '—',
+          date: fmtDateIso8(it.tr ? it.tr.getAttribute('data-date') : ''),
+          signed: it.signed || '—'
+        };
+        var wrapped = {};
+        var maxLines = 1;
+        cols.forEach(function (col) {
+          mctx.font = (col.key === 'name' || col.key === 'grade') ? ('600 22px ' + fontStack) : ('400 21px ' + fontStack);
+          wrapped[col.key] = wrapTxt(mctx, vals[col.key], col.w - 20);
+          if (wrapped[col.key].length > maxLines) maxLines = wrapped[col.key].length;
+        });
+        return { it: it, vals: vals, wrapped: wrapped, height: Math.max(58, maxLines * 29 + 24) };
+      });
+
+      var headerBandH = 192;
+      var tableHeadH = 54;
+      var footerH = 70;
+      var maxTableY = H - M - footerH;
+
+      var pageGroups = [];
+      var curGroup = [];
+      var curY = M + headerBandH + tableHeadH;
+      rowsData.forEach(function (rd) {
+        if (curGroup.length > 0 && curY + rd.height > maxTableY) {
+          pageGroups.push(curGroup);
+          curGroup = [];
+          curY = M + headerBandH + tableHeadH;
+        }
+        curGroup.push(rd);
+        curY += rd.height;
+      });
+      if (curGroup.length > 0 || pageGroups.length === 0) pageGroups.push(curGroup);
+
+      var gradeColors = {
+        '10': { bg: '#FFF0CF', bd: '#DFC27D', fg: '#5E4108' },
+        '9':  { bg: '#E3F2EA', bd: '#A5D0BA', fg: '#124A2F' },
+        '8':  { bg: '#F9E9EB', bd: '#E4B2B8', fg: '#821A24' },
+        '7':  { bg: '#F6EFE0', bd: '#D8C69A', fg: '#63501E' },
+        '6':  { bg: '#EFECEB', bd: '#CCC5C7', fg: '#4D484A' },
+        '5':  { bg: '#FCECE9', bd: '#EAB9B0', fg: '#851D10' },
+        'ni': { bg: '#EFECEB', bd: '#D2CCCE', fg: '#595255' }
+      };
+
+      var renderedPages = pageGroups.map(function (group, pIdx) {
+        var canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#8D1B26';
+        ctx.fillRect(0, 0, W, 22);
+        ctx.fillStyle = '#B3A368';
+        ctx.fillRect(0, 22, W, 5);
+
+        var y = M;
+        ctx.fillStyle = '#6B585D';
+        ctx.font = '600 21px ' + fontStack;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('ЕЛЕКТРОТЕХНИЧКИ ФАКУЛТЕТ УНИВЕРЗИТЕТА У БЕОГРАДУ · еСТУДЕНТ', M, y);
+
+        y += 34;
+        ctx.fillStyle = '#211417';
+        ctx.font = '600 42px ' + fontStack;
+        ctx.fillText(docTitle, M, y);
+
+        y += 58;
+        ctx.fillStyle = '#544146';
+        ctx.font = '400 21px ' + fontStack;
+        ctx.fillText('Студент: ' + studentId + '   ·   ' + summaryMeta + '   ·   Датум извоза: ' + exportedAt, M, y);
+
+        var tblTop = M + headerBandH;
+        ctx.fillStyle = '#E4D8D4';
+        ctx.fillRect(M, tblTop - 16, contentW, 2);
+
+        // Table header
+        ctx.fillStyle = '#240C11';
+        ctx.fillRect(M, tblTop, contentW, tableHeadH);
+        ctx.fillStyle = '#FAF3F0';
+        ctx.font = '600 20px ' + fontStack;
+        ctx.textBaseline = 'middle';
+        var x = M;
+        cols.forEach(function (col) {
+          ctx.textAlign = col.align === 'center' ? 'center' : 'left';
+          var tx = col.align === 'center' ? (x + col.w / 2) : (x + 11);
+          ctx.fillText(col.label.toUpperCase(), tx, tblTop + tableHeadH / 2 + 1);
+          x += col.w;
+        });
+
+        var ry = tblTop + tableHeadH;
+        group.forEach(function (rd, rIdx) {
+          var rh = rd.height;
+          ctx.fillStyle = (rIdx % 2 === 1) ? '#FAF7F5' : '#FFFFFF';
+          ctx.fillRect(M, ry, contentW, rh);
+          ctx.fillStyle = '#DDD3CE';
+          ctx.fillRect(M, ry + rh - 1, contentW, 1);
+
+          var cx = M;
+          cols.forEach(function (col) {
+            if (col.key === 'grade') {
+              var gc = gradeColors[rd.it.gradeKey] || gradeColors['ni'];
+              var bw = 62, bh = 36;
+              var bx = cx + (col.w - bw) / 2;
+              var by = ry + (rh - bh) / 2;
+              ctx.fillStyle = gc.bg;
+              ctx.fillRect(bx, by, bw, bh);
+              ctx.strokeStyle = gc.bd;
+              ctx.lineWidth = 1.6;
+              ctx.strokeRect(bx, by, bw, bh);
+              ctx.fillStyle = gc.fg;
+              ctx.font = '600 22px ' + fontStack;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(rd.vals.grade, cx + col.w / 2, ry + rh / 2 + 1);
+            } else {
+              var lines = rd.wrapped[col.key];
+              var isMuted = rd.vals[col.key] === '—';
+              ctx.fillStyle = isMuted ? '#8C7E82' : (col.key === 'name' ? '#211417' : '#3A2E31');
+              ctx.font = (col.key === 'name') ? ('600 22px ' + fontStack) : ('400 21px ' + fontStack);
+              ctx.textAlign = col.align === 'center' ? 'center' : 'left';
+              ctx.textBaseline = 'top';
+              var lineH = 29;
+              var startY = ry + (rh - lines.length * lineH) / 2 + 2;
+              var tx2 = col.align === 'center' ? (cx + col.w / 2) : (cx + 11);
+              lines.forEach(function (ln, li) {
+                ctx.fillText(ln, tx2, startY + li * lineH);
+              });
+            }
+            cx += col.w;
+          });
+
+          ctx.fillStyle = '#EAE1DC';
+          var vx = M;
+          for (var ci = 0; ci < cols.length - 1; ci++) {
+            vx += cols[ci].w;
+            ctx.fillRect(vx, ry, 1, rh);
+          }
+          ry += rh;
+        });
+
+        ctx.strokeStyle = '#C7BBB6';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(M, tblTop, contentW, ry - tblTop);
+
+        var fy = H - M - 24;
+        ctx.fillStyle = '#DDD3CE';
+        ctx.fillRect(M, fy - 16, contentW, 1.5);
+        ctx.fillStyle = '#6B585D';
+        ctx.font = '400 20px ' + fontStack;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Генерисано из еСтудент портала (Електротехнички факултет)', M, fy);
+        ctx.textAlign = 'right';
+        ctx.fillText('Страна ' + (pIdx + 1) + ' / ' + pageGroups.length, W - M, fy);
+
+        return { w: W, h: H, jpeg: dataUrlToBytes(canvas.toDataURL('image/jpeg', 0.92)) };
+      });
+
+      return assemblePdfFromJpegs(renderedPages);
+    }
+
+    var exportPassedBtn = document.getElementById('rez-export-passed-pdf');
+    if (exportPassedBtn) {
+      exportPassedBtn.addEventListener('click', function () {
+        try {
+          var passedList = dsPassed.items.slice();
+          var ectsSum = passedList.reduce(function (a, it) { return a + (it.ects || 0); }, 0);
+          var gSum = passedList.reduce(function (a, it) { return a + (it.gradeNum >= 6 ? it.gradeNum : 0); }, 0);
+          var gCnt = passedList.filter(function (it) { return it.gradeNum >= 6; }).length;
+          var avgStr = gCnt ? (gSum / gCnt).toFixed(2).replace('.', ',') : '—';
+          var meta = 'Положених: ' + passedList.length + '   ·   Укупно ЕСПБ: ' + ectsSum.toFixed(2).replace('.', ',') + '   ·   Просек: ' + avgStr;
+          var pdfBytes = buildResultsPdf(passedList, 'Положени испити', meta);
+          triggerPdfDownload(pdfBytes, 'polozeni-ispiti.pdf');
+          showToast('Извезено у polozeni-ispiti.pdf (' + passedList.length + ' испита).');
+        } catch (err) {
+          showToast('Грешка при генерисању PDF документа.');
+        }
+      });
+    }
+
+    var exportFilteredBtn = document.getElementById('rez-export-filtered-pdf');
+    if (exportFilteredBtn) {
+      exportFilteredBtn.addEventListener('click', function () {
+        try {
+          var visibleItems = [];
+          if (state.tab === 'passed' || state.tab === 'all') {
+            visibleItems = visibleItems.concat(dsPassed.items.filter(function (it) { return !it.tr.hidden; }));
+          }
+          if (state.tab === 'failed' || state.tab === 'all') {
+            visibleItems = visibleItems.concat(dsFailed.items.filter(function (it) { return !it.tr.hidden; }));
+          }
+          if (!visibleItems.length) {
+            showToast('Нема приказаних испита за извоз.');
+            return;
+          }
+          var meta = 'Приказано испита: ' + visibleItems.length;
+          var pdfBytes = buildResultsPdf(visibleItems, 'Резултати испита (филтрирани приказ)', meta);
+          triggerPdfDownload(pdfBytes, 'rezultati-ispita.pdf');
+          showToast('Извезено у rezultati-ispita.pdf (' + visibleItems.length + ' испита).');
+        } catch (err) {
+          showToast('Грешка при генерисању PDF документа.');
+        }
+      });
+    }
   }
 
   // Page: Распоред часова — compact morphing search bar with symmetric liquid transitions
@@ -1611,10 +1978,1317 @@
     });
   }
 
+  // --- Shared standalone PDF 1.4 binary builder (A4 Landscape, zero external deps) ---
+  function encodeAscii(str) {
+    var arr = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xff;
+    return arr;
+  }
+
+  function dataUrlToBytes(dataUrl) {
+    var b64 = dataUrl.split(',')[1] || '';
+    var bin = atob(b64);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i) & 0xff;
+    return arr;
+  }
+
+  function assemblePdfFromJpegs(pages) {
+    var pageW = 841.89;
+    var pageH = 595.28;
+    var parts = [];
+    var byteLen = 0;
+    function pushBytes(u8) { parts.push(u8); byteLen += u8.length; }
+    function pushStr(s) { pushBytes(encodeAscii(s)); }
+
+    pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+    var offsets = [0];
+    var pageIds = [];
+    var nextObj = 3;
+    var pageDefs = pages.map(function (pg) {
+      var pid = nextObj++;
+      var iid = nextObj++;
+      var cid = nextObj++;
+      pageIds.push(pid);
+      return { pid: pid, iid: iid, cid: cid, w: pg.w, h: pg.h, jpeg: pg.jpeg };
+    });
+
+    offsets.push(byteLen);
+    pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+    offsets.push(byteLen);
+    pushStr('2 0 obj\n<< /Type /Pages /Kids [' + pageIds.map(function (id) { return id + ' 0 R'; }).join(' ') + '] /Count ' + pageIds.length + ' >>\nendobj\n');
+
+    pageDefs.forEach(function (d) {
+      offsets.push(byteLen);
+      pushStr(
+        d.pid + ' 0 obj\n'
+        + '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW.toFixed(2) + ' ' + pageH.toFixed(2) + '] '
+        + '/Resources << /XObject << /Im0 ' + d.iid + ' 0 R >> >> '
+        + '/Contents ' + d.cid + ' 0 R >>\nendobj\n'
+      );
+
+      offsets.push(byteLen);
+      pushStr(
+        d.iid + ' 0 obj\n'
+        + '<< /Type /XObject /Subtype /Image /Width ' + d.w + ' /Height ' + d.h
+        + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + d.jpeg.length + ' >>\nstream\n'
+      );
+      pushBytes(d.jpeg);
+      pushStr('\nendstream\nendobj\n');
+
+      var streamStr = 'q\n' + pageW.toFixed(2) + ' 0 0 ' + pageH.toFixed(2) + ' 0 0 cm\n/Im0 Do\nQ\n';
+      offsets.push(byteLen);
+      pushStr(d.cid + ' 0 obj\n<< /Length ' + streamStr.length + ' >>\nstream\n' + streamStr + 'endstream\nendobj\n');
+    });
+
+    var xrefPos = byteLen;
+    pushStr('xref\n0 ' + offsets.length + '\n');
+    pushStr('0000000000 65535 f \n');
+    for (var k = 1; k < offsets.length; k++) {
+      pushStr(String(offsets[k]).padStart(10, '0') + ' 00000 n \n');
+    }
+    pushStr('trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+
+    var out = new Uint8Array(byteLen);
+    var pos = 0;
+    for (var p = 0; p < parts.length; p++) {
+      out.set(parts[p], pos);
+      pos += parts[p].length;
+    }
+    return out;
+  }
+
+  function triggerPdfDownload(pdfBytes, filename) {
+    var blob = new Blob([pdfBytes], { type: 'application/pdf' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  // --- Ispiti: Calendar + Table switcher for Registered Exams ---
+  function initIspitiCalendar() {
+    var calWrap = document.getElementById('isp-reg-calendar');
+    var tableWrap = document.getElementById('isp-reg-table');
+    if (!calWrap || !tableWrap) return;
+
+    var VIEW_KEY = 'estudent.ispiti.regView.v1';
+    var MONTHS_SR = [
+      'Јануар', 'Фебруар', 'Март', 'Април', 'Мај', 'Јун',
+      'Јул', 'Август', 'Септембар', 'Октобар', 'Новембар', 'Децембар'
+    ];
+    var MONTHS_GEN = [
+      'јануару', 'фебруару', 'марту', 'априлу', 'мају', 'јуну',
+      'јулу', 'августу', 'септембру', 'октобру', 'новембру', 'децембру'
+    ];
+    var MONTHS_SHORT = [
+      'Јан', 'Феб', 'Мар', 'Апр', 'Мај', 'Јун',
+      'Јул', 'Авг', 'Сеп', 'Окт', 'Нов', 'Дец'
+    ];
+    var WEEKDAYS = ['Пон', 'Уто', 'Сре', 'Чет', 'Пет', 'Суб', 'Нед'];
+
+    var rows = Array.prototype.slice.call(tableWrap.querySelectorAll('tbody tr.table-row-main'));
+    var exams = rows.map(function (tr) {
+      var iso = (tr.getAttribute('data-date') || '').trim();
+      var parts = iso.split('-');
+      var y = parseInt(parts[0], 10) || 2026;
+      var m = (parseInt(parts[1], 10) || 1) - 1;
+      var d = parseInt(parts[2], 10) || 1;
+      return {
+        subject: tr.getAttribute('data-subject') || '',
+        dateIso: iso,
+        year: y,
+        month: m,
+        day: d,
+        dateLabel: tr.getAttribute('data-date-label') || '',
+        time: tr.getAttribute('data-time') || '',
+        room: tr.getAttribute('data-room') || '',
+        term: tr.getAttribute('data-term') || '',
+        teacher: tr.getAttribute('data-teacher') || '',
+        confirmed: tr.getAttribute('data-confirmed') === 'true',
+        grade: (tr.getAttribute('data-grade') || '').trim(),
+        message: (tr.getAttribute('data-message') || '').trim()
+      };
+    });
+
+    var byDate = {};
+    var monthMap = {};
+    var examMonths = [];
+    exams.forEach(function (ex) {
+      if (!byDate[ex.dateIso]) byDate[ex.dateIso] = [];
+      byDate[ex.dateIso].push(ex);
+      var mk = ex.year + '-' + String(ex.month + 1).padStart(2, '0');
+      if (!monthMap[mk]) {
+        monthMap[mk] = { key: mk, year: ex.year, month: ex.month, count: 0, hasGrade: false };
+        examMonths.push(monthMap[mk]);
+      }
+      monthMap[mk].count++;
+      if (ex.grade) monthMap[mk].hasGrade = true;
+    });
+    examMonths.sort(function (a, b) { return a.key < b.key ? -1 : (a.key > b.key ? 1 : 0); });
+
+    var firstM = examMonths[0] || { year: 2026, month: 10 };
+    var state = {
+      view: 'calendar',
+      year: firstM.year,
+      month: firstM.month,
+      selectedDate: null
+    };
+
+    var reqView = params ? params.get('regview') : null;
+    if (reqView === 'table' || reqView === 'calendar') {
+      state.view = reqView;
+    } else {
+      var savedView = readStore(VIEW_KEY, 'calendar');
+      if (savedView === 'table' || savedView === 'calendar') state.view = savedView;
+    }
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function gradeBadgeClass(g) {
+      if (g === '10' || g === '9' || g === '8' || g === '7' || g === '6') return 'grade-badge--' + g;
+      if (g === '5') return 'grade-badge--fail';
+      return 'grade-badge--ni';
+    }
+
+    function shortTitle(subj) {
+      var words = subj.split(/\s+/);
+      if (words.length <= 2) return subj;
+      return words.slice(0, 2).join(' ') + '…';
+    }
+
+    function applyView(v, persist) {
+      state.view = (v === 'table') ? 'table' : 'calendar';
+      calWrap.hidden = state.view !== 'calendar';
+      tableWrap.hidden = state.view !== 'table';
+      document.querySelectorAll('.isp-view-btn[data-reg-view]').forEach(function (btn) {
+        var active = btn.getAttribute('data-reg-view') === state.view;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (persist) writeStore(VIEW_KEY, state.view);
+    }
+
+    document.querySelectorAll('.isp-view-btn[data-reg-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyView(btn.getAttribute('data-reg-view'), true);
+      });
+    });
+
+    function buildAgendaCard(ex) {
+      var hasGrade = !!ex.grade;
+      var dtStr = ex.time ? (ex.dateLabel + ' · ' + ex.time) : ex.dateLabel;
+      var gradeHtml = hasGrade
+        ? '<span class="grade-badge ' + gradeBadgeClass(ex.grade) + '" title="Унета оцена: ' + esc(ex.grade) + '">' + esc(ex.grade) + '</span>'
+        : '';
+      var statusHtml = ex.confirmed
+        ? '<span class="status-pill status-pill--confirmed">✓ Потврђено</span>'
+        : '<span class="status-pill status-pill--unconfirmed">Није потврђено</span>';
+      var badgeGroup = '<span class="card-badge-group">' + gradeHtml + statusHtml + '</span>';
+      var roomHtml = ex.room ? '<span>' + esc(ex.room) + '</span>' : '<span class="cell-muted">Сала није објављена</span>';
+      var msgHtml = ex.message
+        ? '<div class="card-field svelte-o0jihj card-field--secondary card-field--wide"><span class="card-label svelte-o0jihj">Порука</span> <span class="card-value svelte-o0jihj">' + esc(ex.message) + '</span></div>'
+        : '';
+      var actionsHtml = ex.confirmed
+        ? '<button aria-label="Одјави испит — ' + esc(ex.subject) + '" class="action-btn danger svelte-o0jihj" data-action="odjavi" data-subject="' + esc(ex.subject) + '" title="Одјави испит" type="button">Одјави</button>'
+        : '<button aria-label="Потврди излазак — ' + esc(ex.subject) + '" class="action-btn success svelte-o0jihj" data-action="potvrdi" data-subject="' + esc(ex.subject) + '" title="Потврди излазак" type="button">Потврди</button>'
+          + '<button aria-label="Одјави испит — ' + esc(ex.subject) + '" class="action-btn danger svelte-o0jihj" data-action="odjavi" data-subject="' + esc(ex.subject) + '" title="Одјави испит" type="button">Одјави</button>';
+
+      return (
+        '<article class="isp-cal-card"' + (hasGrade ? ' data-has-grade="true"' : '') + '>'
+        + '<div class="isp-cal-card-top">'
+        +   '<div class="isp-cal-card-subj">' + esc(ex.subject) + '</div>'
+        +   badgeGroup
+        + '</div>'
+        + '<div class="isp-cal-card-meta">'
+        +   '<span class="isp-cal-card-date">' + esc(dtStr) + '</span>'
+        +   roomHtml
+        + '</div>'
+        + '<details class="card-details">'
+        +   '<summary>Детаљи</summary>'
+        +   '<div class="card-details-grid">'
+        +     '<div class="card-field svelte-o0jihj card-field--secondary card-field--wide"><span class="card-label svelte-o0jihj">Рок</span> <span class="card-value svelte-o0jihj">' + esc(ex.term) + '</span></div>'
+        +     '<div class="card-field svelte-o0jihj card-field--secondary card-field--wide"><span class="card-label svelte-o0jihj">Наставници</span> <span class="card-value svelte-o0jihj">' + esc(ex.teacher) + '</span></div>'
+        +     msgHtml
+        +   '</div>'
+        + '</details>'
+        + '<div class="card-actions svelte-o0jihj">' + actionsHtml + '</div>'
+        + '</article>'
+      );
+    }
+
+    function renderCalendar() {
+      var curMk = state.year + '-' + String(state.month + 1).padStart(2, '0');
+
+      // Quick jump pills for months with exams
+      var jumpsHtml = '<div class="isp-cal-jumps" role="navigation" aria-label="Месеци са пријављеним испитима">';
+      examMonths.forEach(function (em) {
+        var isAct = em.key === curMk;
+        jumpsHtml +=
+          '<button type="button" class="isp-cal-jump' + (isAct ? ' active' : '') + '" data-jump-y="' + em.year + '" data-jump-m="' + em.month + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">'
+          + '<span>' + MONTHS_SHORT[em.month] + ' ' + em.year + '.</span>'
+          + '<span class="isp-cal-jump-cnt">(' + em.count + ')</span>'
+          + '</button>';
+      });
+      jumpsHtml += '</div>';
+
+      // Build Monday-first month grid
+      var firstDay = new Date(state.year, state.month, 1);
+      var lead = (firstDay.getDay() + 6) % 7; // Mon=0 .. Sun=6
+      var daysInMonth = new Date(state.year, state.month + 1, 0).getDate();
+      var prevMonthDays = new Date(state.year, state.month, 0).getDate();
+      var totalCells = Math.ceil((lead + daysInMonth) / 7) * 7;
+
+      var wdHtml = '<div class="isp-cal-weekdays">' + WEEKDAYS.map(function (w) {
+        return '<div class="isp-cal-wd">' + w + '</div>';
+      }).join('') + '</div>';
+
+      var cellsHtml = '<div class="isp-cal-grid">';
+      for (var i = 0; i < totalCells; i++) {
+        var dayNum, outside = false, iso = '';
+        if (i < lead) {
+          dayNum = prevMonthDays - lead + i + 1;
+          outside = true;
+        } else if (i >= lead + daysInMonth) {
+          dayNum = i - (lead + daysInMonth) + 1;
+          outside = true;
+        } else {
+          dayNum = i - lead + 1;
+          iso = state.year + '-' + String(state.month + 1).padStart(2, '0') + '-' + String(dayNum).padStart(2, '0');
+        }
+
+        var dayExams = (!outside && byDate[iso]) ? byDate[iso] : [];
+        if (dayExams.length > 0) {
+          var isSelected = state.selectedDate === iso;
+          var anyGrade = dayExams.some(function (e) { return !!e.grade; });
+          var cls = 'isp-cal-day isp-cal-day--has-exam'
+            + (anyGrade ? ' isp-cal-day--has-grade' : '')
+            + (isSelected ? ' isp-cal-day--selected' : '');
+          var ariaSummary = dayNum + '. ' + MONTHS_SR[state.month].toLowerCase() + ' ' + state.year + '. — '
+            + dayExams.map(function (e) { return e.subject + (e.grade ? (' (оцена ' + e.grade + ')') : ''); }).join(', ');
+
+          var chips = dayExams.slice(0, 2).map(function (e) {
+            var lbl = (e.time ? (e.time + ' ') : '') + shortTitle(e.subject);
+            return '<span class="isp-cal-chip" title="' + esc(e.subject) + '">' + esc(lbl) + '</span>';
+          }).join('');
+
+          var dots = '<span class="isp-cal-dots" aria-hidden="true">' + dayExams.map(function (e) {
+            var dCls = e.grade || e.confirmed ? 'isp-cal-dot--confirmed' : 'isp-cal-dot--pending';
+            return '<span class="isp-cal-dot ' + dCls + '"></span>';
+          }).join('') + '</span>';
+
+          cellsHtml +=
+            '<button type="button" class="' + cls + '" data-cal-date="' + iso + '" aria-pressed="' + (isSelected ? 'true' : 'false') + '" aria-label="' + esc(ariaSummary) + '">'
+            + '<span class="isp-cal-day-num">' + dayNum + '</span>'
+            + chips
+            + dots
+            + '</button>';
+        } else {
+          cellsHtml +=
+            '<div class="isp-cal-day' + (outside ? ' isp-cal-day--outside' : '') + '">'
+            + '<span class="isp-cal-day-num">' + dayNum + '</span>'
+            + '</div>';
+        }
+      }
+      cellsHtml += '</div>';
+
+      var legendHtml =
+        '<div class="isp-cal-legend">'
+        + '<span class="isp-cal-legend-item"><span class="isp-cal-dot isp-cal-dot--confirmed"></span>Потврђен испит</span>'
+        + '<span class="isp-cal-legend-item"><span class="isp-cal-dot isp-cal-dot--pending"></span>Чека потврду</span>'
+        + '</div>';
+
+      var calBoxHtml =
+        '<div class="isp-cal-box">'
+        + '<div class="isp-cal-nav">'
+        +   '<button type="button" class="isp-cal-nav-btn" data-cal-step="-1" aria-label="Претходни месец"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M15 18l-6-6 6-6"></path></svg></button>'
+        +   '<h3 class="isp-cal-month-title">' + MONTHS_SR[state.month] + ' ' + state.year + '.</h3>'
+        +   '<button type="button" class="isp-cal-nav-btn" data-cal-step="1" aria-label="Следећи месец"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M9 18l6-6-6-6"></path></svg></button>'
+        + '</div>'
+        + wdHtml
+        + cellsHtml
+        + legendHtml
+        + '</div>';
+
+      // Agenda panel (selected day OR all exams in active month)
+      var monthExams = exams.filter(function (e) { return e.year === state.year && e.month === state.month; });
+      var shownExams = state.selectedDate ? (byDate[state.selectedDate] || []) : monthExams;
+      var panelTitle, resetBtn = '';
+      if (state.selectedDate && shownExams.length) {
+        panelTitle = shownExams[0].dateLabel + ' (' + shownExams.length + ')';
+        resetBtn = '<button type="button" class="isp-cal-reset" data-cal-clear="1">Сви у месецу</button>';
+      } else {
+        panelTitle = MONTHS_SR[state.month] + ' ' + state.year + '. (' + monthExams.length + ')';
+      }
+
+      var panelBody;
+      if (shownExams.length > 0) {
+        panelBody = shownExams.map(buildAgendaCard).join('');
+      } else {
+        var nextEm = examMonths.filter(function (em) { return em.key > curMk; })[0] || examMonths[0];
+        var nextBtn = nextEm
+          ? '<button type="button" class="isp-cal-reset" data-jump-y="' + nextEm.year + '" data-jump-m="' + nextEm.month + '">Скочи на ' + MONTHS_SR[nextEm.month] + ' ' + nextEm.year + '. →</button>'
+          : '';
+        panelBody =
+          '<div class="isp-cal-empty">'
+          + '<span>Нема пријављених испита у ' + MONTHS_GEN[state.month] + ' ' + state.year + '.</span>'
+          + nextBtn
+          + '</div>';
+      }
+
+      var panelHtml =
+        '<div class="isp-cal-panel" aria-live="polite">'
+        + '<div class="isp-cal-panel-head">'
+        +   '<h3 class="isp-cal-panel-title">' + esc(panelTitle) + '</h3>'
+        +   resetBtn
+        + '</div>'
+        + panelBody
+        + '</div>';
+
+      calWrap.innerHTML = jumpsHtml + '<div class="isp-cal-layout">' + calBoxHtml + panelHtml + '</div>';
+    }
+
+    calWrap.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || typeof t.closest !== 'function') return;
+
+      var stepBtn = t.closest('[data-cal-step]');
+      if (stepBtn) {
+        var delta = parseInt(stepBtn.getAttribute('data-cal-step'), 10) || 0;
+        var nextD = new Date(state.year, state.month + delta, 1);
+        state.year = nextD.getFullYear();
+        state.month = nextD.getMonth();
+        state.selectedDate = null;
+        renderCalendar();
+        return;
+      }
+
+      var jumpBtn = t.closest('[data-jump-y]');
+      if (jumpBtn) {
+        state.year = parseInt(jumpBtn.getAttribute('data-jump-y'), 10);
+        state.month = parseInt(jumpBtn.getAttribute('data-jump-m'), 10);
+        state.selectedDate = null;
+        renderCalendar();
+        return;
+      }
+
+      var clearBtn = t.closest('[data-cal-clear]');
+      if (clearBtn) {
+        state.selectedDate = null;
+        renderCalendar();
+        return;
+      }
+
+      var dayBtn = t.closest('[data-cal-date]');
+      if (dayBtn) {
+        var picked = dayBtn.getAttribute('data-cal-date');
+        state.selectedDate = (state.selectedDate === picked) ? null : picked;
+        renderCalendar();
+        return;
+      }
+    });
+
+    renderCalendar();
+    applyView(state.view, false);
+
+    // Button 1: Add to calendar (WIP placeholder + tooltip/toast)
+    var addCalBtn = document.getElementById('isp-add-calendar-btn');
+    if (addCalBtn) {
+      addCalBtn.addEventListener('click', function () {
+        showToast('Додавање у календар — функционалност у изради.');
+      });
+    }
+
+    // Button 2: Export registered exams table as a standalone multi-page A4 PDF
+    var exportPdfBtn = document.getElementById('isp-export-pdf-btn');
+    if (exportPdfBtn) {
+      exportPdfBtn.addEventListener('click', function () {
+        try {
+          var pdfBytes = buildRegisteredExamsPdf(exams);
+          triggerPdfDownload(pdfBytes, 'prijavljeni-ispiti.pdf');
+          showToast('Извезено у prijavljeni-ispiti.pdf.');
+        } catch (err) {
+          showToast('Грешка при генерисању PDF документа.');
+        }
+      });
+    }
+
+    function wrapCanvasText(ctx, text, maxW) {
+      var str = String(text || '').trim();
+      if (!str) return ['—'];
+      var words = str.split(/\s+/);
+      var lines = [];
+      var cur = '';
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        var cand = cur ? (cur + ' ' + w) : w;
+        if (ctx.measureText(cand).width <= maxW) {
+          cur = cand;
+        } else {
+          if (cur) lines.push(cur);
+          // Break single oversized token if needed
+          if (ctx.measureText(w).width > maxW) {
+            var part = '';
+            for (var c = 0; c < w.length; c++) {
+              if (ctx.measureText(part + w[c]).width > maxW && part) {
+                lines.push(part);
+                part = w[c];
+              } else {
+                part += w[c];
+              }
+            }
+            cur = part;
+          } else {
+            cur = w;
+          }
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines.length ? lines : ['—'];
+    }
+
+    function buildRegisteredExamsPdf(examList) {
+      // Render crisp high-DPI A4 Landscape pages using Canvas 2D + loaded Cyrillic font
+      var W = 2200;
+      var H = 1556;
+      var M = 84;
+      var contentW = W - M * 2;
+      var fontStack = '"IBM Plex Sans", "Segoe UI", system-ui, Arial, sans-serif';
+
+      var userEl = document.querySelector('.menu-mobile .username, .user-menu-trigger');
+      var studentId = userEl ? userEl.textContent.replace(/[▾\s]+/g, ' ').trim() : 'np240318d';
+      var stanjeEl = document.querySelector('.stanje strong');
+      var stanjeTxt = stanjeEl ? stanjeEl.textContent.trim() : '';
+
+      var now = new Date();
+      var pad2 = function (n) { return String(n).padStart(2, '0'); };
+      var exportedAt = pad2(now.getDate()) + '.' + pad2(now.getMonth() + 1) + '.' + now.getFullYear() + '. ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
+      var cols = [
+        { key: 'num', label: '#', w: 58, align: 'center' },
+        { key: 'subject', label: 'Предмет', w: 350, align: 'left' },
+        { key: 'term', label: 'Рок', w: 315, align: 'left' },
+        { key: 'datetime', label: 'Датум и термин', w: 205, align: 'left' },
+        { key: 'room', label: 'Сала', w: 245, align: 'left' },
+        { key: 'teacher', label: 'Наставници', w: 265, align: 'left' },
+        { key: 'status', label: 'Статус', w: 175, align: 'center' },
+        { key: 'grade', label: 'Оцена', w: 105, align: 'center' },
+        { key: 'message', label: 'Порука', w: 314, align: 'left' }
+      ];
+      // Normalize last column width to fit exact contentW
+      var sumW = cols.reduce(function (acc, c) { return acc + c.w; }, 0);
+      cols[cols.length - 1].w += (contentW - sumW);
+
+      var measureCanvas = document.createElement('canvas');
+      measureCanvas.width = W;
+      measureCanvas.height = H;
+      var mctx = measureCanvas.getContext('2d');
+      mctx.font = '400 23px ' + fontStack;
+
+      var rowData = examList.map(function (ex, idx) {
+        var dt = ex.time ? (ex.dateLabel + ' · ' + ex.time) : (ex.dateLabel || '—');
+        var vals = {
+          num: String(idx + 1),
+          subject: ex.subject || '—',
+          term: ex.term || '—',
+          datetime: dt,
+          room: ex.room || '—',
+          teacher: ex.teacher || '—',
+          status: ex.confirmed ? 'Потврђено' : 'Није потврђено',
+          grade: ex.grade || '—',
+          message: ex.message || '—'
+        };
+        var wrapped = {};
+        var maxLines = 1;
+        cols.forEach(function (col) {
+          mctx.font = (col.key === 'subject' || col.key === 'grade' || col.key === 'status')
+            ? ('600 23px ' + fontStack)
+            : ('400 22px ' + fontStack);
+          var padX = (col.key === 'status' || col.key === 'grade') ? 16 : 22;
+          wrapped[col.key] = wrapCanvasText(mctx, vals[col.key], col.w - padX);
+          if (wrapped[col.key].length > maxLines) maxLines = wrapped[col.key].length;
+        });
+        return {
+          ex: ex,
+          vals: vals,
+          wrapped: wrapped,
+          height: Math.max(66, maxLines * 31 + 28)
+        };
+      });
+
+      var headerBandH = 196;
+      var tableHeadH = 58;
+      var footerH = 66;
+      var maxTableY = H - M - footerH;
+
+      // Split rows across pages if needed
+      var pageGroups = [];
+      var curGroup = [];
+      var curY = M + headerBandH + tableHeadH;
+      rowData.forEach(function (rd) {
+        if (curGroup.length > 0 && curY + rd.height > maxTableY) {
+          pageGroups.push(curGroup);
+          curGroup = [];
+          curY = M + headerBandH + tableHeadH;
+        }
+        curGroup.push(rd);
+        curY += rd.height;
+      });
+      if (curGroup.length > 0 || pageGroups.length === 0) pageGroups.push(curGroup);
+
+      var renderedPages = pageGroups.map(function (group, pageIdx) {
+        var canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext('2d');
+
+        // Clean paper background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top ETF Burgundy accent bar + gold trim
+        ctx.fillStyle = '#8D1B26';
+        ctx.fillRect(0, 0, W, 22);
+        ctx.fillStyle = '#B3A368';
+        ctx.fillRect(0, 22, W, 5);
+
+        // Document header
+        var y = M;
+        ctx.fillStyle = '#6B585D';
+        ctx.font = '600 21px ' + fontStack;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('ЕЛЕКТРОТЕХНИЧКИ ФАКУЛТЕТ УНИВЕРЗИТЕТА У БЕОГРАДУ · еСТУДЕНТ', M, y);
+
+        y += 34;
+        ctx.fillStyle = '#211417';
+        ctx.font = '600 44px ' + fontStack;
+        ctx.fillText('Пријављени испити', M, y);
+
+        // Metadata line
+        y += 62;
+        var metaBits = ['Студент: ' + studentId, 'Укупно пријављених: ' + examList.length];
+        if (stanjeTxt) metaBits.push(stanjeTxt);
+        metaBits.push('Датум извоза: ' + exportedAt);
+        ctx.fillStyle = '#544146';
+        ctx.font = '400 22px ' + fontStack;
+        ctx.fillText(metaBits.join('   ·   '), M, y);
+
+        // Divider rule
+        var tblTop = M + headerBandH;
+        ctx.fillStyle = '#E4D8D4';
+        ctx.fillRect(M, tblTop - 18, contentW, 2);
+
+        // Table header row
+        ctx.fillStyle = '#240C11';
+        ctx.fillRect(M, tblTop, contentW, tableHeadH);
+        ctx.fillStyle = '#FAF3F0';
+        ctx.font = '600 21px ' + fontStack;
+        ctx.textBaseline = 'middle';
+
+        var x = M;
+        cols.forEach(function (col) {
+          ctx.textAlign = col.align === 'center' ? 'center' : 'left';
+          var tx = col.align === 'center' ? (x + col.w / 2) : (x + 12);
+          ctx.fillText(col.label.toUpperCase(), tx, tblTop + tableHeadH / 2 + 1);
+          x += col.w;
+        });
+
+        // Table rows
+        var ry = tblTop + tableHeadH;
+        group.forEach(function (rd, rIdx) {
+          var rh = rd.height;
+          ctx.fillStyle = (rIdx % 2 === 1) ? '#FAF7F5' : '#FFFFFF';
+          ctx.fillRect(M, ry, contentW, rh);
+
+          // Row bottom border
+          ctx.fillStyle = '#DDD3CE';
+          ctx.fillRect(M, ry + rh - 1, contentW, 1);
+
+          var cx = M;
+          cols.forEach(function (col) {
+            var lines = rd.wrapped[col.key];
+            if (col.key === 'status') {
+              var ok = rd.ex.confirmed;
+              var pillW = col.w - 18;
+              var pillH = 36;
+              var px = cx + 9;
+              var py = ry + (rh - pillH) / 2;
+              ctx.fillStyle = ok ? '#E3F2EA' : '#FFF0CF';
+              ctx.fillRect(px, py, pillW, pillH);
+              ctx.strokeStyle = ok ? '#A5D0BA' : '#E2C785';
+              ctx.lineWidth = 1.5;
+              ctx.strokeRect(px, py, pillW, pillH);
+              ctx.fillStyle = ok ? '#124A2F' : '#5E3F08';
+              ctx.font = '600 19px ' + fontStack;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(ok ? '✓ Потврђено' : 'Није потврђено', cx + col.w / 2, ry + rh / 2 + 1);
+            } else if (col.key === 'grade' && rd.ex.grade) {
+              var bw = 54;
+              var bh = 38;
+              var bx = cx + (col.w - bw) / 2;
+              var by = ry + (rh - bh) / 2;
+              ctx.fillStyle = '#E3F2EA';
+              ctx.fillRect(bx, by, bw, bh);
+              ctx.strokeStyle = '#1B6B46';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(bx, by, bw, bh);
+              ctx.fillStyle = '#124A2F';
+              ctx.font = '600 24px ' + fontStack;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(rd.ex.grade, cx + col.w / 2, ry + rh / 2 + 1);
+            } else {
+              var isMuted = rd.vals[col.key] === '—';
+              ctx.fillStyle = isMuted ? '#8C7E82' : (col.key === 'subject' ? '#211417' : '#3A2E31');
+              ctx.font = (col.key === 'subject') ? ('600 23px ' + fontStack) : ('400 22px ' + fontStack);
+              ctx.textAlign = col.align === 'center' ? 'center' : 'left';
+              ctx.textBaseline = 'top';
+              var lineH = 31;
+              var totalTextH = lines.length * lineH;
+              var startY = ry + (rh - totalTextH) / 2 + 2;
+              var tx2 = col.align === 'center' ? (cx + col.w / 2) : (cx + 12);
+              lines.forEach(function (ln, li) {
+                ctx.fillText(ln, tx2, startY + li * lineH);
+              });
+            }
+            cx += col.w;
+          });
+
+          // Subtle vertical column dividers
+          ctx.fillStyle = '#EAE1DC';
+          var vx = M;
+          for (var ci = 0; ci < cols.length - 1; ci++) {
+            vx += cols[ci].w;
+            ctx.fillRect(vx, ry, 1, rh);
+          }
+
+          ry += rh;
+        });
+
+        // Outer table frame border
+        ctx.strokeStyle = '#C7BBB6';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(M, tblTop, contentW, ry - tblTop);
+
+        // Footer
+        var fy = H - M - 24;
+        ctx.fillStyle = '#DDD3CE';
+        ctx.fillRect(M, fy - 16, contentW, 1.5);
+        ctx.fillStyle = '#6B585D';
+        ctx.font = '400 20px ' + fontStack;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('Генерисано из еСтудент портала (Електротехнички факултет)', M, fy);
+        ctx.textAlign = 'right';
+        ctx.fillText('Страна ' + (pageIdx + 1) + ' / ' + pageGroups.length, W - M, fy);
+
+        var jpegBytes = dataUrlToBytes(canvas.toDataURL('image/jpeg', 0.92));
+        return { w: W, h: H, jpeg: jpegBytes };
+      });
+
+      return assemblePdfFromJpegs(renderedPages);
+    }
+  }
+
+  // --- Raspored casova: Mobile full-week grid, Calendar WIP button & PDF export ---
+  function initRasporedWeekAndTools() {
+    var weekEl = document.getElementById('sched-week-mobile');
+    var pageEl = document.querySelector('#main-content .page');
+    var dayCols = Array.prototype.slice.call(document.querySelectorAll('.days .day-col'));
+    if (!dayCols.length) return;
+
+    var MVIEW_KEY = 'estudent.sched.mobileView.v1';
+    var SHORT_DAYS = ['Пон', 'Уто', 'Сре', 'Чет', 'Пет'];
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseMin(hhmm) {
+      var m = /(\d{1,2}):(\d{2})/.exec(hhmm || '');
+      if (!m) return 0;
+      return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    }
+
+    function shortCode(code) {
+      var s = String(code || '').trim();
+      var m = /^\d{2}[ЕE]\d{3}(.+)$/i.exec(s);
+      if (m && m[1]) return m[1];
+      return s.length > 6 ? s.slice(0, 6) : s;
+    }
+
+    // Extract single source of truth from existing .day-col DOM
+    var days = dayCols.map(function (col, dIdx) {
+      var headEl = col.querySelector('.day-head');
+      var fullDay = headEl ? headEl.textContent.trim() : SHORT_DAYS[dIdx] || '';
+      var terms = Array.prototype.slice.call(col.querySelectorAll('.term')).map(function (btn, tIdx) {
+        var timeSpan = btn.querySelector('.term-time > span:first-child');
+        var timeStr = timeSpan ? timeSpan.textContent.trim() : '';
+        var parts = timeStr.split(/[–-]/);
+        var startMin = parseMin(parts[0]);
+        var endMin = parseMin(parts[1] || parts[0]);
+        if (endMin <= startMin) endMin = startMin + 90;
+        var roomEl = btn.querySelector('.term-sala');
+        var subjEl = btn.querySelector('.term-predmet');
+        var tipEl = btn.querySelector('.term-tip');
+        var tipCode = tipEl ? tipEl.textContent.trim() : '';
+        var tipTitle = tipEl ? (tipEl.getAttribute('title') || '') : '';
+        var isLab = /^В/i.test(tipCode) || /вежб|лаб/i.test(tipTitle);
+        return {
+          id: dIdx + '-' + tIdx,
+          dayIdx: dIdx,
+          dayFull: fullDay,
+          dayShort: SHORT_DAYS[dIdx] || fullDay.slice(0, 3),
+          timeStr: timeStr,
+          startLabel: (parts[0] || '').trim(),
+          startMin: startMin,
+          endMin: endMin,
+          room: roomEl ? roomEl.textContent.trim() : '',
+          subject: subjEl ? subjEl.textContent.trim() : '',
+          shortSubj: shortCode(subjEl ? subjEl.textContent.trim() : ''),
+          tip: tipCode,
+          tipTitle: tipTitle || (isLab ? 'вежбе' : 'предавања'),
+          isLab: isLab
+        };
+      });
+      return { idx: dIdx, full: fullDay, short: SHORT_DAYS[dIdx] || fullDay.slice(0, 3), terms: terms };
+    });
+
+    var allTerms = [];
+    days.forEach(function (d) { allTerms = allTerms.concat(d.terms); });
+    var minHour = 8;
+    var maxHour = 17;
+    allTerms.forEach(function (t) {
+      var sh = Math.floor(t.startMin / 60);
+      var eh = Math.ceil(t.endMin / 60);
+      if (sh > 0 && sh < minHour) minHour = sh;
+      if (eh > maxHour) maxHour = eh;
+    });
+
+    // Mobile full-week grid renderer + interactive tap detail bar
+    var selectedTermId = null;
+    var HOUR_PX = 44;
+
+    function renderMobileWeek() {
+      if (!weekEl) return;
+      var totalH = (maxHour - minHour) * HOUR_PX;
+
+      var headHtml = '<div class="sched-wk-head"><div></div>' + days.map(function (d) {
+        return '<div class="sched-wk-day-hdr">' + esc(d.short) + '</div>';
+      }).join('') + '</div>';
+
+      var axisHtml = '<div class="sched-wk-axis" style="height:' + totalH + 'px">';
+      for (var hr = minHour; hr <= maxHour; hr++) {
+        var topPx = (hr - minHour) * HOUR_PX;
+        var extraStyle = (hr === minHour) ? 'transform:translateY(2px)' : (hr === maxHour ? 'transform:translateY(-100%)' : '');
+        axisHtml += '<span class="sched-wk-hour-lbl" style="top:' + topPx + 'px;' + extraStyle + '">' + String(hr).padStart(2, '0') + '</span>';
+      }
+      axisHtml += '</div>';
+
+      var colsHtml = days.map(function (d) {
+        var blocks = d.terms.map(function (t) {
+          var top = Math.round(((t.startMin - minHour * 60) / 60) * HOUR_PX);
+          var height = Math.max(36, Math.round(((t.endMin - t.startMin) / 60) * HOUR_PX) - 2);
+          var cls = 'sched-wk-block'
+            + (t.isLab ? ' sched-wk-block--lab' : '')
+            + (selectedTermId === t.id ? ' is-selected' : '');
+          var aria = d.full + ' ' + t.timeStr + ', ' + t.subject + ', ' + t.tipTitle + ' (' + t.tip + '), ' + t.room;
+          return (
+            '<button type="button" class="' + cls + '" data-wk-term="' + t.id + '" style="top:' + top + 'px;height:' + height + 'px" aria-pressed="' + (selectedTermId === t.id ? 'true' : 'false') + '" aria-label="' + esc(aria) + '">'
+            + '<span class="sched-wk-top"><span class="sched-wk-subj">' + esc(t.shortSubj) + '</span><span class="sched-wk-tip">' + esc(t.tip) + '</span></span>'
+            + '<span class="sched-wk-time">' + esc(t.startLabel) + '</span>'
+            + '<span class="sched-wk-room">' + esc(t.room) + '</span>'
+            + '</button>'
+          );
+        }).join('');
+        return '<div class="sched-wk-col" style="height:' + totalH + 'px;--wk-hour-px:' + HOUR_PX + 'px">' + blocks + '</div>';
+      }).join('');
+
+      var legendHtml =
+        '<div class="sched-wk-legend">'
+        + '<span class="sched-wk-legend-keys">'
+        +   '<span class="sched-wk-legend-item"><span class="sched-wk-swatch"></span>Предавања</span>'
+        +   '<span class="sched-wk-legend-item"><span class="sched-wk-swatch sched-wk-swatch--lab"></span>Вежбе</span>'
+        + '</span>'
+        + '<span>Додирни час за детаље</span>'
+        + '</div>';
+
+      var selTerm = allTerms.filter(function (t) { return t.id === selectedTermId; })[0] || null;
+      var detailHtml = selTerm
+        ? (
+          '<div class="sched-wk-detail" data-kind="' + (selTerm.isLab ? 'lab' : 'lecture') + '" role="region" aria-live="polite">'
+          + '<div class="sched-wk-detail-body">'
+          +   '<span class="sched-wk-detail-title">' + esc(selTerm.subject) + ' · ' + esc(selTerm.tip) + ' (' + esc(selTerm.tipTitle) + ')</span>'
+          +   '<span class="sched-wk-detail-meta">' + esc(selTerm.dayFull) + ' · ' + esc(selTerm.timeStr) + ' · Сала: ' + esc(selTerm.room) + '</span>'
+          + '</div>'
+          + '<button type="button" class="sched-wk-detail-close" data-wk-close="1" aria-label="Затвори детаље">×</button>'
+          + '</div>'
+        )
+        : '';
+
+      weekEl.innerHTML =
+        '<div class="sched-wk-shell">'
+        + headHtml
+        + '<div class="sched-wk-body">' + axisHtml + colsHtml + '</div>'
+        + legendHtml
+        + '</div>'
+        + detailHtml;
+    }
+
+    if (weekEl) {
+      weekEl.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || typeof t.closest !== 'function') return;
+        if (t.closest('[data-wk-close]')) {
+          selectedTermId = null;
+          renderMobileWeek();
+          return;
+        }
+        var blk = t.closest('[data-wk-term]');
+        if (blk) {
+          var id = blk.getAttribute('data-wk-term');
+          selectedTermId = (selectedTermId === id) ? null : id;
+          renderMobileWeek();
+        }
+      });
+      renderMobileWeek();
+    }
+
+    // Mobile view switch: Недеља (default) | По дану
+    function applyMobileView(mode, persist) {
+      var m = (mode === 'day') ? 'day' : 'week';
+      if (pageEl) pageEl.setAttribute('data-mobile-view', m);
+      document.querySelectorAll('.sched-mview-btn[data-sched-mview]').forEach(function (btn) {
+        var on = btn.getAttribute('data-sched-mview') === m;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (persist) writeStore(MVIEW_KEY, m);
+    }
+
+    var reqMv = params ? params.get('mobileview') : null;
+    var initMv = (reqMv === 'day' || reqMv === 'week') ? reqMv : readStore(MVIEW_KEY, 'week');
+    applyMobileView(initMv, false);
+
+    document.querySelectorAll('.sched-mview-btn[data-sched-mview]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyMobileView(btn.getAttribute('data-sched-mview'), true);
+      });
+    });
+
+    // Button 1: Connect to calendar (WIP tooltip + toast)
+    var addCalBtn = document.getElementById('sched-add-calendar-btn');
+    if (addCalBtn) {
+      addCalBtn.addEventListener('click', function () {
+        showToast('Повезивање са календаром — функционалност у изради.');
+      });
+    }
+
+    // Button 2: Export weekly timetable as standalone A4 Landscape PDF
+    var exportBtn = document.getElementById('sched-export-pdf-btn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', function () {
+        try {
+          var pdfBytes = buildSchedulePdf();
+          triggerPdfDownload(pdfBytes, 'raspored-casova.pdf');
+          showToast('Извезено у raspored-casova.pdf.');
+        } catch (err) {
+          showToast('Грешка при генерисању PDF документа.');
+        }
+      });
+    }
+
+    function buildSchedulePdf() {
+      var W = 2200;
+      var H = 1556;
+      var M = 84;
+      var contentW = W - M * 2;
+      var fontStack = '"IBM Plex Sans", "Segoe UI", system-ui, Arial, sans-serif';
+
+      var canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      var ctx = canvas.getContext('2d');
+
+      // White paper + ETF Burgundy & Gold top bar
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#8D1B26';
+      ctx.fillRect(0, 0, W, 22);
+      ctx.fillStyle = '#B3A368';
+      ctx.fillRect(0, 22, W, 5);
+
+      var userEl = document.querySelector('.menu-mobile .username, .user-menu-trigger');
+      var studentId = userEl ? userEl.textContent.replace(/[▾\s]+/g, ' ').trim() : 'np240318d';
+      var metaSpans = Array.prototype.slice.call(document.querySelectorAll('.meta span')).map(function (s) { return s.textContent.trim(); }).filter(Boolean);
+      var now = new Date();
+      var pad2 = function (n) { return String(n).padStart(2, '0'); };
+      var exportedAt = pad2(now.getDate()) + '.' + pad2(now.getMonth() + 1) + '.' + now.getFullYear() + '. ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+
+      var y = M;
+      ctx.fillStyle = '#6B585D';
+      ctx.font = '600 21px ' + fontStack;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('ЕЛЕКТРОТЕХНИЧКИ ФАКУЛТЕТ УНИВЕРЗИТЕТА У БЕОГРАДУ · еСТУДЕНТ', M, y);
+
+      y += 34;
+      ctx.fillStyle = '#211417';
+      ctx.font = '600 44px ' + fontStack;
+      ctx.fillText('Распоред часова', M, y);
+
+      y += 62;
+      var metaBits = ['Студент: ' + studentId];
+      if (metaSpans.length) metaBits.push('Семестар: ' + metaSpans.join(' '));
+      metaBits.push('Укупно часова: ' + allTerms.length);
+      metaBits.push('Датум извоза: ' + exportedAt);
+      ctx.fillStyle = '#544146';
+      ctx.font = '400 22px ' + fontStack;
+      ctx.fillText(metaBits.join('   ·   '), M, y);
+
+      // Weekly grid geometry
+      var gridTop = M + 186;
+      var headH = 56;
+      var footerH = 74;
+      var axisW = 104;
+      var bodyH = H - M - footerH - gridTop - headH;
+      var hoursSpan = Math.max(1, maxHour - minHour);
+      var pxPerHr = bodyH / hoursSpan;
+      var colW = (contentW - axisW) / days.length;
+
+      // Grid header bar
+      ctx.fillStyle = '#240C11';
+      ctx.fillRect(M, gridTop, contentW, headH);
+      ctx.fillStyle = '#FAF3F0';
+      ctx.font = '600 21px ' + fontStack;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ВРЕМЕ', M + axisW / 2, gridTop + headH / 2 + 1);
+      days.forEach(function (d, i) {
+        ctx.fillText(d.full.toUpperCase(), M + axisW + i * colW + colW / 2, gridTop + headH / 2 + 1);
+      });
+
+      var bodyTop = gridTop + headH;
+
+      // Time axis background
+      ctx.fillStyle = '#F8F3EE';
+      ctx.fillRect(M, bodyTop, axisW, bodyH);
+
+      // Horizontal hour lines & time labels
+      for (var h = minHour; h <= maxHour; h++) {
+        var ly = bodyTop + (h - minHour) * pxPerHr;
+        ctx.fillStyle = '#E4DAD5';
+        ctx.fillRect(M, ly, contentW, 1.5);
+        if (h < maxHour) {
+          ctx.fillStyle = '#544146';
+          ctx.font = '600 20px ' + fontStack;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(pad2(h) + ':00', M + axisW / 2, ly + 8);
+        }
+      }
+
+      // Vertical column dividers
+      ctx.fillStyle = '#DDD3CE';
+      for (var c = 0; c <= days.length; c++) {
+        var lx = M + axisW + c * colW;
+        ctx.fillRect(lx, bodyTop, 1.5, bodyH);
+      }
+
+      // Render class blocks
+      days.forEach(function (d, dIdx) {
+        var colX = M + axisW + dIdx * colW;
+        d.terms.forEach(function (t) {
+          var by = bodyTop + ((t.startMin - minHour * 60) / 60) * pxPerHr + 4;
+          var bh = Math.max(76, ((t.endMin - t.startMin) / 60) * pxPerHr - 8);
+          var bx = colX + 10;
+          var bw = colW - 20;
+
+          // Card background + left accent bar
+          ctx.fillStyle = t.isLab ? '#FFF6E2' : '#FBF0F1';
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeStyle = t.isLab ? '#DFC27D' : '#E2B4BA';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(bx, by, bw, bh);
+          ctx.fillStyle = t.isLab ? '#875C12' : '#AC2430';
+          ctx.fillRect(bx, by, 7, bh);
+
+          // Time + Room header inside block
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = '#211417';
+          ctx.font = '600 21px ' + fontStack;
+          ctx.fillText(t.timeStr, bx + 18, by + 14);
+
+          // Type pill on top-right
+          ctx.textAlign = 'right';
+          ctx.fillStyle = t.isLab ? '#6B480C' : '#8D1B26';
+          ctx.font = '700 20px ' + fontStack;
+          ctx.fillText(t.tip, bx + bw - 14, by + 14);
+
+          // Subject code
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#211417';
+          ctx.font = '600 26px ' + fontStack;
+          ctx.fillText(t.subject, bx + 18, by + 48);
+
+          // Room + Type subtitle
+          ctx.fillStyle = '#544146';
+          ctx.font = '400 20px ' + fontStack;
+          ctx.fillText('Сала: ' + (t.room || '—') + '  ·  ' + t.tipTitle, bx + 18, by + 84);
+        });
+      });
+
+      // Outer grid border
+      ctx.strokeStyle = '#C7BBB6';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(M, gridTop, contentW, headH + bodyH);
+
+      // Footer + Legend
+      var fy = H - M - 26;
+      ctx.fillStyle = '#AC2430';
+      ctx.fillRect(M, fy + 4, 14, 14);
+      ctx.fillStyle = '#544146';
+      ctx.font = '500 20px ' + fontStack;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('Предавања (П)', M + 22, fy);
+
+      ctx.fillStyle = '#875C12';
+      ctx.fillRect(M + 205, fy + 4, 14, 14);
+      ctx.fillStyle = '#544146';
+      ctx.fillText('Вежбе (В)', M + 227, fy);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#6B585D';
+      ctx.fillText('Генерисано из еСтудент портала (Електротехнички факултет) · Страна 1 / 1', W - M, fy);
+
+      var jpegBytes = dataUrlToBytes(canvas.toDataURL('image/jpeg', 0.92));
+      return assemblePdfFromJpegs([{ w: W, h: H, jpeg: jpegBytes }]);
+    }
+  }
+
+  // --- Ispiti: 2-tab switcher (Испити | Резултати испита) ---
+  function initIspitiTabs() {
+    var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.isp-main-tab[data-isp-tab]'));
+    var panels = {
+      exams: document.getElementById('isp-tab-panel-exams'),
+      results: document.getElementById('isp-tab-panel-results')
+    };
+    if (!tabBtns.length || !panels.exams || !panels.results) return;
+
+    function activateTab(key, updateUrl) {
+      var target = (key === 'results' || key === 'rezultati') ? 'results' : 'exams';
+      tabBtns.forEach(function (btn) {
+        var on = btn.getAttribute('data-isp-tab') === target;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.setAttribute('tabindex', on ? '0' : '-1');
+      });
+      panels.exams.hidden = target !== 'exams';
+      panels.results.hidden = target !== 'results';
+      if (updateUrl && window.history && window.history.replaceState) {
+        try {
+          var u = new URL(window.location.href);
+          if (target === 'results') u.searchParams.set('tab', 'rezultati');
+          else u.searchParams.delete('tab');
+          window.history.replaceState(null, '', u.toString());
+        } catch (e) {}
+      }
+    }
+
+    tabBtns.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () {
+        activateTab(btn.getAttribute('data-isp-tab'), true);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft' && ev.key !== 'Home' && ev.key !== 'End') return;
+        ev.preventDefault();
+        var nextIdx = idx;
+        if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
+        else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+        else if (ev.key === 'Home') nextIdx = 0;
+        else if (ev.key === 'End') nextIdx = tabBtns.length - 1;
+        tabBtns[nextIdx].focus();
+        activateTab(tabBtns[nextIdx].getAttribute('data-isp-tab'), true);
+      });
+    });
+
+    var reqTab = params ? (params.get('tab') || '').toLowerCase() : '';
+    var hashTab = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    var initTab = (reqTab === 'rezultati' || reqTab === 'results' || hashTab === 'rezultati') ? 'results' : 'exams';
+    activateTab(initTab, false);
+  }
+
   var pageName = document.body.getAttribute('data-page');
   if (pageName === 'obavestenja') initObavestenjaPage();
   if (pageName === 'rezultati-ispita') initRezultatiPage();
-  if (pageName === 'raspored-casova') initRasporedSearch();
+  if (pageName === 'raspored-casova') {
+    initRasporedSearch();
+    initRasporedWeekAndTools();
+  }
+  if (pageName === 'ispiti') {
+    initIspitiTabs();
+    initIspitiCalendar();
+    initRezultatiPage();
+  }
+
+  // Inject compact palette picker into desktop sidebar & mobile account drawer
+  function makePalettePicker(idSuffix) {
+    var wrap = document.createElement('div');
+    wrap.className = 'palette-picker-wrap';
+    var lbl = document.createElement('label');
+    lbl.className = 'palette-picker-label';
+    lbl.setAttribute('for', 'palette-select-' + idSuffix);
+    lbl.textContent = 'Палета боја';
+    var sel = document.createElement('select');
+    sel.className = 'palette-select';
+    sel.id = 'palette-select-' + idSuffix;
+    sel.setAttribute('aria-label', 'Палета боја');
+    PALETTES.forEach(function (p) {
+      var opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.label;
+      if (p.id === activePalette) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', function () {
+      applyPalette(sel.value, true);
+    });
+    wrap.appendChild(lbl);
+    wrap.appendChild(sel);
+    return wrap;
+  }
+  var desktopMenu = document.querySelector('.menu-desktop');
+  if (desktopMenu && !desktopMenu.querySelector('.palette-select')) {
+    desktopMenu.appendChild(makePalettePicker('desktop'));
+  }
+
+  // Mobile header palette switcher button (next to light/dark theme toggle) — replaces side-menu dropdown
+  var headerThemeBtn = document.querySelector('.header .theme-toggle');
+  if (headerThemeBtn && headerThemeBtn.parentElement && !headerThemeBtn.parentElement.querySelector('.palette-header-wrap')) {
+    var phWrap = document.createElement('div');
+    phWrap.className = 'palette-header-wrap';
+
+    var curFound = PALETTES.filter(function (p) { return p.id === activePalette; })[0] || PALETTES[0];
+    var pBtn = document.createElement('button');
+    pBtn.type = 'button';
+    pBtn.className = 'palette-toggle-btn';
+    pBtn.setAttribute('aria-haspopup', 'menu');
+    pBtn.setAttribute('aria-expanded', 'false');
+    pBtn.setAttribute('aria-label', 'Палета боја: ' + curFound.label);
+    pBtn.setAttribute('title', 'Палета боја: ' + curFound.label);
+    pBtn.innerHTML =
+      '<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="20">'
+      + '<path d="M12 3a9 9 0 0 0 0 18h1.5a2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a1.5 1.5 0 0 1 1.5-1.5H18a3 3 0 0 0 3-3A8 8 0 0 0 12 3z"></path>'
+      + '<circle cx="7.5" cy="11.5" fill="currentColor" r="1.15" stroke="none"></circle>'
+      + '<circle cx="10.2" cy="7.8" fill="currentColor" r="1.15" stroke="none"></circle>'
+      + '<circle cx="14.6" cy="7.8" fill="currentColor" r="1.15" stroke="none"></circle>'
+      + '<circle cx="16.8" cy="11.2" fill="currentColor" r="1.15" stroke="none"></circle>'
+      + '</svg>';
+
+    var pop = document.createElement('div');
+    pop.className = 'palette-popover';
+    pop.setAttribute('role', 'menu');
+    pop.setAttribute('aria-label', 'Избор палете боја');
+    pop.hidden = true;
+
+    var popTitle = document.createElement('div');
+    popTitle.className = 'palette-popover-title';
+    popTitle.textContent = 'Палета боја';
+    pop.appendChild(popTitle);
+
+    PALETTES.forEach(function (p) {
+      var optBtn = document.createElement('button');
+      optBtn.type = 'button';
+      optBtn.className = 'palette-option-btn' + (p.id === activePalette ? ' active' : '');
+      optBtn.setAttribute('role', 'menuitemradio');
+      optBtn.setAttribute('aria-checked', p.id === activePalette ? 'true' : 'false');
+      optBtn.setAttribute('data-palette-id', p.id);
+
+      var swPair = document.createElement('span');
+      swPair.className = 'palette-swatch-pair';
+      swPair.setAttribute('aria-hidden', 'true');
+      (p.sw || [p.themeColor, '#FFFFFF']).forEach(function (hex) {
+        var dot = document.createElement('span');
+        dot.className = 'palette-swatch-dot';
+        dot.style.backgroundColor = hex;
+        swPair.appendChild(dot);
+      });
+
+      var nm = document.createElement('span');
+      nm.className = 'palette-option-name';
+      nm.textContent = p.label;
+
+      var chk = document.createElement('span');
+      chk.className = 'palette-option-check';
+      chk.setAttribute('aria-hidden', 'true');
+      chk.textContent = p.id === activePalette ? '✓' : '';
+
+      optBtn.appendChild(swPair);
+      optBtn.appendChild(nm);
+      optBtn.appendChild(chk);
+
+      optBtn.addEventListener('click', function () {
+        applyPalette(p.id, true);
+        pop.hidden = true;
+        pBtn.setAttribute('aria-expanded', 'false');
+        pBtn.focus();
+      });
+      pop.appendChild(optBtn);
+    });
+
+    function closePalettePop(refocus) {
+      if (pop.hidden) return;
+      pop.hidden = true;
+      pBtn.setAttribute('aria-expanded', 'false');
+      if (refocus) pBtn.focus();
+    }
+
+    pBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var nextOpen = pop.hidden;
+      pop.hidden = !nextOpen;
+      pBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (ev) {
+      if (!pop.hidden && !phWrap.contains(ev.target)) closePalettePop(false);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !pop.hidden) closePalettePop(true);
+    });
+
+    phWrap.appendChild(pBtn);
+    phWrap.appendChild(pop);
+    headerThemeBtn.parentElement.insertBefore(phWrap, headerThemeBtn);
+  }
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === PALETTE_KEY && ev.newValue) {
+      try {
+        var v = ev.newValue.charAt(0) === '"' ? JSON.parse(ev.newValue) : ev.newValue;
+        if (isKnownPalette(v)) applyPalette(v, false);
+      } catch (e) {}
+    }
+  });
 
   // Theme toggle in the prototype
   document.querySelectorAll('.theme-toggle').forEach(function (toggle) {
@@ -1624,14 +3298,14 @@
       toggle.setAttribute('aria-label', effective === 'dark' ? 'Тема: Тамна' : 'Тема: Светла');
       toggle.setAttribute('title', effective === 'dark' ? 'Тема: Тамна' : 'Тема: Светла');
       setLogo('img.logo.logo-desktop', 'logo.png', 'logo-dark.png');
-      setLogo('img.logo.logo-mobile', 'logo-mobile.png', 'logo-mobile-dark.png');
+      setLogo('img.logo.logo-mobile', 'logo-mobile-dark.png', 'logo-mobile-dark.png');
     });
   });
 
   try {
     if (window.parent && window.parent !== window) {
       var slug = window.location.pathname.split('/').pop().replace(/\.html$/i, '');
-      window.parent.postMessage({ type: 'estudent-snapshot', slug: slug, themeMode: themeMode }, '*');
+      window.parent.postMessage({ type: 'estudent-snapshot', slug: slug, themeMode: themeMode, palette: activePalette }, '*');
     }
   } catch (e) {}
 })();
